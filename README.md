@@ -183,7 +183,7 @@ rustc --target wasm32-unknown-unknown -O --crate-type cdylib -C lto=fat \
 
 - **主验收环境**：1600×900、DPR 1、无头 Chromium + `--enable-gpu --ignore-gpu-blocklist`（ANGLE D3D11 / RTX 4060 Ti）。
 - **v2.0 已验收**：1600×900 auto/ultra 60.0 fps / p95 16.7 ms / p99 16.8 ms，0 帧 > 33 ms；7 个 ghost 同屏 60.0 fps / p95 16.7 ms，draw calls 221 → 256（+35）；1920×1080 与 1440×900 短采样同样 60 fps。v2.0 独立 QA：主轮 PASS 60 / FAIL 0 / WARN 4，最终候选 PASS 29 / FAIL 0 / WARN 2（2 个低优先 WARN 保留：手机星语气泡与左下 HUD 轻微交叠；开局 `start` 星语常被首个 `PERFECT` 抢先）。
-- **v2.1 实测（独立 QA，滚动构建）**：1600×900 auto **60.0 fps / p95 16.7 ms**（239 帧，0 帧 > 33 ms）；ultra **60.0 / 16.7**；基线 auto calls 240 / tris 772k。7 位星影同骑：**60.0 fps / p95 16.7 ms**（calls 275 / tris 888,381）。隧道侧壁 + 花式 + 7 星影：**60.0 / 16.7**（calls 310 / tris 933,757）。QA 初稿：**PASS 40 / FAIL 0 / WARN 3 / SKIP 2**（WARN 为星隧视觉与联机补测项；最终构建的复测记录以维护者归档的 QA 报告定稿为准）。
+- **v2.1 实测（独立 QA，最终构建 `3224c7f5`）**：1600×900 auto **60.0 fps / p95 16.7 ms**（239 帧，0 帧 > 33 ms）；ultra **60.0 / 16.7**；7 位星影同骑 **60.0 fps / p95 16.7 ms**（calls 273 / tris 881,469）；隧道侧壁 + 花式 + 7 星影 **60.0 / 16.7**（calls 305 / tris 926,629）；基线 calls 238 / tris 765,553；星隧模块净增 +21 calls / +121,902 tris（world-3d 数据）。最终 QA：**PASS 58 / FAIL 0 / WARN 3（低优先）/ SKIP 3**（[`docs/QA-v2.1.md`](docs/QA-v2.1.md)）。
 - **v2.1 画质**：沿用 v2.0 的渲染预算并新增星隧、星圈与更丰富的特效；HUD 增加 `RINGS` 计数与 `AIR` / `WALL` / `CEILING` 状态 chip；暂停统计新增 `RINGS` / `TRICKS`。
 - **自动画质**：`auto` 起始 ultra（桌面）/ high（手机）；游戏阶段每 2.5 s 检查一次，平均 FPS 低于阈值时逐级降档（ultra → high → balanced → eco），也可随时 `Q` 手动循环。
 - **已知边界**：无 shadow map（角色用半球光 + 方向光 + PMREM 环境/轮廓光 + blob 落地影）；无 MSAA（r170 Bloom + MSAA 黑屏坑；改用 dpr 超采样 + FinalPass 边缘 AA）；反射为半分辨率平面反射；sector 切换时 PMREM 重烘有一次性小开销；Act I 自动进化在 3D 预载期间会被拖慢；无头软件光栅可运行但帧率很低，只用于功能回归。
@@ -228,7 +228,7 @@ npm run test:voices # 19 骑手 × 8 事件 × 456 句星语校验（2018 检查
 | Worker 单元 | `cd worker && npm test` | 路由/鉴权/限流/协议/OmegaRoom DO/静态单文件 QA | **48 测试通过**（6 文件） |
 | Worker 类型 | `cd worker && npm run typecheck` | 生产代码 + 测试类型检查 | **通过** |
 | DO E2E | `cd worker && npm run test:e2e -- http://127.0.0.1:8791` | 真实本地 Durable Object + WebSocket：hello/welcome/join/ride 夹取/event 共鸣/emote 限频/leave/空房重置/8 人 409 | **50/50 通过**（另含休眠恢复观测） |
-| 独立 QA / 性能 | 维护者归档的 QA 报告（不随公开仓库分发） | 启动/离线/压缩、跳跃花式、星隧、星圈、19 角色、更新日志、移动端、7 星影与隧道性能 | v2.0 已验收；v2.1 初稿 **PASS 40 / FAIL 0 / WARN 3 / SKIP 2**；滚动构建 60.0 fps / p95 16.7 ms；最终构建复测记录以 QA 报告定稿为准 |
+| 独立 QA / 性能 | [`docs/QA-v2.1.md`](docs/QA-v2.1.md)（最终版，随仓库分发） | 启动/离线/压缩、跳跃花式、星隧、星圈、19 角色、更新日志、移动端、联机/7 星影与隧道性能 | v2.1 最终构建 **PASS 58 / FAIL 0 / WARN 3（低优先）/ SKIP 3**；60.0 fps / p95 16.7 ms；7 ghosts 60.0 fps；详见报告 |
 
 > 运行环境：Node 22.22.3、npm 10.9.8；Worker 本地 E2E 使用 Node 22 内置全局 WebSocket，无第三方依赖。CI 配置见 [`.github/workflows/ci.yml`](.github/workflows/ci.yml)（构建 + 单元测试，不部署）。
 
@@ -331,7 +331,7 @@ omega-public/
 - **Agent Team**：rider-3d / world-3d / ghosts-3d / celestial-3d / rust-core / omega-net-backend / qa-lab / rider-artist / physicist / world-artist / open-source-curator / lead 等角色分工；完整列表见 [`CREDITS.md`](CREDITS.md)。
 - **搭档 linyucion**：提出「性能为浏览器极限以及物理极限，可玩有趣性为幻想极限」的标准；提供全部角色、原画与素材；给出版权与发布授权。
 - **文章**：公众号《把 1.16 km/h 骑成一片星海》是 **v2.0 发布时**的双视角合订本（13 骑手 / 312 星语 / 2.02 MB）；v2.1 的变化见 [`CHANGELOG.md`](CHANGELOG.md)，源稿与配图保留在 [`docs/article/`](docs/article/README.md)。
-- **独立 QA**：v2.0 有独立验收与复验记录；v2.1 有独立 QA 初稿（PASS 40 / FAIL 0 / WARN 3 / SKIP 2）与滚动构建 60 fps 实测；最终构建复测记录以维护者归档的 QA 报告定稿为准，本仓库不预填未实测的数字。
+- **独立 QA**：v2.0 有独立验收与复验记录；v2.1 最终构建（`3224c7f5…`）由 `qa-lab` 独立验收：**PASS 58 / FAIL 0 / WARN 3（低优先）/ SKIP 3**，报告随仓库分发：[`docs/QA-v2.1.md`](docs/QA-v2.1.md)。3 条 WARN 为 `tide` 近景装饰环、banner 淡出叠字、启动 10–12 s（gzip 解压+预载），均不阻塞。
 - **家园 / 工作室**：<https://cyvaleth.com/>（本作的家园与工作室入口）；「open-source-curator」负责本开源仓库的整理、去敏与许可署名。
 
 ## 许可与署名
