@@ -79,7 +79,7 @@
 - **梦幻特效**：星隧极光帘幕 / 潮汐星屑 / 倒置镜海、星圈呼吸与爆裂、腾空与落地星环、墙面星屑。
 - **匿名协同联机**：8 人房间、星影骑手、房间星海共鸣、6 句预设短语、断线自动重连（不登录、不保存身份、不开放自由文字）。
 - **极致小巧**：Act I 与引擎以 gzip + base64 内嵌，启动时由 `DecompressionStream` 解压；单文件从 v2.0 的 2.02 MB 压到 **979,951 B（约 0.98 MB，-51.4%）**，gzip 696,781 B；离线 0 外部请求。
-- **极致性能**：自动画质（`auto` → `ultra` / `high` / `balanced` / `eco`）、低帧保护；v2.1 独立 QA 实测 1600×900 auto/ultra **60.0 fps / p95 16.7 ms**，7 位星影同骑 **60.0 fps / p95 16.7 ms**（calls 275 / tris 888,381），隧道侧壁 + 花式 + 7 星影 **60.0 fps / p95 16.7 ms**（calls 310 / tris 933,757）。
+- **极致性能**：自动画质（`auto` → `ultra` / `high` / `balanced` / `eco`）、低帧保护；v2.1 独立 QA 实测 1600×900 auto/ultra **60.0 fps / p95 16.7 ms**，7 位星影同骑 **60.0 fps / p95 16.7 ms**（calls 273 / tris 881,469），隧道侧壁 + 花式 + 7 星影 **60.0 fps / p95 16.7 ms**（calls 305 / tris 926,629）。
 - **独立审阅（Kimi酱 / Kimi Code）**：2026-12-15 对 v2.1 文案、署名与规则做独立审阅，指出空中星圈分值口径、花式 360° 判定边界、测试边界与署名/发布入口不统一等问题；已统一为空中星圈 +160、花式 ≥ 324° 计 360°、规则测试 48 项，并完善署名与发布入口。
 - **完整会话体验**：开场 → 虚空 → PV → 骑行 → 暂停 → 拍照 → 角色工坊 → 联机大厅 → 更新日志与全员署名；桌面与移动端触控；第一人称座舱；程序化 WebAudio 声场。
 
@@ -276,7 +276,7 @@ omega-public/
 ├── build.mjs                 单文件构建
 ├── index.html                最终 v2.1 构建（979,951 B / 3224c7f5…）
 ├── act1/                     Act I 冻结页面 + DESIGN.md + physics-spec.md + physics-check.mjs
-├── assets/portraits/         19 张 256² WebP 头像（内联进构建）
+├── assets/portraits/         19 张 192² WebP 头像（共约 226 KB，内联进构建）
 ├── src/                      引擎与玩法（25 个模块）
 ├── rust/                     omega_core.rs + omega_core.wasm
 ├── tools/core-test.mjs       WASM/JS 对拍
