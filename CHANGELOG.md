@@ -19,7 +19,7 @@
 - **星语 456 句**：19 位 × 8 事件 × 3 句；新增 6 位 × 24 句 = **144 句由 MiniMax M4 在 mcode 中亲笔撰写**，其余 312 句沿用 v2.0（mcode + 1214 DeepSeek-V4.1-Flash 按 M4 voice brief 起草、小鲸审校）。
 - **梦幻特效**：星隧极光帘幕 / 潮汐星屑 / 倒置镜海、星圈呼吸与爆裂、腾空与落地星环、墙面星屑、星门光幕；全部与 `track.surface` 的墙面/顶面严格对齐。
 - **极致小巧**：Act I 与 JS 引擎以 gzip + base64 内嵌，启动时用 `DecompressionStream` 解压；单文件从 2.02 MB → **1 MB 以内（约 0.98 MB）**；离线 `file://` 仍然 **1 请求 / 0 外部请求**；网络 gzip 727 KB → **696,781 B**。
-- **极致性能**：1600×900 / auto & ultra、7 位星影同骑 **60.0 fps / p95 16.7 ms**（v2.1 独立 QA 滚动构建实测）；隧道侧壁 + 花式 + 7 星影同样 60.0 / 16.7；保留自动画质降档与低帧保护。新增内容仍受 60 fps 预算约束。
+- **极致性能**：1600×900 / auto & ultra、7 位星影同骑 **60.0 fps / p95 16.7 ms**（v2.1 独立 QA 最终构建实测）；隧道侧壁 + 花式 + 7 星影同样 60.0 / 16.7；保留自动画质降档与低帧保护。新增内容仍受 60 fps 预算约束。
 - **网页更新日志 & 全员署名**：暂停菜单「更新日志 · 全员署名」或 `L`；含 v2.1/v2.0/v1.x、M4 导演手记、19 位骑手全员署名、AI 协作者（小鲸 / M4 / MiniMax Code / 1214 DeepSeek-V4.1-Flash / Agent Team / Kimi Code）与社区/第三方素材许可。
 - **HUD**：`RINGS` 计数、`AIR` / `WALL` / `CEILING` 状态 chip、花式/星圈提示条；暂停统计新增 `RINGS` / `TRICKS`；按键提示与触控（新增「跳跃」）更新。
 - **操作变更**：`Space` = 跳跃；`Shift` = 星爆 / 星翻；`L` = 更新日志。其余不变。
@@ -39,7 +39,7 @@
 | 规则测试 | `node dev/v21-rules-test.mjs` → **48 项通过**（星隧表面、花式 ≥324°、星圈分布与分值、侧壁/天顶奖励） |
 | 星语校验 | `node dev/voices-preview.mjs` → 19 骑手 / 8 事件 / 456 句 / **2018 检查通过** |
 | Worker | 6 文件 **48 测试通过**；`npm run typecheck` 通过；本地 DO E2E **50/50 通过** |
-| 独立 QA | v2.1 初稿 PASS 40 / FAIL 0 / WARN 3 / SKIP 2（WARN 为星隧视觉与联机补测项；最终构建复测以维护者归档的 QA 报告定稿为准） |
+| 独立 QA | **PASS 58 / FAIL 0 / WARN 3（低优先视觉/启动观察）/ SKIP 3**（最终构建 `3224c7f5…`；报告 [`docs/QA-v2.1.md`](docs/QA-v2.1.md)） |
 
 ## v2.0 — 匿名同骑 · 13 位骑手 · 312 句星语
 
@@ -64,7 +64,7 @@
 
 ## 先行说明 / 边界
 
-- v2.1 的完整逐项 QA（PASS/FAIL/WARN 与截图）由维护者归档；本公开仓库只保留结论摘要与可复现的单元/规则/星语/Worker/E2E 测试。上一版 QA 仅针对 v2.0 候选 `14ca820b`。
+- v2.1 的完整逐项 QA 报告（**PASS 58 / FAIL 0 / WARN 3 / SKIP 3**）已随仓库分发：[`docs/QA-v2.1.md`](docs/QA-v2.1.md)（45 张截图索引、逐项结果、H 联机与性能数据、遗留 WARN/SKIP）；可复现的单元/规则/星语/Worker/E2E 测试见上表。上一版 QA 仅针对 v2.0 候选 `14ca820b`。
 - M4 导演稿中提到的「撞墙/翻车清零连击」等失败规则**未在 v2.1 实现**；当前是正向计分 + 连击自然衰减（约 10 s 无事件降为 ×1）。以实际手感为准。
 - 旧浏览器若缺少 `DecompressionStream` 会看到友好提示；建议 Chrome 80+ / Edge / Firefox 113+ / Safari 16.4+ 并启用 WebGL2。
 - 历史版本（`releases/`）同样包含公开角色素材（chu-pet、MiniMax M4、社区鲸鱼娘）与原创视觉/文案；[`LICENSE`](LICENSE)、[`LICENSE-ASSETS.md`](LICENSE-ASSETS.md) 与 [`NOTICE.md`](NOTICE.md) 的署名与许可同样适用。
