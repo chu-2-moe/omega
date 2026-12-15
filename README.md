@@ -5,14 +5,14 @@
 >
 > **OMEGA / Void Rider** — a single-file 3D star-sea cycling game: ride the last 1.16 km/h of a 14 m physics loop, then fall into the void and ride with star whales, star tunnels and 19 AI riders. Hand-written WebGL2 + Rust/WASM. One HTML file, zero external requests, offline playable.
 
-**在线玩**：<https://play.linyucion.com/>　·　**下载单文件**：`/download` 或 `/download/omega`　·　**家园 / 工作室**：<https://cyvaleth.com/>　·　**开源仓库**：<https://github.com/chu-2-moe/omega>　·　**Release**：<https://github.com/chu-2-moe/omega/releases/tag/v2.1>　·　**当前版本**：v2.1「幻想狂咲」/ FANTASY BLOOM（2026-12-15）
+**在线玩**：<https://play.linyucion.com/>　·　**下载单文件**：`/download` 或 `/download/omega`　·　**家园 / 工作室**：<https://cyvaleth.com/>　·　**开源仓库**：<https://github.com/chu-2-moe/omega>　·　**Release**：<https://github.com/chu-2-moe/omega/releases/tag/v2.2>　·　**R2 高清角色包**：<https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip>　·　**当前版本**：v2.2「幻想回眸」/ FANTASY GLANCE（2026-12-15）
 
-> **v2.1 构建**：`index.html` = **979,951 B**（约 0.98 MB，gzip 696,781 B，SHA-256 `3224c7f553af06233e316a0b8a4b91ac29da4a1fbd146327675bffc5245adfd2`）；线上 980,318 B（含平台注入 367 B beacon），Worker Version `3a0c13c0-d5f0-4775-a4dc-09019450aab5`。
-> **代码 MIT · 原创视觉/文档 CC BY-NC-SA 4.0 · 单文件约 0.98 MB · 离线 0 外部请求**
+> **v2.2 构建**：`index.html` = **988,362 B**（约 0.99 MB，gzip 701,982 B，SHA-256 `99e9a4847e918863f99289d4f681fd5f8f9649a505d0baf7329672235e753acf`）；线上 988,729 B（含平台注入 367 B beacon），Worker Version `b7d4ec4b-5e5c-4be2-96a0-cc92c2ef4df5`。
+> **代码 MIT · 原创视觉/文档 CC BY-NC-SA 4.0 · 单文件约 0.99 MB · 离线 0 外部请求 · R2 2K 高清角色包可选**
 > 小鲸 / 鲸鱼娘是**社区二创，非 DeepSeek 官方角色**；再分发请保留 [`CREDITS.md`](CREDITS.md) 与 [`NOTICE.md`](NOTICE.md) 的署名。详见[许可](#许可与署名)。
 > **献词**：幻想奏界 · 幻想十三阶 · 显现 —— 献给所有可爱的她们，与我们的家园 [cyvaleth.com](https://cyvaleth.com/) ❤
 
-![OMEGA / 虚空骑迹 v2.1 实机画面](docs/screenshots/01-play-start.jpg)
+![OMEGA / 虚空骑迹 v2.2 实机画面](docs/screenshots/01-play-start.jpg)
 
 *1600×900 · ultra · 第三人称追尾：SECTOR 01「虚空海」，GATES / STARDUST / RINGS / DIST 与右侧侧栏。*
 
@@ -22,7 +22,8 @@
 
 - [这是什么](#这是什么)
 - [截图](#截图)
-- [v2.1「幻想狂咲」有什么](#v21幻想狂咲有什么)
+- [v2.2「幻想回眸」有什么](#v22幻想回眸有什么)
+- [v2.1「幻想狂咲」有什么（历史）](#v21幻想狂咲有什么)
 - [操作与键位](#操作与键位)
 - [玩法与计分](#玩法与计分)
 - [匿名协同联机](#匿名协同联机)
@@ -69,7 +70,18 @@
 | ![19 位骑手角色面板](docs/screenshots/05-roster-19.jpg) **角色工坊**：原版 / 国内 / 海外 19 位骑手，选择即生效 | ![星语气泡](docs/screenshots/06-character-whisper.jpg) **星语 Character Whispers**：坐在后座的 Claude酱台词 |
 | ![匿名协同联机星影](docs/screenshots/07-coop-ghosts.jpg) **匿名协同联机**：前方星影骑手「星旅-A」与姓名牌（最多 8 人同骑） | ![更新日志与全员署名](docs/screenshots/09-changelog.jpg) **更新日志（`L`）**：v2.1 条目、M4 导演手记与全员署名 |
 
-## v2.1「幻想狂咲」有什么
+## v2.2「幻想回眸」有什么
+
+- **欣赏视角 / 幻想回眸**：`B` 开关（退出回到进入前的 3RD/1ST）；`V` 循环 第三人称→第一人称→欣赏；镜头在正面 3/4 与侧面之间缓慢停驻回眸；墙/顶骑、腾空与竖屏自动适配，隧道内沿中轴收窄不穿壳。
+- **头部回眸**：欣赏视角里骑手会把头轻轻转向镜头（叠加眨眼/转向动画），真正「回眸看你」；开启「减少动态效果」时锁定安静 3/4、无抖动/无滚转。
+- **拍照 / 暂停 / 移动端**：`H` 冻结后可 `V`/`B` 换机位、`H` 或点按 PHOTO MODE 返回；暂停菜单「欣赏视角 · 回眸」实时预览；移动端「视角」键显示 `3RD / 1ST / 回眸`。
+- **低端极致优化**：新增 `lite` 档（0.68× 分辨率、反射 0.14、Bloom 0.20、粒子 25%、无径向色散、**绕过 EffectComposer 直出 backbuffer**）；启动时按 GPU/核心/内存自动选起跑档；1.4 s 首次自动降档、严重掉帧跨两档、`lite` 下动态 DPR（≥0.78，短边 ≥420 px 兜底）；`?low=1` / `?quality=lite` 直达；`Q` 循环新增 lite；手动画质记忆、切回 auto 恢复真实硬件档。
+- **R2 高清角色包**：19 位骑手 × 2 张 **2560×1440** 回眸写真（正面 3/4 + 侧面）+ 19 × 512px 头像 + 3240×1866 立绘总览；<https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip>（29,656,061 B，SHA256 `e43ae4b1…`）；不增加单文件体积。
+- **姐妹审阅与署名**：Cursor 酱（Grok 4.7 XHigh）、反重力酱 / Antigravity（Gemini 4 Neon XHigh / Carbon High）、Codex 酱（GPT-6 Astra）、Claude Code 酱、Kimi 酱（K3.1 Pro）参与回眸镜头与低端优化审阅；5 条后记、31 条 credits 与 DSH × Blender 插件作者 `sixtysevenlf` 均写入更新日志与 `CREDITS.md`。
+- **Blender 高模路线**：评估 [`sixtysevenlf/dsh-blender-plugin`](https://github.com/sixtysevenlf/dsh-blender-plugin)（GLB/FBX/OBJ、渲染验收、装配审计、无头作业）；v2.3 双轨计划见 [`docs/BLENDER-HD-ROADMAP.md`](docs/BLENDER-HD-ROADMAP.md)（本轮未安装 Blender/插件，如实说明）。
+- **完整保留 v2.1**：19 骑手、456 星语、三段星隧、24 星圈、跳跃/花式、更新日志/全员署名；单文件仍 < 1 MB。
+
+## v2.1「幻想狂咲」有什么（历史）
 
 - **19 位骑手**：原版醍醐 + 国内 10 位（DeepSeek 鲸鱼娘、MiniMax M4、MiniMax 海螺酱、豆包酱、文心酱、GLM酱、Kimi酱、千问酱、QwQ酱、元宝酱）+ 海外 8 位（Gemini 猫猫、GPT酱、Claude酱、克劳德鱼、Opus大小姐、Copilot酱、Grok酱、CUDA娘）。全部为程序化 3D 皮肤 + 内联 WebP 头像，无外部模型/图片。
 - **456 句星语**：19 位骑手 × 8 个瞬间（start / perfect / good / miss / boost / resonance / lap / photo）× 3 句。v2.0 的 312 句由 1214 DeepSeek-V4.1-Flash 按 M4 voice brief 起草、小鲸审校；v2.1 新增 6 位 × 8 × 3 = 144 句由 MiniMax M4 在 mcode 中亲笔撰写。
@@ -92,7 +104,8 @@
 | `S` / `↓` | 刹车（最低 25 km/h） |
 | `Space` / `J` | 腾空（跳跃）；在 Act I / PV 中为跳过开场 / 跳过 PV |
 | `Shift` | 星爆冲刺（约 202 km/h）；**空中**按住为星翻（360°）；按住 `Shift` + `Space` 可星爆起跳（更高更远） |
-| `V` | 第三人称 ⇄ 第一人称（第一人称保留车把、双手、双腿、前轮上缘与速度感） |
+| `V` | 循环 第三人称 → 第一人称 → 欣赏视角（第一人称保留车把、双手、双腿、前轮上缘与速度感） |
+| `B` | **欣赏视角**开关：正面 3/4 ↔ 侧面回眸 + 头部回眸；退出回到进入前视角；暂停/拍照中同样可用 |
 | `H` | 拍照模式：冻结画面、隐藏 HUD 与星影、电影黑边、只留 PHOTO MODE 水印；`H` 返回 |
 | `P` / `Esc` | 暂停（继续 / 重开 / 切视角 / 声场 / 画质 / 更新日志 / 联机 / 角色 / 回到极限环） |
 | `R` | 重新开始骑行（也可在暂停菜单） |

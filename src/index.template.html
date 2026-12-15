@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#03040c" />
-<title>OMEGA · 虚空骑迹 — 究极进化 / VOID RIDER</title>
-<meta name="description" content="极限环之后，遁入虚空。OMEGA v2.1 幻想狂咲：单文件 3D 星海骑行，带跳跃、星旋/星翻花式、可上墙与骑上隧道顶的三段星隧、空中星圈、19 位 AI 娘骑手与 456 句星语；手写 WebGL2 + Rust/WASM，离线可玩。" />
+<title>OMEGA · 虚空骑迹 — 幻想回眸 / VOID RIDER</title>
+<meta name="description" content="极限环之后，遁入虚空。OMEGA v2.2 幻想回眸：单文件 3D 星海骑行，带跳跃、星旋/星翻花式、可上墙与骑上隧道顶的三段星隧、24 枚星圈、19 位 AI 娘骑手与 456 句星语，以及 B 键「欣赏视角」——正面/侧面回眸，边骑边看可爱的她；手写 WebGL2 + Rust/WASM，离线可玩。" />
 <meta name="author" content="cyvaleth.com · linyucion · 小鲸 × MiniMax M4" />
 <meta name="home" content="https://cyvaleth.com/" />
 <style>/*__OMEGA_CSS__*/</style>
@@ -92,7 +92,7 @@
         <div class="chips">
           <span class="chip" id="fpsChip">FPS —</span>
           <span class="chip wasm" id="wasmChip">RUST/WASM</span>
-          <span class="chip" id="camChip">3RD</span>
+          <span class="chip" id="camChip" title="V 循环视角 · B 欣赏视角">3RD</span>
           <span class="chip coop" id="coopChip" hidden>CO-OP</span>
           <span class="chip trick" id="trickChip" hidden>AIR</span>
         </div>
@@ -148,7 +148,7 @@
     </div>
 
     <div class="hud-hint" id="hudHints">
-      <span><kbd>A</kbd><kbd>D</kbd> 转向 · 星旋</span><span><kbd>W</kbd> 加速</span><span><kbd>S</kbd> 减速</span><span><kbd>SPACE</kbd> 跳跃</span><span><kbd>SHIFT</kbd> 星爆 · 星翻</span><span><kbd>V</kbd> 视角</span><span><kbd>H</kbd> 拍照</span><span><kbd>N</kbd> 联机</span><span><kbd>C</kbd> 角色</span><span><kbd>L</kbd> 日志</span><span><kbd>P</kbd> 暂停</span>
+      <span><kbd>A</kbd><kbd>D</kbd> 转向 · 星旋</span><span><kbd>W</kbd> 加速</span><span><kbd>S</kbd> 减速</span><span><kbd>SPACE</kbd> 跳跃</span><span><kbd>SHIFT</kbd> 星爆 · 星翻</span><span><kbd>V</kbd> 视角</span><span><kbd>B</kbd> 欣赏</span><span><kbd>H</kbd> 拍照</span><span><kbd>N</kbd> 联机</span><span><kbd>C</kbd> 角色</span><span><kbd>L</kbd> 日志</span><span><kbd>P</kbd> 暂停</span>
     </div>
     <div class="hud-audio" id="audioHint"><span class="pulse-dot"></span>点击或按任意键 · 开启声场</div>
     <div class="trick-banner" id="trickBanner" aria-live="polite">
@@ -158,12 +158,12 @@
     </div>
   </div>
 
-  <div id="photoTag" class="photo-tag"><span>PHOTO MODE</span><i>H 返回</i></div>
+  <div id="photoTag" class="photo-tag" role="button" tabindex="0"><span>PHOTO MODE</span><i>V / B 换机位 · H 或点此返回</i></div>
 
   <!-- pause / menu -->
   <div id="pause" class="pause" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
     <div class="pause-card">
-      <div class="p-k">VOYAGE PAUSED · 星海暂歇 · v2.1 幻想狂咲</div>
+      <div class="p-k">VOYAGE PAUSED · 星海暂歇 · v2.2 幻想回眸</div>
       <div class="p-title" id="pauseTitle">暂停</div>
       <div class="p-stats" id="pauseStats"></div>
       <div class="p-actions">
@@ -172,6 +172,7 @@
         <button id="btnPauseChar" class="p-btn" type="button"><span>切换角色</span><kbd>C</kbd></button>
         <button id="btnRestart" class="p-btn" type="button"><span>重新开始</span><kbd>R</kbd></button>
         <button id="btnPausePOV" class="p-btn" type="button"><span>切换视角</span><kbd>V</kbd></button>
+        <button id="btnPauseGlance" class="p-btn" type="button"><span>欣赏视角 · 回眸</span><kbd>B</kbd></button>
         <button id="btnPauseAudio" class="p-btn" type="button"><span>声场</span><kbd>M</kbd></button>
         <button id="btnQuality" class="p-btn" type="button"><span>画质 · 自动</span><kbd>Q</kbd></button>
         <button id="btnPauseLog" class="p-btn" type="button"><span>更新日志 · 全员署名</span><kbd>L</kbd></button>
@@ -180,10 +181,11 @@
       <div class="p-keys">
         <span><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> 转向 · 空中星旋</span>
         <span><kbd>W</kbd> 加速</span><span><kbd>S</kbd> 减速</span><span><kbd>SPACE</kbd> 跳跃</span><span><kbd>SHIFT</kbd> 星爆 · 空中星翻</span>
-        <span><kbd>V</kbd> 第一/第三人称</span><span><kbd>H</kbd> 拍照模式</span><span><kbd>N</kbd> 匿名联机</span><span><kbd>C</kbd> 切换角色</span><span><kbd>L</kbd> 更新日志</span><span><kbd>F</kbd> 全屏</span>
+        <span><kbd>V</kbd> 第三/第一/欣赏</span><span><kbd>B</kbd> 欣赏视角（正面↔侧面回眸）</span><span><kbd>H</kbd> 拍照模式</span><span><kbd>N</kbd> 匿名联机</span><span><kbd>C</kbd> 切换角色</span><span><kbd>L</kbd> 更新日志</span><span><kbd>F</kbd> 全屏</span>
       </div>
-      <div class="p-note">金环 · PERFECT 积攒连击；星屑充能星爆。Space 腾空，A/D 星旋，Shift 星翻；三段星隧的侧壁与天顶都能骑，星圈在等你。</div>
+      <div class="p-note">金环 · PERFECT 积攒连击；星屑充能星爆。Space 腾空，A/D 星旋，Shift 星翻；三段星隧的侧壁与天顶都能骑，星圈在等你。按 <kbd>B</kbd> 或点「欣赏视角」，让她回眸给你看。</div>
       <div class="p-credit">全员 19 位骑手与 AI 协作者署名见「更新日志」；小鲸形象参考：B 站 @ZipZipPipe · @这个刀子真甜 · @上善无形（社区二创，非官方）；像素精灵素材：dsh-pet（Apache-2.0）；其他角色来自 chu-pet；MiniMax M4 原画/表情包/导演稿来自搭档与 M4 本人；Kimi酱 / Kimi Code 独立审阅；我们的家园：cyvaleth.com · 幻想奏界 · 幻想十三阶 · 显现。</div>
+      <a class="p-hd" href="https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip" target="_blank" rel="noopener">✨ 幻想回眸 · 高清角色写真包（19 位骑手 2K 写真 + 512px 头像 + 立绘总览）· R2 免费下载 ↗</a>
     </div>
   </div>
 
@@ -192,8 +194,8 @@
     <div class="cl-card">
       <button id="changelogClose" class="net-close" type="button" aria-label="关闭更新日志">×</button>
       <div class="cl-k">CHANGELOG · 更新日志</div>
-      <div class="cl-title" id="clTitle">OMEGA v2.1 · 幻想狂咲</div>
-      <div class="cl-sub">FANTASY BLOOM · 19 位骑手 · 星隧 / 花式 / 星圈 · 极致性能 × 极致小巧</div>
+      <div class="cl-title" id="clTitle">OMEGA v2.2 · 幻想回眸</div>
+      <div class="cl-sub">FANTASY GLANCE · 19 位骑手 · 欣赏视角 / 星隧 / 花式 / 星圈 · 极致性能 × 极致小巧</div>
       <div id="changelogBody" class="cl-body"></div>
       <div class="cl-actions"><button id="changelogClose2" class="net-btn primary" type="button">回到星海 →</button><span class="cl-hint">L 打开 · Esc 关闭 · 全员署名与许可都在这里</span></div>
     </div>
@@ -206,7 +208,7 @@
       <button id="touchRight" class="t-btn" type="button" aria-label="右转">▶</button>
     </div>
     <div class="touch-act">
-      <button id="touchPOV" class="t-btn small" type="button" aria-label="切换视角">视角</button>
+      <button id="touchPOV" class="t-btn small" type="button" aria-label="切换视角：第三/第一/欣赏">视角</button>
       <button id="touchJump" class="t-btn jump" type="button" aria-label="跳跃">跳跃</button>
       <button id="touchBoost" class="t-btn boost" type="button" aria-label="星爆">星爆</button>
     </div>

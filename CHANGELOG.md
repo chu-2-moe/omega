@@ -1,8 +1,23 @@
 # 更新日志 · Changelog
 
-> 在线玩：<https://play.linyucion.com/>　·　家园 / 工作室：<https://cyvaleth.com/>　·　开源仓库：<https://github.com/chu-2-moe/omega>　·　Release：<https://github.com/chu-2-moe/omega/releases/tag/v2.1>
+> 在线玩：<https://play.linyucion.com/>　·　家园 / 工作室：<https://cyvaleth.com/>　·　开源仓库：<https://github.com/chu-2-moe/omega>　·　Release：<https://github.com/chu-2-moe/omega/releases/tag/v2.2>
 > 本文件与游戏内更新日志（[`src/changelog.js`](src/changelog.js)）保持同步；改版本号或条目时请同时更新两处。
-> 历史单文件构建保存在 [`releases/`](releases/README.md)；当前线上只发布 v2.1，旧版本作为可下载归档保留。
+> 历史单文件构建保存在 [`releases/`](releases/README.md)；当前线上只发布 v2.2，旧版本（v2.1、凌晨 v2.0、QA 候选）作为可下载归档保留。
+
+## v2.2 — 幻想回眸 / FANTASY GLANCE
+
+**发布日期**：2026-12-15 · **版本**：2.2.0 · **构建**：988,362 B（SHA-256 `99e9a484…`，gzip 701,982 B）· **线上**：988,729 B，Worker `b7d4ec4b…`
+
+**姐妹审阅**：Cursor 酱（Grok 4.7 XHigh）× 反重力酱 / Antigravity（Gemini 4 Neon XHigh / Carbon High）× Codex 酱（GPT-6 Astra）× Claude Code 酱 × Kimi 酱（K3.1 Pro）
+
+- **欣赏视角「幻想回眸 / FANTASY GLANCE」**：`B` 开关（退出回到进入前视角）；`V` 循环 第三人称→第一人称→欣赏；正面 3/4 ↔ 侧面缓慢停驻回眸；墙/顶骑、腾空、竖屏自动适配，隧道内沿中轴收窄不穿壳。
+- **头部回眸**：欣赏视角里骑手头部以阻尼轻转向镜头（叠加眨眼/转向动画）；减少动态效果时锁定安静 3/4，无抖动/无滚转。
+- **拍照 / 暂停 / 移动端**：`H` 冻结后 `V`/`B` 换机位、`H` 或点按 PHOTO MODE 返回；暂停菜单「欣赏视角 · 回眸」实时预览；移动端「视角」键显示 `3RD / 1ST / 回眸`。
+- **低端极致优化**：新增 `lite` 档（0.68× 分辨率、反射 0.14、Bloom 0.20、粒子 25%、无径向色散、**绕过 EffectComposer 直出 backbuffer**）；启动时按 GPU/核心/内存探测起跑档；1.4 s 首检、严重掉帧跨两档、`lite` 下动态 DPR（≥0.78，短边 ≥420 px 兜底）；`?low=1` / `?quality=lite` 直达；`Q` 新增 lite；手动画质记忆、切回 auto 恢复硬件档。
+- **R2 高清角色包**：19 骑手 × 2 张 2560×1440 回眸写真 + 19 × 512px 头像 + 3240×1866 立绘总览；<https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip>（29,656,061 B，SHA256 `e43ae4b1…`）；不增加单文件体积。
+- **姐妹署名**：更新日志 `.cl-sisters`（5 条后记）、31 条 credits、DSH × Blender 插件作者 `sixtysevenlf`。
+- **Blender 高模路线**：评估 `sixtysevenlf/dsh-blender-plugin`；v2.3 双轨（本体轻量 + R2 可选 GLB 高模）见 [`docs/BLENDER-HD-ROADMAP.md`](docs/BLENDER-HD-ROADMAP.md)（本轮未安装 Blender/插件，如实说明）。
+- **保留 v2.1 全部内容**：19 骑手、456 星语、三段星隧、24 星圈、跳跃/花式、更新日志/全员署名；单文件仍 < 1 MB。
 
 ## v2.1 — 幻想狂咲 / FANTASY BLOOM
 

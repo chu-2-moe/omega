@@ -16,7 +16,7 @@ import {
 } from './net.js';
 import { CHARACTERS, CHAR_GROUPS, getCharacter } from './characters.js';
 import { pickVoiceLine, shouldVoice, VOICE_RULES } from './character-voices.js';
-import { CHANGELOG, VERSION, BUILD_NAME, DIRECTOR_NOTE, CAST, AI_CREDITS, LINKS, DEDICATION } from './changelog.js';
+import { CHANGELOG, VERSION, BUILD_NAME, DIRECTOR_NOTE, CAST, AI_CREDITS, SISTER_NOTES, LINKS, DEDICATION } from './changelog.js';
 import {
   createAir, resetAir, launchAir, stepAir, trickResult, ringTouches,
   WALL_ANGLE, CEIL_ANGLE, createWallState, resetWallState, stepWallAward, TRICK_BONUS
@@ -59,9 +59,12 @@ const S = {
   score: 0, combo: 1, comboMax: 1, best: 0, gatesPassed: 0, orbsCollected: 0,
   nextGate: 0, nextOrb: 0, sector: 0, lap: 1, comboDeadline: 0, lastGateT: 0,
   cameraMode: '3rd', camPos: new THREE.Vector3(), camLook: new THREE.Vector3(), camFov: 58, camRoll: 0, camSnap: true,
+  camPrev: '3rd',
+  glance: { ahead: 5.0, side: 0, height: 1.92, orbit: 0 },
+  glanceOverride: null,
   keys: {}, touch: { left: false, right: false, boost: false },
   photo: false, sound: null, isTouch: false, reducedMotion: false,
-  quality: 'ultra', qualityMode: 'auto', initialQuality: 'ultra', autoLast: 0, autoFrames: [],
+  quality: 'ultra', qualityMode: 'auto', initialQuality: 'ultra', deviceQuality: 'ultra', autoDpr: 1, autoLast: 0, autoFrames: [],
   fps: 60, p95: 16.7, fpsFrames: [], fpsLast: 0, perfAt: 0,
   hintAt: 0, hintHidden: false, playT: 0,
   prevBoost: false, wasmReady: false, audioHardError: null,
@@ -84,8 +87,44 @@ try {
   S.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   S.isTouch = window.matchMedia('(pointer: coarse)').matches || window.innerWidth <= 820;
 } catch (e) {}
-S.initialQuality = (S.isTouch && window.innerWidth <= 1100) || window.innerWidth < 900 ? 'high' : 'ultra';
+/* v2.2 low-end first: choose a safe boot tier from GPU / cores / memory (and allow ?quality=lite|eco...&low=1). */
+function detectDeviceQuality() {
+  try {
+    const cores = navigator.hardwareConcurrency || 8;
+    const mem = navigator.deviceMemory || 8;
+    let gpu = '';
+    const c = document.createElement('canvas');
+    const gl = c.getContext('webgl2') || c.getContext('webgl');
+    if (gl) {
+      const ext = gl.getExtension('WEBGL_debug_renderer_info');
+      if (ext) gpu = String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) || '');
+      const lose = gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
+    }
+    if (/swiftshader|llvmpipe|software|microsoft basic|basic render/i.test(gpu)) return 'lite';
+    if (mem <= 2 || cores <= 2) return 'eco';
+    const weak = /intel.*(hd|uhd) graphics|mali-[4-7]|adreno [3-5]|powervr/i.test(gpu);
+    const strong = /nvidia|geforce|rtx|gtx|radeon|\brx\s?\d|apple m[1-9]|apple gpu/i.test(gpu);
+    if (mem <= 4 || cores <= 4 || weak) return 'balanced';
+    if (S.isTouch || window.innerWidth < 900) return (mem >= 8 && cores >= 8) ? 'high' : 'balanced';
+    if (!gpu) return 'high';               // unknown GPU → conservative, not ultra
+    if (strong && mem >= 8 && cores >= 4) return 'ultra';
+    return 'high';
+  } catch (e) { return 'ultra'; }
+}
+S.deviceQuality = detectDeviceQuality();
+S.initialQuality = S.deviceQuality;
 S.quality = S.initialQuality;
+try {
+  const sp = new URLSearchParams(location.search);
+  const want = (sp.get('quality') || '').toLowerCase();
+  if (sp.get('low') === '1' || sp.get('low') === 'true') { S.qualityMode = 'lite'; S.quality = 'lite'; }
+  else if (['ultra', 'high', 'balanced', 'eco', 'lite'].includes(want)) { S.qualityMode = want; S.quality = want; }
+  else if (want === 'auto') { S.qualityMode = 'auto'; }
+  else {
+    const saved = localStorage.getItem('omega_quality_v1');
+    if (['ultra', 'high', 'balanced', 'eco', 'lite'].includes(saved)) { S.qualityMode = saved; S.quality = saved; }
+  }
+} catch (e) {}
 S.net.name = loadStarName();
 
 const TMP = {
@@ -512,6 +551,8 @@ function updatePause() {
   ];
   const el = $('pauseStats');
   if (el) el.innerHTML = items.map(([k, v]) => `<div class="p-stat"><span>${k}</span><b>${v}</b></div>`).join('');
+  { const pg = $('btnPauseGlance'); if (pg) { const s = pg.querySelector('span'); if (s) s.textContent = S.cameraMode === 'beauty' ? '欣赏视角 · 开' : '欣赏视角 · 回眸'; } }
+  { const pv = $('btnPausePOV'); if (pv) { const s = pv.querySelector('span'); if (s) s.textContent = S.cameraMode === 'beauty' ? '切换视角 · 回眸' : S.cameraMode === '1st' ? '切换视角 · 第一' : '切换视角 · 第三'; } }
   refreshButtons();
 }
 function setPaused(v) {
@@ -528,6 +569,7 @@ function setPaused(v) {
     try { sound.duck(false); } catch (e) {}
     lastFrame = performance.now();
     S.acc = 0;
+    S.fpsFrames.length = 0; S.p95 = 0; S.autoLast = performance.now();
     refreshButtons();
   }
 }
@@ -562,7 +604,7 @@ function toggleFull() {
 }
 function toggleAudio() { sound.toggle(); refreshButtons(); }
 function cycleQuality() {
-  const modes = ['auto', 'ultra', 'high', 'balanced', 'eco'];
+  const modes = ['auto', 'ultra', 'high', 'balanced', 'eco', 'lite'];
   const i = modes.indexOf(S.qualityMode);
   const next = modes[(i + 1) % modes.length];
   applyQuality(next);
@@ -571,11 +613,15 @@ function cycleQuality() {
 }
 function applyQuality(mode) {
   S.qualityMode = mode;
-  S.quality = mode === 'auto' ? S.initialQuality : mode;
+  S.quality = mode === 'auto' ? S.deviceQuality : mode;
+  try { if (mode === 'auto') localStorage.removeItem('omega_quality_v1'); else localStorage.setItem('omega_quality_v1', mode); } catch (e) {}
+  S.autoDpr = 1;
+  try { if (S.world && S.world.setDprScale) S.world.setDprScale(1); } catch (e) {}
   try { if (S.world && S.world.setQuality) S.world.setQuality(S.quality); } catch (e) {}
   S.autoLast = performance.now();
   S.fpsFrames.length = 0;
   S.autoFrames.length = 0;
+  S.p95 = 0;
   refreshButtons();
 }
 /* ---------------- changelog modal (L / pause menu) ---------------- */
@@ -593,6 +639,7 @@ function renderChangelog() {
   }).join('');
   const cast = CAST.map(([name, desc]) => `<div class="cl-credit"><b>${escHtml(name)}</b><span>${escHtml(desc)}</span></div>`).join('');
   const ai = AI_CREDITS.map(([name, desc]) => `<div class="cl-credit"><b>${escHtml(name)}</b><span>${escHtml(desc)}</span></div>`).join('');
+  const sisters = SISTER_NOTES.map(([name, text]) => `<div class="cl-sister"><p>“${escHtml(text)}”</p><b>—— ${escHtml(name)}</b></div>`).join('');
   el.innerHTML = `
     <div class="cl-note"><span>DIRECTOR'S NOTE</span><p>${escHtml(DIRECTOR_NOTE)}</p></div>
     <div class="cl-section-k">CHANGELOG · 版本更新日志</div>
@@ -601,7 +648,10 @@ function renderChangelog() {
     <div class="cl-credits">${cast}</div>
     <div class="cl-section-k">AI COLLABORATORS · 一起造梦的大家</div>
     <div class="cl-credits">${ai}</div>
+    <div class="cl-section-k">SISTERS' GLANCE · 姐妹们的回眸与优化后记</div>
+    <div class="cl-sisters">${sisters}</div>
     <div class="cl-dedication">${escHtml(DEDICATION)}　·　${escHtml('cyvaleth.com')}　·　献给所有可爱的她们 ❤</div>
+    <div class="cl-hdpack">✨ 高清角色写真包（R2 免费下载）：<a href="${escHtml(LINKS.hdPack)}" target="_blank" rel="noopener">19 位骑手 · 2K 写真 × 2 + 512px 头像 + 全员立绘总览 →</a></div>
     <div class="cl-foot">形象与素材来源：首发页 whale.chu-2.moe（7348 个 clip-path）· B 站 @ZipZipPipe · @这个刀子真甜 · @上善无形（社区二创，非官方）· dsh-pet（Apache-2.0）· chu-pet 官方角色 · MiniMax M4 原画/表情包（搭档提供）。本作是社区鲸鱼娘的又一次二创；再分发请保留全部署名与许可。<br>我们的家园：${escHtml(LINKS.home)}　·　在线：${escHtml(LINKS.play)}　·　公众号 linyucion　·　${escHtml(BUILD_NAME)} ${escHtml(VERSION)}</div>`;
 }
 function openChangelog() {
@@ -629,10 +679,12 @@ function setupUI() {
   $('btnAudio').addEventListener('click', toggleAudio);
   $('btnPause').addEventListener('click', () => { if (S.photo) setPhoto(false); setPaused(true); });
   $('btnPhoto').addEventListener('click', togglePhoto);
+  const pt = $('photoTag'); if (pt) pt.addEventListener('click', () => { if (S.photo) setPhoto(false); });
   $('btnFull').addEventListener('click', toggleFull);
   $('btnResume').addEventListener('click', () => setPaused(false));
   $('btnRestart').addEventListener('click', () => restartRun(true));
   $('btnPausePOV').addEventListener('click', () => { togglePOV(); updatePause(); });
+  const pg = $('btnPauseGlance'); if (pg) pg.addEventListener('click', () => { toggleBeauty(); updatePause(); });
   $('btnPauseAudio').addEventListener('click', () => { toggleAudio(); updatePause(); });
   $('btnQuality').addEventListener('click', () => { cycleQuality(); updatePause(); });
   const pl = $('btnPauseLog'); if (pl) pl.addEventListener('click', () => openChangelog());
@@ -1423,12 +1475,14 @@ function applyRiderTransform() {
 }
 function resetCameraToChase() {
   S.cameraMode = '3rd';
+  S.camPrev = '3rd';
   S.camSnap = true;
+  S.fpsFrames.length = 0; S.p95 = 0; S.autoLast = performance.now();
   if (S.camUp) S.camUp.set(0, 1, 0);
   S.camFov = 59;
   S.camRoll = 0;
   if (S.rider && S.rider.setPOV) S.rider.setPOV(false);
-  const chip = $('camChip'); if (chip) chip.textContent = '3RD';
+  const chip = $('camChip'); if (chip) { chip.textContent = '3RD'; chip.className = 'chip'; }
 }
 function updatePlayCamera(dt) {
   if (!S.camera) return;
@@ -1459,6 +1513,40 @@ function updatePlayCamera(dt) {
     kLook = 1 - Math.exp(-dt * 22);
     if (S.camSnap) { S.camPos.copy(eye); S.camLook.copy(look); S.camSnap = false; }
     else { S.camPos.lerp(eye, kPos); S.camLook.lerp(look, kLook); }
+  } else if (S.cameraMode === 'beauty') {
+    // v2.2「幻想回眸」— beauty / glance camera: slow orbit between front 3/4 and side,
+    // anchored to the flat track frame so it never clips the tunnel shell on wall/ceiling rides.
+    // Shaped wave: lingers near the side views and passes quickly through dead-front,
+    // so the handlebars never block the face for long. Reduced-motion locks a calm 3/4.
+    const u = Math.sin(S.worldTime * 0.36);
+    const o = (S.glanceOverride != null) ? S.glanceOverride : (S.reducedMotion ? 0.55 : Math.sign(u) * Math.pow(Math.abs(u), 0.72));
+    let ahead = 4.2 - 0.75 * o + sp * 0.3 + (airborne ? 0.35 : 0);
+    let height = (S.reducedMotion ? 1.64 : (1.64 + 0.14 * Math.cos(S.worldTime * 0.27))) + (airborne ? Math.min(1.0, (S.air.y || 0) * 0.32) : 0);
+    const portrait = (S.camera && S.camera.aspect < 0.9) ? 1 : 0;
+    ahead += portrait * 1.1;
+    const sCam = b.s + ahead;
+    // sample the track ahead (instead of linear extrapolation) so slopes/curves keep the
+    // camera on the tunnel centreline; clamp lateral offset inside tunnels.
+    const gf = S.gframe || (S.gframe = {});
+    S.track.frame(sCam, gf);
+    const tun = S.track.tunnelWeight ? S.track.tunnelWeight(sCam) : 0;
+    const side = 2.9 * o * (1 - 0.26 * tun);
+    const cam = TMP.v1.set(
+      gf.p.x + gf.R.x * side,
+      gf.p.y + height,
+      gf.p.z + gf.R.z * side
+    );
+    const look = TMP.v2.set(
+      p.x + U.x * 1.38 + T.x * 0.12,
+      p.y + U.y * 1.38 + T.y * 0.12,
+      p.z + U.z * 1.38 + T.z * 0.12
+    );
+    S.glance.ahead = ahead; S.glance.side = side; S.glance.height = height; S.glance.orbit = o;
+    const fovBase = 41 + portrait * 4;
+    fovT = S.reducedMotion ? fovBase : (fovBase + sp * 4 + (boosting ? 2 : 0) + (airborne ? 2 : 0));
+    rollT = S.reducedMotion ? 0 : (-b.lean * 0.12 + Math.sin(S.worldTime * 0.37) * 0.01);
+    // direct placement: a lagging lerp would trail behind a 40 m/s rider and lose the framing
+    S.camPos.copy(cam); S.camLook.copy(look); S.camSnap = false;
   } else {
     const bankK = clamp(Math.abs(sf.bank || 0) / 1.8, 0, 1);
     const ds = -7.25 - sp * 0.9 - (boosting ? 0.35 : 0) - (airborne ? 0.55 : 0) + bankK * 1.35;
@@ -1484,8 +1572,10 @@ function updatePlayCamera(dt) {
   S.camFov += (fovT - S.camFov) * (1 - Math.exp(-dt * 3.4));
   S.camRoll += (rollT - S.camRoll) * (1 - Math.exp(-dt * 5));
   if (!S.camUp) S.camUp = new THREE.Vector3(0, 1, 0);
-  if (snapUp) S.camUp.set(U.x, U.y, U.z);
-  else S.camUp.lerp(TMP.v3.set(U.x, U.y, U.z), 1 - Math.exp(-dt * 8.5));
+  const beautyUp = S.cameraMode === 'beauty';
+  const upX = beautyUp ? 0 : U.x, upY = beautyUp ? 1 : U.y, upZ = beautyUp ? 0 : U.z;
+  if (snapUp) S.camUp.set(upX, upY, upZ);
+  else S.camUp.lerp(TMP.v3.set(upX, upY, upZ), 1 - Math.exp(-dt * 8.5));
   if (S.camUp.lengthSq() < 1e-6) S.camUp.set(0, 1, 0);
   S.camUp.normalize();
   // boost / speed shake
@@ -1493,6 +1583,7 @@ function updatePlayCamera(dt) {
   if (!S.reducedMotion) {
     const t = S.worldTime;
     shake = (boosting ? 0.045 : 0) + (sp > 0.72 ? 0.014 : 0) + (airborne ? 0.012 : 0);
+    if (S.cameraMode === 'beauty') shake = 0;
     const sx = Math.sin(t * 41.3) * shake + Math.sin(t * 27.1 + 1.2) * shake * 0.6;
     const sy = Math.cos(t * 37.7) * shake * 0.8;
     const sr = Math.sin(t * 31.1) * shake * 0.035;
@@ -1507,6 +1598,30 @@ function updatePlayCamera(dt) {
   S.camera.rotateZ(S.camRoll);
   S.camera.fov = S.camFov;
   S.camera.updateProjectionMatrix();
+}
+/* v2.2「如临」：在欣赏视角里让骑手的头轻轻转向镜头，形成回眸对视感。
+ * Rider's own update() writes the base head rotation every frame; we add a damped
+ * look-at offset after rider.update(), so it never fights the blink/steer animation. */
+function applyGlanceLook(dt) {
+  if (S.cameraMode !== 'beauty' || !S.rider || !S.rider.group) return;
+  if (!S.riderHead || !S.riderHead.parent) S.riderHead = S.rider.group.getObjectByName('head');
+  const head = S.riderHead;
+  if (!head) return;
+  try {
+    S.rider.group.updateMatrixWorld();
+    const cl = TMP.v4.copy(S.camPos);
+    S.rider.group.worldToLocal(cl);
+    const dx = cl.x - 0.0, dy = cl.y - 1.58, dz = cl.z - 0.10;
+    const horiz = Math.hypot(dx, dz) || 1;
+    const yawT = clamp(Math.atan2(dx, dz) * 0.62, -0.5, 0.5);
+    const pchT = clamp(-Math.atan2(dy, horiz) * 0.5, -0.18, 0.18);
+    if (!S.gaze) S.gaze = { yaw: 0, pitch: 0 };
+    const k = 1 - Math.exp(-(dt || 0.016) * 4.5);
+    S.gaze.yaw += (yawT - S.gaze.yaw) * k;
+    S.gaze.pitch += (pchT - S.gaze.pitch) * k;
+    head.rotation.y += S.gaze.yaw;
+    head.rotation.x += S.gaze.pitch;
+  } catch (e) {}
 }
 function samplePV(t) {
   const keys = PV.keys;
@@ -1555,7 +1670,8 @@ function startPV() {
   resetRunExtras(S.bike.s); S.tricks = 0; S.camUp.set(0, 1, 0);
   S.sector = 0; S.photo = false; document.body.classList.remove('is-photo', 'is-hint-hidden');
   S.pvStart = performance.now(); S.pvT = 0;
-  S.cameraMode = '3rd'; S.camSnap = true;
+  S.cameraMode = '3rd'; S.camPrev = '3rd'; S.camSnap = true;
+  { const cc = $('camChip'); if (cc) { cc.textContent = '3RD'; cc.className = 'chip'; } }
   if (S.rider && S.rider.setPOV) S.rider.setPOV(false);
   try { if (S.ghosts && S.ghosts.group) S.ghosts.group.visible = false; } catch (e) {}
   try {
@@ -1767,6 +1883,7 @@ function tickPlay(dt) {
     const stPhoto = makeState('play');
     try {
       S.rider.update(0, S.worldTime, stPhoto);
+      applyGlanceLook(0.016);
       if (S.ghosts) S.ghosts.update(0, S.worldTime, stPhoto);
       S.world.update(0, S.worldTime, stPhoto);
       if (S.celestial) S.celestial.update(0, S.worldTime, stPhoto);
@@ -1797,6 +1914,7 @@ function tickPlay(dt) {
   updateWallAwards(dt);
   S.rider.update(dt, S.worldTime, makeState('play'));
   updatePlayCamera(dt);
+  applyGlanceLook(dt);
   const st = makeState('play');
   try {
     if (S.ghosts) { if (S.ghosts.group) S.ghosts.group.visible = true; S.ghosts.update(dt, S.worldTime, st); }
@@ -1942,15 +2060,38 @@ function restartRun(fromPause) {
   S.hintAt = performance.now();
   setTimeout(() => { const b = $('sectorBanner'); if (b) b.classList.remove('show'); }, 2600);
 }
+const CAM_LABELS = { '3rd': '3RD', '1st': '1ST', beauty: 'GLANCE' };
+function applyCameraMode(mode, opts = {}) {
+  if (!CAM_LABELS[mode]) return;
+  if (mode === 'beauty' && S.cameraMode !== 'beauty') S.camPrev = S.cameraMode;
+  S.cameraMode = mode;
+  S.camSnap = true;
+  try { if (S.rider && S.rider.setPOV) S.rider.setPOV(mode === '1st'); } catch (e) {}
+  const chip = $('camChip');
+  if (chip) { chip.textContent = CAM_LABELS[mode]; chip.className = 'chip' + (mode === 'beauty' ? ' glance' : ''); }
+  try { sound.ui(); } catch (e) {}
+  if (!opts.silent && (S.mode === 'play' || S.photo)) {
+    const msg = mode === '1st'
+      ? ['FIRST PERSON', '第一人称 · 风从耳边过']
+      : mode === 'beauty'
+        ? ['FANTASY GLANCE', '幻想回眸 · 转向不变，她在看你']
+        : ['THIRD PERSON', '第三人称 · 星海在身后'];
+    showFeed(msg[0], msg[1], 'good', true);
+  }
+  { const tp = $('touchPOV'); if (tp) tp.textContent = mode === 'beauty' ? '回眸' : mode === '1st' ? '1ST' : '3RD'; }
+  if (S.mode === 'pause') {
+    try { applyRiderTransform(); updatePlayCamera(0.016); } catch (e) {}
+  }
+  if (S.mode === 'pause') updatePause();
+}
 function togglePOV() {
   if (S.mode !== 'play' && S.mode !== 'pause') return;
-  S.cameraMode = S.cameraMode === '3rd' ? '1st' : '3rd';
-  S.camSnap = true;
-  try { if (S.rider && S.rider.setPOV) S.rider.setPOV(S.cameraMode === '1st'); } catch (e) {}
-  const chip = $('camChip'); if (chip) chip.textContent = S.cameraMode === '1st' ? '1ST' : '3RD';
-  try { sound.ui(); } catch (e) {}
-  if (S.mode === 'play') showFeed(S.cameraMode === '1st' ? 'FIRST PERSON' : 'THIRD PERSON', S.cameraMode === '1st' ? '第一人称 · 风从耳边过' : '第三人称 · 星海在身后', 'good', true);
-  if (S.mode === 'pause') updatePause();
+  const order = ['3rd', '1st', 'beauty'];
+  applyCameraMode(order[(order.indexOf(S.cameraMode) + 1) % order.length]);
+}
+function toggleBeauty() {
+  if (S.mode !== 'play' && S.mode !== 'pause') return;
+  applyCameraMode(S.cameraMode === 'beauty' ? (S.camPrev || '3rd') : 'beauty');
 }
 function saveBest() {
   try { localStorage.setItem('omega_best_v1', String(Math.round(S.best))); } catch (e) {}
@@ -2027,7 +2168,8 @@ function updateHud(force) {
   setTxt('hudSector', 'SECTOR 0' + (S.sector + 1) + ' · ' + sec.name);
   setTxt('hudLap', 'LAP ' + pad(S.lap, 2));
   setTxt('fpsChip', 'FPS ' + Math.round(S.fps));
-  setTxt('camChip', S.cameraMode === '1st' ? '1ST' : '3RD');
+  { const cc = $('camChip'); if (cc) { const lab = CAM_LABELS[S.cameraMode] || '3RD'; if (cc.textContent !== lab) cc.textContent = lab; const cls = 'chip' + (S.cameraMode === 'beauty' ? ' glance' : ''); if (cc.className !== cls) cc.className = cls; } }
+  { const tp = $('touchPOV'); if (tp) { const lab = S.cameraMode === 'beauty' ? '回眸' : S.cameraMode === '1st' ? '1ST' : '3RD'; if (tp.textContent !== lab) tp.textContent = lab; } }
   const ba = $('btnAudio'); if (ba) ba.classList.toggle('on', !!(sound.on && !sound.muted));
   const tc = $('trickChip');
   if (tc) {
@@ -2049,7 +2191,9 @@ function updateHud(force) {
    ============================================================ */
 function tickPerf(dt, allowAuto) {
   const now = performance.now();
-  S.fpsFrames.push(dt);
+  // use the unclamped RAF gap so a real 10–20 fps stall is not hidden as 20–30 fps
+  const raw = (S.rawDt && S.rawDt > 0) ? Math.min(0.5, Math.max(0.0001, S.rawDt)) : dt;
+  S.fpsFrames.push(raw);
   if (S.fpsFrames.length > 120) S.fpsFrames.shift();
   if (now - S.perfAt > 480) {
     S.perfAt = now;
@@ -2062,20 +2206,33 @@ function tickPerf(dt, allowAuto) {
       const chip = $('fpsChip'); if (chip) chip.textContent = 'FPS ' + Math.round(S.fps);
     }
   }
-  if (allowAuto && S.qualityMode === 'auto' && S.mode === 'play' && !S.photo && now - S.playT > 3200 && now - S.autoLast > 2500) {
+  // v2.2 low-end: reach a playable tier fast (first check ~1.4 s), drop 2 tiers on
+  // severe stalls, and once at `lite` fall back to a lower internal DPR if still slow.
+  if (allowAuto && S.qualityMode === 'auto' && S.mode === 'play' && !S.photo && now - S.playT > 1400 && now - S.autoLast > 1400) {
     const arr = S.fpsFrames.filter((d) => d > 0.0005);
-    if (arr.length > 45) {
+    if (arr.length > 24) {
       const avg = arr.reduce((a, b) => a + b, 0) / arr.length;
       const fps = 1 / avg;
-      if (fps < 46) {
-        const order = ['eco', 'balanced', 'high', 'ultra'];
+      const bad = fps < 48 || S.p95 > 30;
+      if (bad) {
+        const order = ['lite', 'eco', 'balanced', 'high', 'ultra'];
         const i = order.indexOf(S.quality);
-        if (i > 0) {
-          S.quality = order[i - 1];
+        const steps = (fps < 28 || S.p95 > 45) ? 2 : 1;
+        const next = order[Math.max(0, (i < 0 ? 4 : i) - steps)];
+        if (next !== S.quality) {
+          S.quality = next;
           S.autoLast = now;
           S.fpsFrames.length = 0;
           try { S.world.setQuality(S.quality); } catch (e) {}
           refreshButtons();
+        } else if (S.quality === 'lite' && (fps < 42 || S.p95 > 32) && S.autoDpr > 0.78) {
+          S.autoDpr = Math.max(0.78, S.autoDpr * 0.85);
+          S.autoLast = now;
+          S.fpsFrames.length = 0;
+          try { if (S.world.setDprScale) S.world.setDprScale(S.autoDpr); } catch (e) {}
+          refreshButtons();
+        } else {
+          S.autoLast = now;
         }
       } else {
         S.autoLast = now;
@@ -2087,7 +2244,7 @@ function tickPerf(dt, allowAuto) {
 /* ============================================================
    input
    ============================================================ */
-const GAME_CODES = new Set(['KeyA', 'KeyD', 'ArrowLeft', 'ArrowRight', 'KeyW', 'ArrowUp', 'KeyS', 'ArrowDown', 'ShiftLeft', 'ShiftRight', 'Space', 'KeyJ', 'KeyV', 'KeyP', 'KeyR', 'KeyM', 'KeyH', 'KeyF', 'KeyQ', 'KeyN', 'KeyC', 'KeyL', 'Escape', 'Enter']);
+const GAME_CODES = new Set(['KeyA', 'KeyD', 'ArrowLeft', 'ArrowRight', 'KeyW', 'ArrowUp', 'KeyS', 'ArrowDown', 'ShiftLeft', 'ShiftRight', 'Space', 'KeyJ', 'KeyV', 'KeyB', 'KeyP', 'KeyR', 'KeyM', 'KeyH', 'KeyF', 'KeyQ', 'KeyN', 'KeyC', 'KeyL', 'Escape', 'Enter']);
 function onKeyDown(e) {
   noteGesture();
   const k = e.code;
@@ -2120,7 +2277,8 @@ function onKeyDown(e) {
     else if (k === 'KeyN') { e.preventDefault(); setPhoto(false); openNetLobby(); }
     else if (k === 'KeyC') { e.preventDefault(); setPhoto(false); openCharPanel(); }
     else if (k === 'KeyL') { e.preventDefault(); setPhoto(false); openChangelog(); }
-    else if (k === 'KeyV') { e.preventDefault(); togglePOV(); }
+    else if (k === 'KeyV') { e.preventDefault(); if (!e.repeat) togglePOV(); }
+    else if (k === 'KeyB') { e.preventDefault(); if (!e.repeat) toggleBeauty(); }
     else if (k === 'KeyM') { e.preventDefault(); toggleAudio(); }
     return;
   }
@@ -2130,6 +2288,7 @@ function onKeyDown(e) {
     else if (k === 'KeyC') { e.preventDefault(); if (!e.repeat) openCharPanel(); }
     else if (k === 'KeyR') { e.preventDefault(); if (!e.repeat) restartRun(true); }
     else if (k === 'KeyV') { e.preventDefault(); if (!e.repeat) { togglePOV(); updatePause(); } }
+    else if (k === 'KeyB') { e.preventDefault(); if (!e.repeat) { toggleBeauty(); updatePause(); } }
     else if (k === 'KeyM') { e.preventDefault(); if (!e.repeat) { toggleAudio(); updatePause(); } }
     else if (k === 'KeyQ') { e.preventDefault(); if (!e.repeat) { cycleQuality(); updatePause(); } }
     else if (k === 'KeyL') { e.preventDefault(); if (!e.repeat) openChangelog(); }
@@ -2138,9 +2297,10 @@ function onKeyDown(e) {
   }
   if (S.mode === 'play') {
     if (!GAME_CODES.has(k)) return;
-    if (e.repeat && ['KeyV', 'KeyP', 'KeyR', 'KeyM', 'KeyH', 'KeyF', 'KeyQ', 'KeyN', 'KeyC', 'KeyL', 'Escape'].includes(k)) { e.preventDefault(); return; }
+    if (e.repeat && ['KeyV', 'KeyB', 'KeyP', 'KeyR', 'KeyM', 'KeyH', 'KeyF', 'KeyQ', 'KeyN', 'KeyC', 'KeyL', 'Escape'].includes(k)) { e.preventDefault(); return; }
     e.preventDefault();
     if (k === 'KeyV') { togglePOV(); return; }
+    if (k === 'KeyB') { toggleBeauty(); return; }
     if (k === 'KeyP' || k === 'Escape') { setPaused(true); return; }
     if (k === 'KeyN') { openNetLobby(); return; }
     if (k === 'KeyC') { openCharPanel(); return; }
@@ -2170,7 +2330,9 @@ function onPointerDown(e) {
    ============================================================ */
 function frame(now) {
   requestAnimationFrame(frame);
-  const rawDt = Math.max(0.0001, Math.min(0.1, (now - lastFrame) / 1000));
+  const rawGap = Math.max(0.0001, (now - lastFrame) / 1000);
+  const rawDt = Math.min(0.1, rawGap);
+  S.rawDt = Math.min(0.5, rawGap);
   lastFrame = now;
   if (S.mode === 'act1' || S.mode === 'void') return;
   if (!S.ready) return;
@@ -2220,10 +2382,12 @@ function snapshot() {
     changelogOpen: !!S.logOpen,
     wall: S.wall ? { tunnel: S.wall.tunnel, side: S.wall.side, t: +S.wall.t.toFixed(2), wall: !!S.wall.wall, ceil: !!S.wall.ceil } : null,
     sector: S.sector, lap: S.lap, cameraMode: S.cameraMode,
+    glance: S.cameraMode === 'beauty' ? { ahead: +S.glance.ahead.toFixed(2), side: +S.glance.side.toFixed(2), height: +S.glance.height.toFixed(2), orbit: +S.glance.orbit.toFixed(2) } : null,
     wasm: !!S.wasmReady, ready: !!S.ready,
     error: S.readyError ? String(S.readyError) : null,
     fps: +S.fps.toFixed(1), p95: +S.p95.toFixed(1),
-    quality: S.quality, qualityMode: S.qualityMode,
+    quality: S.quality, qualityMode: S.qualityMode, deviceQuality: S.deviceQuality, initialQuality: S.initialQuality,
+    autoDpr: +S.autoDpr.toFixed(2), dpr: +((S.world && S.world.pixelRatio) || 1).toFixed(2),
     paused: S.mode === 'pause', photo: S.photo,
     audioOn: !!(sound.on && !sound.muted), audioUnlocked: !!sound.unlocked, muted: !!sound.muted,
     canvas: S.world && S.world.renderer ? { w: S.world.renderer.domElement.width, h: S.world.renderer.domElement.height } : { w: 0, h: 0 },
@@ -2280,11 +2444,10 @@ function defineHooks() {
       resume() { setPaused(false); },
       pause() { setPaused(true); },
       togglePOV() { togglePOV(); },
+      toggleBeauty() { toggleBeauty(); },
+      setGlanceOrbit(o) { S.glanceOverride = (o == null || !Number.isFinite(Number(o))) ? null : clamp(Number(o), -1, 1); },
       setCameraMode(m) {
-        if (m !== '1st' && m !== '3rd') return;
-        S.cameraMode = m; S.camSnap = true;
-        try { if (S.rider && S.rider.setPOV) S.rider.setPOV(m === '1st'); } catch (e) {}
-        const chip = $('camChip'); if (chip) chip.textContent = m === '1st' ? '1ST' : '3RD';
+        applyCameraMode(m, { silent: true });
       },
       teleport(s, lat = 0, speed) {
         if (!S.bike || !S.course) return;
@@ -2331,7 +2494,7 @@ function defineHooks() {
         } catch (e) {}
         updateHud(true);
       },
-      setQuality(q) { applyQuality(['auto', 'ultra', 'high', 'balanced', 'eco'].includes(q) ? q : 'auto'); },
+      setQuality(q) { applyQuality(['auto', 'ultra', 'high', 'balanced', 'eco', 'lite'].includes(q) ? q : 'auto'); },
       setPhoto(v) { if (v) setPhoto(true); else setPhoto(false); },
       photo(v) { if (v) setPhoto(true); else setPhoto(false); },
       pvSeek(t) {

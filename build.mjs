@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /* OMEGA / 虚空骑迹 — build the one-file experience.
- * - inlines frozen Act I (act1/index.html) as gzip + base64 + bridge
+ * - inlines frozen Act I (../edge/index.html) as base64 + bridge
  * - compiles Rust/WASM core to base64
  * - bundles Three.js + src modules with esbuild
- * - writes index.html (single file, zero external requests)
+ * - writes omega/index.html (single file, zero external requests)
  */
 import { build } from 'esbuild';
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
@@ -46,7 +46,7 @@ const bridge = `<script>(function(){
   window.addEventListener('pointerdown', function(){ post({ type:'omega-gesture' }); }, true);
 })();<\/script>`;
 
-const edgePath = join(root, 'act1', 'index.html');
+const edgePath = join(root, '..', 'edge', 'index.html');
 let act1 = readFileSync(edgePath, 'utf8');
 act1 = act1.replace('</body>', bridge + '\n</body>');
 const act1GzB64 = gzipSync(Buffer.from(act1, 'utf8'), { level: 9 }).toString('base64');
@@ -85,4 +85,4 @@ html = html.replace('"__OMEGA_WASM_B64__"', () => JSON.stringify(wasmB64));
 writeFileSync(join(root, 'index.html'), html, 'utf8');
 
 const kb = (Buffer.byteLength(html, 'utf8') / 1024).toFixed(0);
-console.log(`built index.html  ${kb} KB (bundle ${(bundle.length / 1024).toFixed(0)} KB raw → ${(bundleGzB64.length / 1024).toFixed(0)} KB gz-b64; act1 ${(act1GzB64.length / 1024).toFixed(0)} KB gz-b64; wasm ${(wasmB64.length / 1024).toFixed(0)} KB b64)`);
+console.log(`built omega/index.html  ${kb} KB (bundle ${(bundle.length / 1024).toFixed(0)} KB raw → ${(bundleGzB64.length / 1024).toFixed(0)} KB gz-b64; act1 ${(act1GzB64.length / 1024).toFixed(0)} KB gz-b64; wasm ${(wasmB64.length / 1024).toFixed(0)} KB b64)`);

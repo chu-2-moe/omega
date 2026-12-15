@@ -321,7 +321,7 @@ export function createSky({ THREE, shared, maxStars = 4200 }) {
   const maxCount = n;
   let qualityFactor = 1;
   function applyQuality(q) {
-    const f = { ultra: 1, high: 1, balanced: 0.74, eco: 0.5 }[q] || 1;
+    const f = { ultra: 1, high: 1, balanced: 0.74, eco: 0.5, lite: 0.25 }[q] || 1;
     qualityFactor = f;
     starGeo.setDrawRange(0, Math.floor(maxCount * f));
   }

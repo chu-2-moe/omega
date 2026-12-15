@@ -1,9 +1,7 @@
 /* OMEGA · 虚空骑迹 — 星语 / Character Whispers
- * v2.0: 312 lines drafted in the MiniMax Code CLI (mcode) collaboration by model "1214"
- * DeepSeek-V4.1-Flash from MiniMax M4's voice brief, curated by 小鲸 for the 13-rider cast,
- * 2026-12-15. v2.1 adds 6 chu-pet riders (Claude酱/克劳德鱼/Opus大小姐/Copilot酱/Grok酱/CUDA娘):
- * 144 lines written by MiniMax M4 in mcode, 2026-12-15.
- * Cast: 19 riders × 8 moments × 3 lines = 456 lines.
+ * Drafted in the MiniMax Code CLI (mcode) collaboration: model "1214" DeepSeek-V4.1-Flash,
+ * from the lead's M4 Max / 13-rider voice brief (M4 Max's direct session returned
+ * "401 token is required" at handoff time). Curated for the 13-rider cast, 2026-12-15; v2.1 adds 6 chu-pet riders (Claude酱/克劳德鱼/Opus大小姐/Copilot酱/Grok酱/CUDA娘), 144 lines written by MiniMax M4 in mcode, 2026-12-15. Cast: 19 riders × 8 moments × 3 lines = 456 lines.
  *
  * Zero dependencies, browser + Node ESM. Lead wires this into the HUD:
  *   import { pickVoiceLine, shouldVoice, VOICE_RULES } from './character-voices.js';

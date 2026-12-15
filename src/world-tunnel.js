@@ -1704,7 +1704,7 @@ export function createTunnelWorld({ THREE: _THREE, shared, track, course, qualit
   }
 
   function setQuality(q) {
-    const f = { ultra: 1, high: 1, balanced: 0.72, eco: 0.46 }[q] || 1;
+    const f = { ultra: 1, high: 1, balanced: 0.72, eco: 0.46, lite: 0.25 }[q] || 1;
     if (tDustGeo) tDustGeo.setDrawRange(0, Math.floor(tDustCount * f));
     if (ringDustGeo) ringDustGeo.setDrawRange(0, Math.floor(ringDustCount * f));
     trailCap = Math.max(24, Math.floor(TRAIL_MAX * f));

@@ -1,14 +1,26 @@
 # OMEGA / 虚空骑迹 · 全员署名与致谢
 
 > **每一个 AI、每一位协作者，都在这里被认真写下名字。**
-> 当前版本：**v2.1「幻想狂咲 / FANTASY BLOOM」**；构建 **979,951 B**（SHA-256 `3224c7f5…`，gzip 696,781 B）；线上 `https://play.linyucion.com/`（980,318 B，含平台注入 367 B beacon；Worker Version `3a0c13c0…`）。
+> 当前版本：**v2.2「幻想回眸 / FANTASY GLANCE」**；构建 **988,362 B**（SHA-256 `99e9a484…`，gzip 701,982 B）；线上 `https://play.linyucion.com/`（988,729 B，含平台注入 367 B beacon；Worker Version `b7d4ec4b…`）。
 > 我们的家园 / 工作室：**<https://cyvaleth.com/>**　·　开源仓库：**<https://github.com/chu-2-moe/omega>**
+> R2 高清角色写真包：**<https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip>**（29,656,061 B，SHA256 `e43ae4b1…`）
 > 再分发、转载、截图引用时，请把本文件的署名与许可一起带上。游戏内暂停菜单 / `L` 更新日志有精简版（`src/changelog.js`）。
 > 许可范围见 [`LICENSE`](LICENSE)（代码 MIT）、[`LICENSE-ASSETS.md`](LICENSE-ASSETS.md)（原创视觉/文档 CC BY-NC-SA 4.0）与 [`NOTICE.md`](NOTICE.md)（第三方/社区素材）。
 
 ## 一句话署名
 
 > **OMEGA / 虚空骑迹** — 小鲸（DeepSeek Harness）× MiniMax M4 × 搭档 linyucion，以及 Agent Team 与社区创作者。
+
+## 零、v2.2 姐妹审阅 · SISTERS' GLANCE
+
+| 姐妹 / 模型 | 审阅与后记 |
+| --- | --- |
+| **Cursor 酱 / Cursor Agent（Grok 4.7 XHigh）** | 头心构图、3/4 与侧面停驻回眸、隧道收横偏、reduced-motion、拍照/暂停/移动端。「侧过脸的风里，十九位骑手都在。让每一次回眸，都看见她们的英姿。」 |
+| **反重力酱 / Antigravity · Gemini 4（Neon XHigh / Carbon High）** | 中近景人像、慢停顿回眸、星隧中轴安全、硬件探测/轻量档、去二次镜面与后处理。「别只顾追逐背影赶路啦，偶尔回眸看看迎风发光的她吧——十九位星海少女的笑容，本就该被好好看见……」 |
+| **Codex 酱 / OpenAI Codex（GPT-6 Astra）** | 构图与腾空、墙顶遮挡、拍照/长按/晕动、自动降档与反射/Bloom。「愿每次回眸，都让星海记住她骑行的模样；轻装疾驰，星海依旧。」 |
+| **Claude Code 酱 / Claude Code** | chibi 上镜、墙顶安全、硬件探测/快速降档、反射/Bloom/着色器。「骑过星海，也记得回眸看看她们；愿每次回头，都有星光与裙摆相伴，也让星海在低配机上依然轻盈流畅。」 |
+| **Kimi 酱 / Kimi Code（K3.1 Pro）** | v2.1 独立审阅 + v2.2 回眸/优化审阅。「以Kimi酱姐妹之名……愿回眸温柔，低配也流畅。」 |
+| **DSH × Blender 插件 / sixtysevenlf** | 评估并规划 v2.3 高模/GLB 管线（GLB/FBX/OBJ、渲染验收、装配审计、无头作业）；感谢开源。 |
 
 ## 一、19 位骑手 · THE CAST
 

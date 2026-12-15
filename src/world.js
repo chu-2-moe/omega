@@ -45,6 +45,13 @@ const QUALITY = {
     dprCap: 0.85, refl: 0.30, bloom: 0.32,
     bloomStrength: 0.40, bloomRadius: 0.42, bloomThreshold: 0.96,
     grain: 0.020, ca: 0.0022, vignette: 0.64, sat: 1.12, contrast: 1.05
+  },
+  // v2.2 low-end tier: 0.7× resolution, tiny reflection/bloom, sparse particles.
+  // Keeps the star-sea silhouette & rider silhouette readable on integrated GPUs / old laptops.
+  lite: {
+    dprCap: 0.68, refl: 0.14, bloom: 0.20,
+    bloomStrength: 0.30, bloomRadius: 0.38, bloomThreshold: 1.04,
+    grain: 0.012, ca: 0.0, vignette: 0.58, sat: 1.10, contrast: 1.04
   }
 };
 
@@ -304,6 +311,7 @@ export function createWorld(ctx) {
   let cssH = 900;
   let reqDpr = 1;
   let pixelRatio = 1;
+  let dprScale = 1;
   let time = 0;
   let drama = 0;
   let boostVis = 0;
@@ -322,7 +330,10 @@ export function createWorld(ctx) {
 
   /* ---------------------------------------------------------------- sizing */
   function applySize() {
-    const pr = Math.min(reqDpr, qp.dprCap);
+    // floor the short side (~420 css px) so a lite tier on a 1366×768 laptop or a
+    // narrow phone never collapses into a blurry mosaic; small screens keep native width.
+    const minShort = Math.min(1, 420 / Math.max(2, Math.min(cssW, cssH)));
+    const pr = Math.min(reqDpr, Math.max(qp.dprCap * dprScale, minShort));
     pixelRatio = pr;
     renderer.setPixelRatio(pr);
     renderer.setSize(cssW, cssH, false);
@@ -360,6 +371,10 @@ export function createWorld(ctx) {
     if (!QUALITY[q]) q = 'high';
     quality = q;
     qp = QUALITY[q];
+    applySize();
+  }
+  function setDprScale(s) {
+    dprScale = Math.max(0.55, Math.min(1, Number(s) || 1));
     applySize();
   }
 
@@ -494,7 +509,13 @@ export function createWorld(ctx) {
     if (!didUpdate) tick(dt, t, state);
     didUpdate = false;
     renderer.info.reset();
-    composer.render(Number.isFinite(dt) ? Math.max(0, dt) : 0.016);
+    // lite: bypass the 15-pass composer (Bloom/FXAA/CA/grain) and draw straight to
+    // the ACES + sRGB backbuffer — the single biggest win on integrated GPUs.
+    if (quality === 'lite') {
+      renderer.render(scene, camera);
+    } else {
+      composer.render(Number.isFinite(dt) ? Math.max(0, dt) : 0.016);
+    }
   }
 
   /* ---------------------------------------------------------------- public actions */
@@ -607,6 +628,7 @@ export function createWorld(ctx) {
     resetRings,
     resize,
     setQuality,
+    setDprScale,
     dispose,
     /* extras (non-breaking) */
     uniforms: U,

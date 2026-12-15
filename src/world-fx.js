@@ -489,7 +489,7 @@ export function createFx({ THREE, shared, track }) {
   }
 
   function setQuality(q) {
-    const f = { ultra: 1, high: 1, balanced: 0.72, eco: 0.46 }[q] || 1;
+    const f = { ultra: 1, high: 1, balanced: 0.72, eco: 0.46, lite: 0.25 }[q] || 1;
     dustGeo.setDrawRange(0, Math.floor(FAR * f) + Math.floor(NEAR * f));
   }
 
