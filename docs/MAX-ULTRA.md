@@ -4,7 +4,7 @@
 > 与 **MiniMax M4**（导演 / 共同创作者）一同获得 MAX ULTRA 精修模型与专属觉醒镜头。  
 > 在线玩：<https://play.linyucion.com/>　·　家园：<https://cyvaleth.com/>　·　开源：<https://github.com/chu-2-moe/omega>  
 > R2 下载：<https://download2.chu-2.moe/omega/omega-max-ultra-v3.0.zip>  
-> 大小：约 12.4 MB（16 文件）；SHA256 以 R2 同目录 `.sha256` 为准。  
+> 大小 / SHA256：**12,430,037 B**（约 12.4 MB，16 文件） / **`ae28e01d0e3a6714e5a99274c8b226d1f66a34a954057899d5f7249ece0aae59`**（R2 同目录 `.sha256` 已核对）  
 > 版本：v3.0「幻想狂想曲 / FANTASY RHAPSODY」· 2026-12-15
 
 ## 里面有什么

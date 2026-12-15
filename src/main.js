@@ -761,12 +761,12 @@ function setupUI() {
   };
   tg('touchLeft', () => {
     const now = performance.now();
-    if (now - S.lastLeftTap < 300) S.dashQueued = -1;
+    if (now - S.lastLeftTap < 300) S.dashQueued = 1;
     S.lastLeftTap = now; S.touch.left = true;
   }, () => { S.touch.left = false; });
   tg('touchRight', () => {
     const now = performance.now();
-    if (now - S.lastRightTap < 300) S.dashQueued = 1;
+    if (now - S.lastRightTap < 300) S.dashQueued = -1;
     S.lastRightTap = now; S.touch.right = true;
   }, () => { S.touch.right = false; });
   // v3.0 — tap star burst (no need to hold); jump/flip/glide/trick buttons added for mobile
@@ -1711,7 +1711,11 @@ function updatePlayCamera(dt) {
     // slides the bike left/right across the lane instead of keeping her glued to centre.
     const drift = 1 - bankK;
     const camLatDrift = -b.lat * 0.62 * drift;
-    const lookLatDrift = -b.lat * 0.46 * drift;
+    // v3.0 (QA follow-up) — aim closer to lane centre on open road so steering RIGHT moves
+    // the bike RIGHT on screen; on walls/ceilings (drift→0) keep the old follow look.
+    // lookLat is relative to the rider: on open road aim at ~lane centre (0.35·lat + 0.3),
+    // so the rider visibly sits LEFT when steering left and RIGHT when steering right.
+    const lookLat = lerp(b.steer * 1.7 + 0.28 + b.lat * 0.12, b.lat * -0.65 + 0.30 + b.steer * 0.15, drift);
     const ds = -7.25 - sp * 0.9 - (boosting ? 0.35 : 0) - (airborne ? 0.55 : 0) + bankK * 1.35;
     const lat = -1.35 + bankK * 0.18;
     const h = 2.78 + sp * 0.22 + (airborne ? 0.35 : 0) - bankK * 0.5;
@@ -1721,9 +1725,9 @@ function updatePlayCamera(dt) {
       p.z + T.z * ds + R.z * (lat + b.steer * 0.25 + camLatDrift) + U.z * h
     );
     const look = TMP.v2.set(
-      p.x + T.x * (11 + sp * 3.5 - bankK * 1.1) + R.x * (b.steer * 1.7 + 0.28 + b.lat * 0.12 + lookLatDrift) + U.x * (1.38 - bankK * 0.18),
-      p.y + U.y * (1.38 - bankK * 0.18) + T.y * (11 + sp * 3.5 - bankK * 1.1) + R.y * (b.steer * 1.7 + 0.28 + b.lat * 0.12 + lookLatDrift),
-      p.z + T.z * (11 + sp * 3.5 - bankK * 1.1) + R.z * (b.steer * 1.7 + 0.28 + b.lat * 0.12 + lookLatDrift) + U.z * (1.38 - bankK * 0.18)
+      p.x + T.x * (11 + sp * 3.5 - bankK * 1.1) + R.x * lookLat + U.x * (1.38 - bankK * 0.18),
+      p.y + U.y * (1.38 - bankK * 0.18) + T.y * (11 + sp * 3.5 - bankK * 1.1) + R.y * lookLat,
+      p.z + T.z * (11 + sp * 3.5 - bankK * 1.1) + R.z * lookLat + U.z * (1.38 - bankK * 0.18)
     );
     fovT = 58 + sp * 11 + (boosting ? 6 : 0) + (airborne ? 4 : 0);
     rollT = -b.lean * 0.2;
@@ -1927,8 +1931,10 @@ function clearKeys() {
 function getInput() {
   const k = S.keys;
   let steer = 0;
-  if (k.KeyA || k.ArrowLeft || S.touch.left) steer -= 1;
-  if (k.KeyD || k.ArrowRight || S.touch.right) steer += 1;
+  // v3.0 — track R points screen-left (R = up × T), so invert control sign: A/← = screen
+  // left (lat +), D/→ = screen right (lat −). This makes steering match the visible road.
+  if (k.KeyA || k.ArrowLeft || S.touch.left) steer += 1;
+  if (k.KeyD || k.ArrowRight || S.touch.right) steer -= 1;
   const air = !!(S.air && S.air.active);
   const throttle = (k.KeyW || k.ArrowUp) ? 1 : 0;
   const brakeRaw = (k.KeyS || k.ArrowDown) ? 1 : 0;
@@ -2711,6 +2717,7 @@ function onKeyDown(e) {
     else if (k === 'KeyQ') { e.preventDefault(); if (!e.repeat) { cycleQuality(); updatePause(); } }
     else if (k === 'KeyL') { e.preventDefault(); if (!e.repeat) openChangelog(); }
     else if (k === 'KeyF') { e.preventDefault(); if (!e.repeat) toggleFull(); }
+    else if (k === 'KeyT') { e.preventDefault(); if (!e.repeat) { S.poseT = 0.5; try { applyRiderTransform(); } catch (x) {} try { sound.trick(0.8); } catch (x) {} } }
     return;
   }
   if (S.mode === 'play') {
@@ -2735,12 +2742,12 @@ function onKeyDown(e) {
     // double-tap A/D or ←/→ = 星闪冲刺 (while still steering with the held key)
     if (!e.repeat && (k === 'KeyA' || k === 'ArrowLeft')) {
       const now = performance.now();
-      if (now - S.lastLeftTap < 280) S.dashQueued = -1;
+      if (now - S.lastLeftTap < 280) S.dashQueued = 1;
       S.lastLeftTap = now;
     }
     if (!e.repeat && (k === 'KeyD' || k === 'ArrowRight')) {
       const now = performance.now();
-      if (now - S.lastRightTap < 280) S.dashQueued = 1;
+      if (now - S.lastRightTap < 280) S.dashQueued = -1;
       S.lastRightTap = now;
     }
     if ((k === 'Space' || k === 'KeyJ') && !e.repeat) S.jumpQueued = true;

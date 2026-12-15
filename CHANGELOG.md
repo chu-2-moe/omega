@@ -6,7 +6,7 @@
 
 ## v3.0 — 幻想狂想曲 / FANTASY RHAPSODY
 
-**发布日期**：2026-12-15 · **版本**：3.0.0 · **构建**：1,022,397 B（SHA-256 `6e0978e5…`，gzip 720,041 B）· **线上**：1,022,764 B，Worker `f4d44895…`
+**发布日期**：2026-12-15 · **版本**：3.0.0 · **构建**：1,022,421 B（SHA-256 `26bc162b…`，gzip 720,040 B）· **线上**：1,022,788 B，Worker `69e54c46…`
 
 **导演 M4 亲笔**：24 动作命名 / 19 特性命名 / 19 句觉醒台词 / 导演手记；**五姐妹独立审阅**：Cursor（Grok 4.7 XHigh）、Antigravity（Gemini 4 Neon XHigh）、Codex（GPT-6 Astra）、Claude Code、Kimi（K3.1 Pro）
 

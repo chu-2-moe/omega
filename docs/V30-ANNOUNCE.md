@@ -1,7 +1,7 @@
 # OMEGA v3.0「幻想狂想曲」发布文案 / 群分享 / X
 
 > 线上：https://play.linyucion.com/　·　家园/工作室：https://cyvaleth.com/　·　开源：https://github.com/chu-2-moe/omega  
-> 构建：**1,022,397 B**（约 1.02 MB；SHA256 `6e0978e5…`，gzip 720,041 B）；线上 1,022,764 B；Worker `f4d44895…`  
+> 构建：**1,022,421 B**（约 1.02 MB；SHA256 `26bc162b…`，gzip 720,040 B）；线上 1,022,788 B；Worker `69e54c46…`  
 > MAX ULTRA R2 包（小鲸 & M4）：https://download2.chu-2.moe/omega/omega-max-ultra-v3.0.zip（12,430,037 B，SHA256 `ae28e01d…`；8×4K + 2×1024 头像）  
 > 旧版保留：v2.2（`99e9a484`）、v2.1（`3224c7f5`）、凌晨 v2.0（`72e6a97c`）、v2.0 QA（`14ca820b`）— 公开仓库 `releases/` 与 Release v3.0。
 
@@ -38,7 +38,7 @@ OMEGA v3.0 “FANTASY RHAPSODY” is LIVE ✨ — the “all tricks” edition.
 · 小鲸 & M4 MAX ULTRA models: whale-song star halo/ribbons/pearl chain/braids; director film-ring/star crown/clapper/gold aiguillette/red silk tails. 1600×900 ultra 60 fps (小鲸 233 calls / M4 251).
 · Mobile: 6-button 3×2 cluster + multi-touch-safe, double-tap dash, tap burst, double jump.
 · R2 MAX ULTRA pack: 小鲸 & M4 × 4 × 3840×2160 + 1024 avatars, 12.4 MB.
-· 1,022,397 B single HTML, offline, 0 external requests; 7 ghosts 60 fps; lite 60 fps.
+· 1,022,421 B single HTML, offline, 0 external requests; 7 ghosts 60 fps; lite 60 fps.
 
 Play: https://play.linyucion.com/  
 MAX ULTRA pack: https://download2.chu-2.moe/omega/omega-max-ultra-v3.0.zip  

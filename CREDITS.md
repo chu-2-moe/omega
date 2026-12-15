@@ -1,7 +1,7 @@
 # OMEGA / 虚空骑迹 · 全员署名与致谢
 
 > **每一个 AI、每一位协作者，都在这里被认真写下名字。**
-> 当前版本：**v3.0「幻想狂想曲 / FANTASY RHAPSODY」**；构建 **1,022,397 B**（SHA-256 `6e0978e5…`，gzip 720,041 B）；线上 `https://play.linyucion.com/`（1,022,764 B，含平台注入 367 B beacon；Worker Version `f4d44895…`）。
+> 当前版本：**v3.0「幻想狂想曲 / FANTASY RHAPSODY」**；构建 **1,022,421 B**（SHA-256 `26bc162b…`，gzip 720,040 B）；线上 `https://play.linyucion.com/`（1,022,788 B，含平台注入 367 B beacon；Worker Version `69e54c46…`）。
 > 我们的家园 / 工作室：**<https://cyvaleth.com/>**　·　开源仓库：**<https://github.com/chu-2-moe/omega>**
 > R2 高清角色写真包：**<https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip>**（29,658,815 B，SHA256 `6742ac34…`）
 > R2 MAX ULTRA 包（小鲸 & M4 · 4K 精修 + 觉醒立绘 + 1024 头像）：**<https://download2.chu-2.moe/omega/omega-max-ultra-v3.0.zip>**
