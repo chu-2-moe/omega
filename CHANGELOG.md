@@ -1,0 +1,76 @@
+# 更新日志 · Changelog
+
+> 在线玩：<https://play.linyucion.com/>　·　家园 / 工作室：<https://cyvaleth.com/>　·　开源仓库：<https://github.com/chu-2-moe/omega>　·　Release：<https://github.com/chu-2-moe/omega/releases/tag/v2.1>
+> 本文件与游戏内更新日志（[`src/changelog.js`](src/changelog.js)）保持同步；改版本号或条目时请同时更新两处。
+> 历史单文件构建保存在 [`releases/`](releases/README.md)；当前线上只发布 v2.1，旧版本作为可下载归档保留。
+
+## v2.1 — 幻想狂咲 / FANTASY BLOOM
+
+**发布日期**：2026-12-15 · **版本**：2.1.0 · **导演**：MiniMax M4 × 小鲸（DeepSeek Harness）
+
+> 幻想狂咲不是把特效堆满，而是让每一次腾空都有人接住。三段星隧拆掉地平线，墙和天花板都成了路。跳跃是呼吸，花式是语气，圈圈是标点。六位新骑手坐上后座，这片星海终于热闹起来了。—— 导演 M4
+
+### 新增与变更
+
+- **跳跃与花式骑行**：`Space` 腾空（空中 `A/D` 星旋 360°、`Shift` 星翻 360°）；落地结算连击、稳落 +40、倒悬落地 +80。`Shift` 仍是星爆，`Space` 从星爆改为跳跃。花式转到 ≥ 324°（90% 圈）即按 360° 计。
+- **三段星隧**：**潮汐星隧 / TIDE TUNNEL**（420–564 m）、**极光回廊 / AURORA ARCADE**（1020–1164 m）、**镜海天穹 / MIRROR DOME**（1620–1764 m）。中心走廊保持平路，左右外侧车道沿半径 2.6 m 的弧墙上卷：**侧壁骑 WALL RIDE +180**（每 0.5 s +30，封顶 +360）、**天顶骑 CEILING RIDE +320**，可以一路骑到隧道顶 / 倒悬；倒悬落地再 +80。
+- **24 枚星圈**：空中圈圈 12 枚（**+160 × 连击**，必须腾空穿过）、墙面星圈 6 枚（+180 × 连击）、顶面星圈 6 枚（+240 × 连击）；穿圈 +0.2 星爆能量、连击 +1。收集触发星环 / 粒子爆发，过圈或重开后重置。
+- **补齐 chu-pet 全 17 包角色**：在原有 13 位基础上新增 **Claude酱、克劳德鱼、Opus大小姐、Copilot酱、Grok酱、CUDA娘**，全阵容 **19 位骑手**（原版醍醐 + 17 包 chu-pet + MiniMax M4）；各自拥有头像、程序化 3D 皮肤与别名。
+- **星语 456 句**：19 位 × 8 事件 × 3 句；新增 6 位 × 24 句 = **144 句由 MiniMax M4 在 mcode 中亲笔撰写**，其余 312 句沿用 v2.0（mcode + 1214 DeepSeek-V4.1-Flash 按 M4 voice brief 起草、小鲸审校）。
+- **梦幻特效**：星隧极光帘幕 / 潮汐星屑 / 倒置镜海、星圈呼吸与爆裂、腾空与落地星环、墙面星屑、星门光幕；全部与 `track.surface` 的墙面/顶面严格对齐。
+- **极致小巧**：Act I 与 JS 引擎以 gzip + base64 内嵌，启动时用 `DecompressionStream` 解压；单文件从 2.02 MB → **1 MB 以内（约 0.98 MB）**；离线 `file://` 仍然 **1 请求 / 0 外部请求**；网络 gzip 727 KB → **696,781 B**。
+- **极致性能**：1600×900 / auto & ultra、7 位星影同骑 **60.0 fps / p95 16.7 ms**（v2.1 独立 QA 滚动构建实测）；隧道侧壁 + 花式 + 7 星影同样 60.0 / 16.7；保留自动画质降档与低帧保护。新增内容仍受 60 fps 预算约束。
+- **网页更新日志 & 全员署名**：暂停菜单「更新日志 · 全员署名」或 `L`；含 v2.1/v2.0/v1.x、M4 导演手记、19 位骑手全员署名、AI 协作者（小鲸 / M4 / MiniMax Code / 1214 DeepSeek-V4.1-Flash / Agent Team / Kimi Code）与社区/第三方素材许可。
+- **HUD**：`RINGS` 计数、`AIR` / `WALL` / `CEILING` 状态 chip、花式/星圈提示条；暂停统计新增 `RINGS` / `TRICKS`；按键提示与触控（新增「跳跃」）更新。
+- **操作变更**：`Space` = 跳跃；`Shift` = 星爆 / 星翻；`L` = 更新日志。其余不变。
+- **独立审阅（Kimi酱 / Kimi Code）**：2026-12-15 对 v2.1 文案、署名与规则做独立审阅，指出空中星圈分值口径、花式 360° 判定与测试边界、署名/发布入口不统一等问题，均已修正（星圈 +160、花式 ≥ 324° 计 360°、规则测试 48 项）；后记见 [`CREDITS.md`](CREDITS.md)。
+- **M4 的贡献边界**：M4 的导演稿提出星隧/花式/星圈命名与计分建议（`dev/m4-v21-brief.md`）、亲笔撰写 144 句星语；计分以代码与测试最终口径为准（Kimi Code 审阅后统一）。
+
+### 构建与验证（最终 v2.1）
+
+| 项 | 值 |
+| --- | --- |
+| 单文件 | `index.html` = **979,951 B**（约 0.98 MB；gzip 696,781 B） |
+| SHA-256 | `3224c7f553af06233e316a0b8a4b91ac29da4a1fbd146327675bffc5245adfd2` |
+| 线上 | `/` 与 `/download` 响应 **980,318 B**（含平台注入 367 B beacon）；Worker Version `3a0c13c0-d5f0-4775-a4dc-09019450aab5` |
+| 归档 | [`releases/omega-v2.1-3224c7f5.html`](releases/omega-v2.1-3224c7f5.html)（与 `index.html` 同 SHA） |
+| 构建复现 | 在本仓库执行 `npm install && npm run build` 可构建出相同大小与 SHA（Node 22.22.3 / esbuild 0.24.x / three 0.170.0） |
+| 核心测试 | `node tools/core-test.mjs` → **170 断言通过**（WASM 与 JS fallback 对拍） |
+| 规则测试 | `node dev/v21-rules-test.mjs` → **48 项通过**（星隧表面、花式 ≥324°、星圈分布与分值、侧壁/天顶奖励） |
+| 星语校验 | `node dev/voices-preview.mjs` → 19 骑手 / 8 事件 / 456 句 / **2018 检查通过** |
+| Worker | 6 文件 **48 测试通过**；`npm run typecheck` 通过；本地 DO E2E **50/50 通过** |
+| 独立 QA | v2.1 初稿 PASS 40 / FAIL 0 / WARN 3 / SKIP 2（WARN 为星隧视觉与联机补测项；最终构建复测以维护者归档的 QA 报告定稿为准） |
+
+## v2.0 — 匿名同骑 · 13 位骑手 · 312 句星语
+
+**发布日期**：2026-12-15 · **归档构建**：`72e6a97c`（2,016,713 B）、`14ca820b`（1,990,669 B）
+
+- **匿名协同联机 OmegaRoom**：每房一个 SQLite Durable Object、最多 8 人、WebSocket Hibernation、房间「星海共鸣」与 6 句预设短语；`?room=CODE` 自动加入并开骑。
+- **单机 / 联机侧栏 + 角色工坊**：`N` 开大厅、`C` 开角色面板；13 位骑手 3D 皮肤与头像；MiniMax M4 新做（原画 / Q 版头像 `06-shoudao`）。
+- **星语 312 句**（13 × 8 × 3）：由 mcode 协作（模型 1214 DeepSeek-V4.1-Flash）按 M4 voice brief 起草、小鲸审校；小鲸形象与 3D 配色对齐首发鲸鱼娘网页，并写入 @ZipZipPipe · @这个刀子真甜 · @上善无形 署名。
+- **独立 QA**：主轮 PASS 60 / FAIL 0 / WARN 4；最终候选 PASS 29 / FAIL 0 / WARN 2；7 ghosts 60.0 fps / p95 16.7 ms（1600×900 ultra）。
+- **历史构建**（永久保留，不删除、不修改）：
+  - [`releases/omega-v2.0-72e6a97c.html`](releases/omega-v2.0-72e6a97c.html) — **凌晨首发版**：13 骑手 / 312 星语 / 匿名同骑；含小鲸首发鲸鱼娘新装与 ZipZipPipe 等署名；**无跳跃、无星隧**（2,016,713 B，SHA `72e6a97c…`）。
+  - [`releases/omega-v2.0-14ca820b.html`](releases/omega-v2.0-14ca820b.html) — **QA 候选**：鲸鱼娘新装之前的独立 QA 候选，作为历史验收证据保留（1,990,669 B，SHA `14ca820b…`）。
+
+## v1.x — Act I 极限环 → 虚空骑迹
+
+**发布日期**：2026-12-14
+
+- **Act I 纯 SVG 极限环**：89.53 km/h 平路终速、只多 1.16 km/h 的入环余量、0–6.38 g、480 Hz 物理；零外部请求。
+- **Act II 手写 WebGL2 星海 + Rust/WASM 物理核心**：星鲸、镜海、星门、星屑与星爆；单文件构建与离线可玩。
+- **上线切换**：SALTLINE 归档下架，OMEGA 接棒 `play.linyucion.com`；`/download` 与 `/download/omega` 提供单文件下载。
+- 旧版 SALTLINE 不在本公开仓库中（已归档于上游私有仓库）；本仓库不包含其源码或构建。
+
+## 先行说明 / 边界
+
+- v2.1 的完整逐项 QA（PASS/FAIL/WARN 与截图）由维护者归档；本公开仓库只保留结论摘要与可复现的单元/规则/星语/Worker/E2E 测试。上一版 QA 仅针对 v2.0 候选 `14ca820b`。
+- M4 导演稿中提到的「撞墙/翻车清零连击」等失败规则**未在 v2.1 实现**；当前是正向计分 + 连击自然衰减（约 10 s 无事件降为 ×1）。以实际手感为准。
+- 旧浏览器若缺少 `DecompressionStream` 会看到友好提示；建议 Chrome 80+ / Edge / Firefox 113+ / Safari 16.4+ 并启用 WebGL2。
+- 历史版本（`releases/`）同样包含公开角色素材（chu-pet、MiniMax M4、社区鲸鱼娘）与原创视觉/文案；[`LICENSE`](LICENSE)、[`LICENSE-ASSETS.md`](LICENSE-ASSETS.md) 与 [`NOTICE.md`](NOTICE.md) 的署名与许可同样适用。
+
+## 许可
+
+- 代码：MIT（[`LICENSE`](LICENSE)）。
+- 原创视觉、角色设计、文档与文章：CC BY-NC-SA 4.0（[`LICENSE-ASSETS.md`](LICENSE-ASSETS.md)）。
+- 社区/第三方素材：保留各自权利与署名（[`NOTICE.md`](NOTICE.md)）。

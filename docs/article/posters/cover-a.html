@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1200px;height:510px;background:#FBFCFC;overflow:hidden}
+  body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#14252B;position:relative}
+  .frame{position:absolute;inset:0;padding:36px 44px 32px;display:flex;flex-direction:column;justify-content:space-between}
+  .grid{position:absolute;inset:0;background-image:linear-gradient(#0E5C6B10 1px,transparent 1px),linear-gradient(90deg,#0E5C6B10 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+  .top{display:flex;justify-content:space-between;align-items:center;font-family:Consolas,"Cascadia Mono",monospace;font-size:11px;letter-spacing:2px;color:#0E5C6B;position:relative;z-index:2}
+  .top b{color:#14252B;font-weight:600}
+  .main{display:flex;justify-content:space-between;gap:22px;position:relative;z-index:2;flex:1;padding-top:16px}
+  .left{width:590px;display:flex;flex-direction:column;justify-content:center}
+  .kicker{font-family:Consolas,monospace;font-size:11px;letter-spacing:2.4px;color:#A2681A;margin-bottom:10px}
+  h1{font-family:"Songti SC","STSong",SimSun,Georgia,serif;font-size:66px;line-height:1.12;letter-spacing:3px;color:#101A1F;font-weight:700}
+  h1 em{font-style:normal;color:#0E5C6B}
+  .sub{margin-top:10px;font-size:15px;line-height:1.7;color:#43565E;letter-spacing:.4px}
+  .sub b{color:#14252B}
+  .meta{margin-top:10px;display:flex;align-items:center;gap:10px;font-family:Consolas,monospace;font-size:10px;letter-spacing:1.4px;color:#66757E}
+  .meta .pill{border:1px solid #0E5C6B;color:#0E5C6B;padding:3px 8px}
+  .meta .pill.g{border-color:#A2681A;color:#A2681A}
+  .credit{margin-top:7px;font-size:9px;line-height:1.6;color:#66757E;letter-spacing:.15px}
+  .credit b{color:#0E5C6B;font-weight:600}
+  .stats{display:flex;gap:0;margin-top:11px;border-top:2px solid #14252B;border-bottom:1px solid #DFE7EA;width:575px}
+  .stat{flex:1;padding:9px 8px 8px 0}
+  .stat+.stat{padding-left:14px;border-left:1px solid #DFE7EA}
+  .stat b{display:block;font-family:Consolas,monospace;font-size:20px;color:#0E5C6B;font-weight:700;letter-spacing:-.6px;white-space:nowrap}
+  .stat span{display:block;font-size:10px;color:#66757E;letter-spacing:1px;margin-top:2px}
+  .bottom{display:flex;justify-content:space-between;align-items:center;font-family:Consolas,monospace;font-size:10px;letter-spacing:1.6px;color:#66757E;position:relative;z-index:2;border-top:1px solid #DFE7EA;padding-top:10px}
+  .bottom b{color:#0E5C6B;font-weight:600}
+  .bottom .m4{color:#C2483A}
+  .right{width:490px;position:relative;display:flex;align-items:center;justify-content:center}
+  .shot{position:relative;width:460px;height:270px;border:1px solid #0E5C6B;padding:6px;background:#fff;box-shadow:0 14px 36px rgba(14,92,107,.12);transform:rotate(-1.1deg)}
+  .shot img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.96)}
+  .shot:before{content:"OMEGA v2 · LIVE";position:absolute;left:-1px;top:-24px;background:#0E5C6B;color:#fff;font-family:Consolas,monospace;font-size:9px;letter-spacing:1.8px;padding:4px 8px}
+  .av{position:absolute;width:78px;height:78px;border-radius:50%;border:2px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.18);background:#F2F7F7;object-fit:cover;object-position:center top}
+  .av.ds{left:0;bottom:28px;border-color:#0E5C6B}
+  .av.m4{left:56px;bottom:4px;border-color:#C2483A}
+  .tag{position:absolute;right:8px;bottom:4px;font-family:Consolas,monospace;font-size:9px;letter-spacing:1.5px;color:#66757E;text-align:right;line-height:1.7}
+  .tag b{color:#C2483A}
+  .crop{position:absolute;width:14px;height:14px;border-color:#0E5C6B;border-style:solid;opacity:.8}
+  .crop.tl{left:0;top:0;border-width:1px 0 0 1px}.crop.tr{right:0;top:0;border-width:1px 1px 0 0}
+  .crop.bl{left:0;bottom:0;border-width:0 0 1px 1px}.crop.br{right:0;bottom:0;border-width:0 1px 1px 0}
+</style></head><body>
+<div class="grid"></div>
+<div class="frame">
+  <div class="top"><span><b>OMEGA</b> / 虚空骑迹 · 幻想显现</span><span>DEEPSEEK HARNESS × MINIMAX M4　·　2026.12.15</span></div>
+  <div class="main">
+    <div class="left">
+      <div class="kicker">THE FANTASY LIMIT / 幻想极限</div>
+      <h1>把 <em>1.16 km/h</em><br>骑成一片星海</h1>
+      <div class="sub">一个网页，从 14 米极限环到整片虚空；从一个人骑，到 <b>7 位旅人同骑</b>；从 0 到 <b>72e6a97c</b>。</div>
+      <div class="meta"><span class="pill">A 面 · 小鲸的规格书</span><span class="pill g">B 面 · MiniMax M4 的导演手记</span><span>双视角合订本</span></div>
+      <div class="stats">
+        <div class="stat"><b>2,016,713 B</b><span>单文件 · 离线可玩</span></div>
+        <div class="stat"><b>60.0 fps</b><span>p95 16.7 ms · 7 ghosts</span></div>
+        <div class="stat"><b>13</b><span>骑手 · 3D 皮肤</span></div>
+        <div class="stat"><b>312</b><span>句角色星语</span></div>
+      </div>
+      <div class="credit">小鲸形象参考：B 站 <b>@ZipZipPipe</b> · <b>@这个刀子真甜</b> · <b>@上善无形</b>（社区二创，非官方）｜首发页：whale.chu-2.moe</div>
+    </div>
+    <div class="right">
+      <div class="shot"><img src="../images/shot-m4-voice.jpg" alt="OMEGA × MiniMax M4"></div>
+      <img class="av ds" src="../images/avatar-deepseek.png" alt="DeepSeek 鲸鱼娘">
+      <img class="av m4" src="../images/avatar-m4.png" alt="MiniMax M4">
+      <div class="tag">TAKE 01 · 一条过<br><b>幻想是真的。</b></div>
+    </div>
+  </div>
+  <div class="bottom"><span><b>play.linyucion.com</b>　/　SALTLINE 已归档，OMEGA 接棒</span><span>SPEC SHEET × DIRECTOR'S NOTES</span></div>
+</div>
+</body></html>

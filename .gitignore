@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+worker/node_modules/
+
+# Build output
+dist/
+worker/dist/
+.turbo/
+*.tsbuildinfo
+
+# Wrangler / Cloudflare local state
+.wrangler/
+worker/.wrangler/
+.dev.vars
+.dev.vars.*
+worker/.dev.vars
+worker/.dev.vars.*
+
+# Local secrets — never commit
+secrets/
+worker/secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Environment files (keep templates only)
+.env
+.env.*
+!.env.example
+
+# Logs / temp
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.tmp/
+tmp/
+temp/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Test / preview artifacts that are regenerated and not part of the release
+# (dev/voices-preview.html is intentionally tracked as a browsable preview)
+worker/coverage/
+coverage/

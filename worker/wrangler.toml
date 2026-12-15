@@ -1,0 +1,53 @@
+# OMEGA anonymous co-op Worker (legacy project codename: jimao-play).
+# Deploy with: npm run deploy   (wrangler deploy --env production)
+# No account IDs, zones or routes are baked in — add your own custom domain below.
+name = "jimao-play"
+main = "src/index.ts"
+compatibility_date = "2025-11-01"
+
+[observability]
+enabled = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "AnonymousRoom"
+
+[[durable_objects.bindings]]
+name = "OMEGA_ROOMS"
+class_name = "OmegaRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AnonymousRoom"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["OmegaRoom"]
+
+[env.production]
+name = "jimao-play"
+# Bind your own domain here if you want one. Example:
+# routes = [
+#   { pattern = "omega.example.com", custom_domain = true }
+# ]
+
+[[env.production.durable_objects.bindings]]
+name = "ROOMS"
+class_name = "AnonymousRoom"
+
+[[env.production.durable_objects.bindings]]
+name = "OMEGA_ROOMS"
+class_name = "OmegaRoom"
+
+[[env.production.migrations]]
+tag = "v1"
+new_sqlite_classes = ["AnonymousRoom"]
+
+[[env.production.migrations]]
+tag = "v2"
+new_sqlite_classes = ["OmegaRoom"]

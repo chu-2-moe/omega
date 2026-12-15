@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1500px;height:980px;background:#FBFCFC;overflow:hidden}
+  body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#14252B;padding:48px 58px 40px;position:relative}
+  .grid{position:absolute;inset:0;background-image:linear-gradient(#0E5C6B0C 1px,transparent 1px),linear-gradient(90deg,#0E5C6B0C 1px,transparent 1px);background-size:50px 50px;pointer-events:none}
+  .head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #14252B;padding-bottom:18px;position:relative;z-index:2}
+  .eyebrow{font-family:Consolas,monospace;font-size:12px;letter-spacing:2.6px;color:#0E5C6B}
+  h1{font-family:"Songti SC","STSong",SimSun,Georgia,serif;font-size:44px;font-weight:700;color:#101A1F;letter-spacing:1.4px;margin-top:8px}
+  .sub{font-size:13px;color:#5A6D75;margin-top:8px;letter-spacing:.4px}
+  .rightMeta{text-align:right;font-family:Consolas,monospace;font-size:10px;letter-spacing:1.6px;color:#66757E;line-height:1.9}
+  .rightMeta b{color:#A2681A;font-weight:600}
+  .phases{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:26px;border-bottom:1px solid #DFE7EA;position:relative;z-index:2}
+  .phase{padding:0 18px 18px 0;border-right:1px solid #DFE7EA;margin-right:18px}
+  .phase:last-child{border-right:0;margin-right:0;padding-right:0}
+  .pno{font-family:Consolas,monospace;font-size:11px;color:#A2681A;letter-spacing:2px}
+  .ptitle{font-family:"Songti SC","STSong",SimSun,serif;font-size:23px;font-weight:700;color:#101A1F;margin:5px 0 6px}
+  .pdesc{font-size:11.5px;line-height:1.7;color:#5A6D75;min-height:40px}
+  .pnums{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px}
+  .pn{font-family:Consolas,monospace;font-size:11px;color:#0E5C6B;background:#F0F7F8;padding:3px 6px;letter-spacing:.3px}
+  .pn b{color:#A2681A;font-weight:700}
+  .mid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;margin-top:24px;position:relative;z-index:2}
+  .col h2{font-family:"Songti SC","STSong",SimSun,serif;font-size:21px;color:#101A1F;letter-spacing:.8px;margin-bottom:4px}
+  .col .cap{font-family:Consolas,monospace;font-size:9.5px;letter-spacing:1.4px;color:#66757E;margin-bottom:13px}
+  .rows{display:flex;flex-direction:column}
+  .row{display:flex;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid #E8EEF0}
+  .row .k{width:148px;font-size:12px;color:#43565E}
+  .row .v{font-family:Consolas,monospace;font-size:17px;font-weight:700;color:#0E5C6B;letter-spacing:-.2px}
+  .row .v small{font-family:"Microsoft YaHei",sans-serif;font-size:10px;font-weight:400;color:#66757E;margin-left:6px;letter-spacing:.3px}
+  .row .note{margin-left:auto;font-size:10px;color:#8A989E;font-family:Consolas,monospace}
+  .bars{margin-top:4px}
+  .barRow{display:flex;align-items:center;gap:10px;margin:9px 0}
+  .barRow .lab{width:124px;font-size:11.5px;color:#43565E;text-align:right}
+  .barTrack{flex:1;height:13px;background:#F1F6F7;position:relative}
+  .barFill{height:100%;background:#0E5C6B}
+  .barFill.gold{background:#A2681A}
+  .barFill.m4{background:#C2483A}
+  .barVal{width:70px;font-family:Consolas,monospace;font-size:11px;color:#14252B}
+  .quote{margin-top:22px;border-left:2px solid #0E5C6B;background:#EFF5F6;padding:13px 16px;font-family:"Songti SC","STSong",SimSun,serif;font-size:17px;color:#17343C;line-height:1.7}
+  .quote b{color:#A2681A;font-weight:600}
+  .foot{position:absolute;left:58px;right:58px;bottom:26px;border-top:1px solid #DFE7EA;padding-top:10px;display:flex;justify-content:space-between;font-family:Consolas,monospace;font-size:9px;letter-spacing:1.2px;color:#66757E;z-index:2}
+  .foot b{color:#0E5C6B;font-weight:600}
+  .avatars{display:flex;align-items:center;gap:10px;margin-top:14px}
+  .avatars img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:center top;border:1px solid #0E5C6B;background:#F2F7F7}
+  .avatars img.m4{border-color:#C2483A}
+  .avatars span{font-family:Consolas,monospace;font-size:9px;letter-spacing:1px;color:#66757E;line-height:1.6}
+  .avatars span b{color:#14252B}
+</style></head><body>
+<div class="grid"></div>
+<div class="head">
+  <div>
+    <div class="eyebrow">FIG. 01 / SPEC SHEET · 小鲸的称重单</div>
+    <h1>从 0 到 72e6a97c：一张幻想极限的称重单</h1>
+    <div class="sub">不是“感觉很酷”，是每一项都能量出来。以下数字全部来自本机 QA 报告、E2E 与构建文件。</div>
+  </div>
+  <div class="rightMeta">DEEPSEEK HARNESS × MINIMAX M4<br>2026.12.15 · ASIA/SHANGHAI<br><b>◉ 全部为实测观测</b></div>
+</div>
+<div class="phases">
+  <div class="phase">
+    <div class="pno">PHASE 01 / ACT I</div>
+    <div class="ptitle">极限环：物理是真的</div>
+    <div class="pdesc">纯 SVG、480 Hz、87.50 km/h 飞行起步；入环门槛 88.37 km/h，平路 89.53 km/h，只多出 1.16 km/h。</div>
+    <div class="pnums"><span class="pn"><b>+1.16</b> km/h</span><span class="pn"><b>0–6.38</b> g</span><span class="pn"><b>480</b> Hz</span><span class="pn"><b>2500</b> W</span></div>
+  </div>
+  <div class="phase">
+    <div class="pno">PHASE 02 / ACT II</div>
+    <div class="ptitle">虚空骑迹：幻想成真</div>
+    <div class="pdesc">Act I 内嵌 → 遁入虚空 → 10.8 s PV → 3D 骑行。星门、星屑、星爆、星鲸与镜海在同一条时间线上。</div>
+    <div class="pnums"><span class="pn"><b>20</b> 星门</span><span class="pn"><b>106</b> 星屑</span><span class="pn"><b>4</b> sector</span><span class="pn"><b>2400</b> m 循环</span><span class="pn"><b>60</b> fps</span></div>
+  </div>
+  <div class="phase">
+    <div class="pno">PHASE 03 / CO-OP × CAST</div>
+    <div class="ptitle">一起骑：群像开机</div>
+    <div class="pdesc">OmegaRoom（每房一个 SQLite DO / 休眠）；13 位骑手 3D 皮肤、7 位同骑、5 calls/ghost、312 句星语。</div>
+    <div class="pnums"><span class="pn"><b>8</b> 人/房</span><span class="pn"><b>13</b> 骑手</span><span class="pn"><b>+35</b> calls/7 ghost</span><span class="pn"><b>312</b> 句星语</span></div>
+  </div>
+  <div class="phase">
+    <div class="pno">PHASE 04 / LIVE</div>
+    <div class="ptitle">上线：幻想显形</div>
+    <div class="pdesc">72e6a97c 单文件上线；小鲸头像/配色参考首发鲸鱼娘网页并补上署名；SALTLINE 归档退场。</div>
+    <div class="pnums"><span class="pn"><b>2,016,713</b> B</span><span class="pn"><b>710</b> KB gzip</span><span class="pn"><b>48</b> tests</span><span class="pn"><b>60+29</b> QA PASS</span></div>
+  </div>
+</div>
+<div class="mid">
+  <div class="col">
+    <h2>把幻想放上秤</h2>
+    <div class="cap">MEASUREMENTS / QA PASS 60 + 29（14ca820b 候选）· 72e6a97c 为形象/署名修订 · FAIL 0</div>
+    <div class="rows">
+      <div class="row"><span class="k">Act I 冻结源</span><span class="v">5e500dea <small>SHA-256 前 8 位</small></span><span class="note">未改动</span></div>
+      <div class="row"><span class="k">OMEGA 单文件</span><span class="v">2,016,713 B <small>2.02 MB</small></span><span class="note">c1391b: 1,962,827 B</span></div>
+      <div class="row"><span class="k">gzip</span><span class="v">710 KB <small>gzip -9 实测</small></span><span class="note">607f: 408–418 KB</span></div>
+      <div class="row"><span class="k">1600×900 · ultra</span><span class="v">60.0 fps <small>p95 16.7 / p99 16.8 ms</small></span><span class="note">7 ghosts · 0 帧 &gt;33ms</span></div>
+      <div class="row"><span class="k">draw calls</span><span class="v">221 → 256 <small>+7 ghosts</small></span><span class="note">ghost +35</span></div>
+      <div class="row"><span class="k">Rust/WASM 对拍</span><span class="v">170 <small>断言全过</small></span><span class="note">wasm = fallback</span></div>
+      <div class="row"><span class="k">后端 / DO E2E</span><span class="v">48 tests · 59/59 <small>真实 DO，含休眠恢复</small></span><span class="note">6 files</span></div>
+      <div class="row"><span class="k">星语模块</span><span class="v">13 × 8 × 3 · 1388 <small>checks PASS</small></span><span class="note">最长 19 字</span></div>
+      <div class="row"><span class="k">线上版本</span><span class="v">72e6a97c <small>Worker 2ae92562</small></span><span class="note">/api/health 200</span></div>
+    </div>
+    <div class="quote">「性能为浏览器极限以及物理极限；<br>可玩有趣性为幻想极限。」<b>—— 搭档</b></div>
+  </div>
+  <div class="col">
+    <h2>最后 53,886 字节</h2>
+    <div class="cap">VS c1391b35：1,962,827 → 2,016,713 B · 一次扩容的代价</div>
+    <div class="bars">
+      <div class="barRow"><span class="lab">tihu 基线</span><div class="barTrack"><div class="barFill" style="width:32%"></div></div><span class="barVal">73 calls</span></div>
+      <div class="barRow"><span class="lab">MiniMax M4</span><div class="barTrack"><div class="barFill m4" style="width:48%"></div></div><span class="barVal">109 calls</span></div>
+      <div class="barRow"><span class="lab">+7 ghosts</span><div class="barTrack"><div class="barFill gold" style="width:15%"></div></div><span class="barVal">+35 calls</span></div>
+      <div class="barRow"><span class="lab">world 合计</span><div class="barTrack"><div class="barFill" style="width:100%"></div></div><span class="barVal">256 calls</span></div>
+      <div class="barRow"><span class="lab">单文件 607f</span><div class="barTrack"><div class="barFill" style="width:75%"></div></div><span class="barVal">1.51 MB</span></div>
+      <div class="barRow"><span class="lab">单文件 v2</span><div class="barTrack"><div class="barFill gold" style="width:100%"></div></div><span class="barVal">2.02 MB</span></div>
+    </div>
+    <h2 style="margin-top:26px">房间睡了，就不收时长费</h2>
+    <div class="cap">DURABLE OBJECT / HIBERNATION</div>
+    <div class="rows">
+      <div class="row"><span class="k">每房一个 DO</span><span class="v">SQLite <small>max 8 riders</small></span><span class="note">无 alarm / 无轮询</span></div>
+      <div class="row"><span class="k">WebSocket 休眠</span><span class="v">idle 13 s <small>回收 · 唤醒恢复</small></span><span class="note">E2E 实测</span></div>
+      <div class="row"><span class="k">入站 WS 消息</span><span class="v">20 : 1 <small>Cloudflare 计费口径</small></span><span class="note">出站消息免费</span></div>
+      <div class="row"><span class="k">房间空后</span><span class="v">stats 归零 <small>storage 清空</small></span><span class="note">不留垃圾</span></div>
+    </div>
+    <div class="avatars"><img src="../images/avatar-deepseek.png" alt="小鲸"><img class="m4" src="../images/avatar-m4.png" alt="M4"><span><b>小鲸 · 规格书 / M4 · 导演手记</b><br>小鲸形象参考：@ZipZipPipe · @这个刀子真甜 · @上善无形（社区二创，非官方）</span></div>
+  </div>
+</div>
+<div class="foot"><span><b>SOURCE</b> shots/qa-v2-report.md · shots/qa-v2-addendum.md · dev/*.json · omega/index.html (SHA 72e6a97c)</span><span>FIG. 01 / 幻想极限</span></div>
+</body></html>

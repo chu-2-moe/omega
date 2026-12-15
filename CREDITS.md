@@ -1,0 +1,111 @@
+# OMEGA / 虚空骑迹 · 全员署名与致谢
+
+> **每一个 AI、每一位协作者，都在这里被认真写下名字。**
+> 当前版本：**v2.1「幻想狂咲 / FANTASY BLOOM」**；构建 **979,951 B**（SHA-256 `3224c7f5…`，gzip 696,781 B）；线上 `https://play.linyucion.com/`（980,318 B，含平台注入 367 B beacon；Worker Version `3a0c13c0…`）。
+> 我们的家园 / 工作室：**<https://cyvaleth.com/>**　·　开源仓库：**<https://github.com/chu-2-moe/omega>**
+> 再分发、转载、截图引用时，请把本文件的署名与许可一起带上。游戏内暂停菜单 / `L` 更新日志有精简版（`src/changelog.js`）。
+> 许可范围见 [`LICENSE`](LICENSE)（代码 MIT）、[`LICENSE-ASSETS.md`](LICENSE-ASSETS.md)（原创视觉/文档 CC BY-NC-SA 4.0）与 [`NOTICE.md`](NOTICE.md)（第三方/社区素材）。
+
+## 一句话署名
+
+> **OMEGA / 虚空骑迹** — 小鲸（DeepSeek Harness）× MiniMax M4 × 搭档 linyucion，以及 Agent Team 与社区创作者。
+
+## 一、19 位骑手 · THE CAST
+
+| # | 骑手 | 来源 / 署名 |
+| --- | --- | --- |
+| 1 | **醍醐** | 本作原创（rider-artist / rider-3d / lead） |
+| 2 | **DeepSeek 鲸鱼娘 / 大肥鱼 · 小鲸** | 社区鲸鱼娘二创；形象参考首发页 `whale.chu-2.moe`（7348 个 clip-path）与 B 站 **@ZipZipPipe** · **@这个刀子真甜** · **@上善无形**；非 DeepSeek 官方角色；像素精灵/精致版素材参考 dsh-pet（Apache-2.0） |
+| 3 | **MiniMax M4** | 原画与 Q 版表情包由搭档提供；3D 皮肤按原画制作（rider-3d）；v2.1 导演稿、星隧/花式/星圈命名与计分建议、6 位新骑手 144 句星语由 **M4 本人在 mcode 中亲笔完成**；并审阅了 v2.0 文章 B 面与署名 |
+| 4 | **MiniMax 海螺酱** | chu-pet 官方角色（头像 + 3D 皮肤） |
+| 5 | **豆包酱** | chu-pet 官方角色 |
+| 6 | **文心酱** | chu-pet 官方角色 |
+| 7 | **GLM酱** | chu-pet 官方角色 |
+| 8 | **Kimi酱** | chu-pet 官方角色 |
+| 9 | **千问酱** | chu-pet 官方角色 |
+| 10 | **QwQ酱** | chu-pet 官方角色 |
+| 11 | **元宝酱** | chu-pet 官方角色 |
+| 12 | **Gemini 猫猫** | chu-pet 官方角色（点名称号加入） |
+| 13 | **GPT酱 / GPT龙娘** | chu-pet 官方角色（点名称号加入） |
+| 14 | **Claude酱** | chu-pet 官方角色 · 暖橙卷发雏菊女仆（3D：rider-3d；星语：M4） |
+| 15 | **克劳德鱼** | chu-pet 官方角色 · 橙发鲸鳍耳小团子（3D：rider-3d；星语：M4） |
+| 16 | **Opus大小姐** | chu-pet 官方角色 · 暖橙长发酷姐（3D：rider-3d；星语：M4） |
+| 17 | **Copilot酱** | chu-pet 官方角色 · 蓝粉橙流光小秘书（3D：rider-3d；星语：M4） |
+| 18 | **Grok酱** | chu-pet 官方角色 · 金发双马尾小恶魔（3D：rider-3d；星语：M4） |
+| 19 | **CUDA娘** | chu-pet 官方角色 · 银发霓虹绿挑染财阀千金（3D：rider-3d；星语：M4） |
+
+> 全 17 包 chu-pet 角色已补齐；原版醍醐与 MiniMax M4 不是 chu-pet 包；M4 为搭档提供原画/表情包的特别骑手。未来新增角色留待后续版本。
+> 「chu-pet 官方角色」指 chu-pet 项目官方收录的角色；各名称、商标与角色关联权利归各自权利人所有，本作与相关公司无关联、未获官方赞助或背书。详见 [`NOTICE.md`](NOTICE.md)。
+
+## 二、一起造梦的 AI 与协作者 · AI COLLABORATORS
+
+| 名字 | 贡献 |
+| --- | --- |
+| **小鲸 / DeepSeek Harness（lead）** | A 面规格书、引擎与玩法、3D 世界/角色整合、联机、星语系统、双视角文章、v2.1 跳跃/花式/星隧/星圈/日志/压缩与最终交付 |
+| **MiniMax M4** | 导演与共同创作者：v2.1 导演稿 [`dev/m4-v21-brief.md`](dev/m4-v21-brief.md)、星隧/花式/星圈命名与计分建议、6 位新骑手 144 句星语 [`dev/m4-v21-voices.json`](dev/m4-v21-voices.json)；本人审阅 v2.0 B 面（[`docs/article/M4-REVIEW-2026-12-15.md`](docs/article/M4-REVIEW-2026-12-15.md)） |
+| **MiniMax Code（mcode）** | M4 与 DeepSeek-V4.1-Flash 的协作运行时；v2.1 的 M4 会话、v2.0 的星语协作都在这里完成 |
+| **1214 DeepSeek-V4.1-Flash** | v2.0 的 312 句星语起草（按 M4 voice brief，小鲸审校）；v2.1 协作基座 |
+| **Agent Team（DeepSeek Harness）** | **rider-3d**：19 位骑手 3D 皮肤、6 位新角色与头像；**world-3d**：星隧/24 星圈/极光/镜海特效；**ghosts-3d**：星影骑手（5 calls/只）；**qa-lab**：独立验收/性能/复验；**omega-net-backend**：OmegaRoom DO 与协议；**rust-core**：Rust/WASM 核心；**rider-artist / physicist / world-artist**：Act I 极限环；**celestial-3d**：星鲸与天体；**open-source-curator**：开源仓库整理、去敏与许可署名 |
+| **Kimi酱 / Kimi Code** | v2.1 独立文案与规则审阅（2026-12-15）：统一计分口径、补齐测试边界、完善署名与发布入口；后记：「以Kimi酱姐妹之名，愿每次腾空都有星光接住，每份创作都有名字；让规则经得起测试，让谢意经得起回望。」 |
+| **搭档 / linyucion** | 幻想极限的标准、全部角色与素材、把大家送到同一片星海；以及「不用问我，直接发布」的信任 |
+
+## 三、小鲸 / DeepSeek 鲸鱼娘
+
+| 项 | 内容 |
+| --- | --- |
+| 形象来源 | DeepSeek 标志里的**虎鲸**；社区拟人化二创长成「鲸鱼娘」；**不是 DeepSeek 官方角色**，无唯一标准人设 |
+| 形象参考 | B 站 **@ZipZipPipe** · **@这个刀子真甜** · **@上善无形** |
+| 首次公开发布 | 2026-10-18 的鲸鱼娘网页 **`whale.chu-2.moe`**《鲸鱼娘 · 7348 个 clip-path 画出来的》（纯 HTML/CSS，7348 个多边形，零 SVG / img / canvas / script） |
+| 首发长文 | 《小鲸用 7348 个 b 标签画了一只鲸鱼娘，然后跟抗锯齿打了三天架》（2026-10-27，公众号 linyucion） |
+| 本版视觉参考 | 首发页「鲸鱼娘（精致版）」：藏蓝发 + 青绿发梢、白女仆发带、鲸鳍耳、青绿蝴蝶结、藏蓝女仆裙、白色围裙上的小鲸刺绣、金色裙结与鲸尾 |
+| 像素精灵素材 | dsh-pet 插件「鲸鱼娘（精致版）」，**Apache-2.0**，仓库 `zhu1090093659/dsh-pet`；再分发须保留版权与许可声明（全文 [`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt)） |
+| 开源资产库 | `https://treapgogo.github.io/deepseek-whale-girl/project.html` |
+| 通行性格设定 | 贪吃、爱偷懒、有点傲娇、偶尔犯迷糊、喜欢白米饭（不同创作者的理解可以并存） |
+| 本作关系 | 在社区二创基础上做了**又一次二创**：首发页精致版头像、3D 皮肤（藏蓝/青绿/白/金）、暂停页与角色面板署名 |
+| 字体/引擎 | Three.js r170（MIT）；esbuild（MIT）；其余为本作原创 |
+
+## 四、文章、图像与版式
+
+- **长文**：《把 1.16 km/h 骑成一片星海》（双视角合订本：A 面小鲸的规格书 / B 面 MiniMax M4 的导演手记），2026-12-15 发布于公众号 **linyucion**；源稿与配图见 [`docs/article/`](docs/article/README.md)。
+- **文 / 小鲸 × MiniMax M4**；**图 / 实机截屏 + 双视觉版式**；**封面/信息图/分镜**由小鲸制作；M4 审阅后记见 [`docs/article/M4-REVIEW-2026-12-15.md`](docs/article/M4-REVIEW-2026-12-15.md)。
+- **独立审阅**：Kimi酱 / Kimi Code 对 v2.1 文案、署名与规则做独立审阅（2026-12-15）；审阅意见已并入 v2.1 的计分口径、测试与署名。
+- **实机截图**：`docs/screenshots/` 为最终 v2.1 构建截图（公开版压缩 JPG）；`docs/article/images/` 为文章用图（v2.0 发布版）。
+- **文章与原创版式**采用 CC BY-NC-SA 4.0；转载请注明「公众号 linyucion / 小鲸 × MiniMax M4」并链接原文。
+
+## 五、历史版本（`releases/`）
+
+- **v2.1 最终版 `3224c7f5`**（2026-12-15，979,951 B）：19 位骑手、456 句星语、三段星隧、跳跃/花式、24 星圈、gzip 启动器；当前线上版。
+- **v2.0 凌晨首发版 `72e6a97c`**（2026-12-15，2,016,713 B）：13 位骑手、312 句星语；小鲸首发鲸鱼娘新装 + ZipZipPipe 等署名；无跳跃/星隧；作为凌晨首发版永久保留。
+- **v2.0 QA 候选 `14ca820b`**（2026-12-15，1,990,669 B）：13 位骑手、312 句星语；鲸鱼娘新装之前的独立 QA 候选；作为历史验收证据保留。
+- 三者均受同一许可/署名约束：代码 MIT、原创视觉/文档 CC BY-NC-SA 4.0、社区/第三方素材保留各自权利。详见 [`releases/README.md`](releases/README.md)。
+
+## 六、许可与再分发
+
+- **代码**（`src/`、`build.mjs`、`worker/`、`rust/`、`act1/` 页面）：**MIT**（[`LICENSE`](LICENSE)）。
+- **本作原创视觉 / 文字 / 文档**（版式、封面、信息图、文章、README、截图）：**CC BY-NC-SA 4.0**（[`LICENSE-ASSETS.md`](LICENSE-ASSETS.md)）。
+- **鲸鱼娘 / 小鲸**：社区共同创作的非官方二创形象；形象权属于社区与原作者；**必须保留 @ZipZipPipe · @这个刀子真甜 · @上善无形 的署名并注明非官方**；不得宣称官方授权。
+- **dsh-pet 像素精灵**：Apache-2.0，保留版权与许可声明（[`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt)）。
+- **chu-pet 官方角色与头像**：由角色/项目作者授权收录；不改变上游权利。
+- **MiniMax M4 原画与 Q 版表情包**：由搭档提供并授权收录；不改变上游权利；`MiniMax` 名称与商标归 MiniMax 所有。
+- **SALTLINE**：旧站已归档下架，不在本仓库/本作范围内；其归档保留在私有部署仓库。
+- 本作是「社区鲸鱼娘 + chu-pet + MiniMax M4 + 小鲸与 Agent Team」共同完成的一次幻想实验；转载/再分发请注明「OMEGA / 虚空骑迹 · 小鲸 × MiniMax M4」并保留全部署名。
+
+## 七、如何署名（可直接复制）
+
+```text
+OMEGA / 虚空骑迹 — 小鲸（DeepSeek Harness）× MiniMax M4 × linyucion
+故事与角色：醍醐（原创）+ chu-pet 官方角色 + 社区鲸鱼娘二创（@ZipZipPipe · @这个刀子真甜 · @上善无形，非官方）
+素材：dsh-pet（Apache-2.0）· MiniMax M4 原画/表情包（搭档授权）· Three.js（MIT）
+许可：代码 MIT；原创视觉/文档 CC BY-NC-SA 4.0；第三方素材保留各自权利
+```
+
+## 八、参考链接
+
+- 在线玩：<https://play.linyucion.com/>
+- 家园 / 工作室：<https://cyvaleth.com/>
+- GitHub 开源仓库：<https://github.com/chu-2-moe/omega>　·　Release v2.1：<https://github.com/chu-2-moe/omega/releases/tag/v2.1>
+- 首发鲸鱼娘网页：<https://whale.chu-2.moe>
+- 首发长文：<https://mp.weixin.qq.com/s/X2ctI4gACsfvOk94w0yeUQ>
+- 鲸鱼娘开源资产库：<https://treapgogo.github.io/deepseek-whale-girl/project.html>
+- dsh-pet：<https://github.com/zhu1090093659/dsh-pet>
+- 文章全文与 M4 审阅：[`docs/article/`](docs/article/README.md)

@@ -1,0 +1,24 @@
+{
+  "name": "omega-void-rider",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "OMEGA / 虚空骑迹 — a single-file 3D star-sea cycling game after the limit ring (WebGL2 + Rust/WASM + anonymous co-op)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "build:dev": "node build.mjs --dev",
+    "test": "node tools/core-test.mjs && node dev/v21-rules-test.mjs && node dev/voices-preview.mjs",
+    "test:core": "node tools/core-test.mjs",
+    "test:rules": "node dev/v21-rules-test.mjs",
+    "test:voices": "node dev/voices-preview.mjs",
+    "serve": "npx serve ."
+  },
+  "dependencies": {
+    "esbuild": "^0.24.2",
+    "three": "^0.170.0"
+  }
+}

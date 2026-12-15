@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#03040c" />
+<title>OMEGA · 虚空骑迹 — 究极进化 / VOID RIDER</title>
+<meta name="description" content="极限环之后，遁入虚空。OMEGA v2.1 幻想狂咲：单文件 3D 星海骑行，带跳跃、星旋/星翻花式、可上墙与骑上隧道顶的三段星隧、空中星圈、19 位 AI 娘骑手与 456 句星语；手写 WebGL2 + Rust/WASM，离线可玩。" />
+<meta name="author" content="cyvaleth.com · linyucion · 小鲸 × MiniMax M4" />
+<meta name="home" content="https://cyvaleth.com/" />
+<style>/*__OMEGA_CSS__*/</style>
+</head>
+<body class="mode-act1 audio-locked">
+<div id="app">
+  <!-- ACT I: frozen pure-SVG edge page, embedded as srcdoc -->
+  <div id="act1Wrap" class="act1-wrap">
+    <iframe id="act1Frame" class="act1-frame" title="极限环 · Act I"></iframe>
+  </div>
+  <button id="btnSkipAct1" class="skip-act1" type="button" aria-label="跳过开场，直接进入虚空">
+    <span class="sk-dot"></span><span>跳过开场</span><kbd>Enter</kbd><i>→</i>
+  </button>
+  <button id="btnNetEntry" class="net-entry" type="button" aria-label="打开匿名协同联机">
+    <span class="sk-dot"></span><span id="netEntryLabel">联机 · 同骑</span><i>→</i>
+  </button>
+
+  <!-- ACT II: WebGL2 void -->
+  <canvas id="glCanvas" class="gl-canvas" aria-label="OMEGA 虚空骑迹 3D 世界"></canvas>
+  <div class="screen-grain" aria-hidden="true"></div>
+  <div id="flash" class="flash" aria-hidden="true"></div>
+  <div class="letterbox top" aria-hidden="true"></div>
+  <div class="letterbox bottom" aria-hidden="true"></div>
+
+  <!-- void transition -->
+  <div id="voidOverlay" class="void-overlay" aria-hidden="true">
+    <div class="void-rays"></div>
+    <div class="void-ring"></div>
+    <div class="void-core"></div>
+    <div class="void-text">
+      <div class="void-k">LIMIT BREAK · THE EDGE OPENS</div>
+      <div class="void-title">遁入虚空</div>
+      <div class="void-sub">INTO THE VOID</div>
+    </div>
+    <div class="void-stars"></div>
+  </div>
+
+  <!-- PV overlays -->
+  <div id="pvUI" class="pv-ui" aria-hidden="true">
+    <div class="pv-brand">
+      <span class="brand-star">✦</span>
+      <span class="brand-omega">OMEGA</span>
+      <span class="brand-sep"></span>
+      <span class="brand-cn">虚空骑迹</span>
+      <span class="brand-en">VOID RIDER</span>
+    </div>
+    <div class="pv-card" data-card="0">
+      <div class="pv-k">AFTER THE LIMIT RING</div>
+      <div class="pv-title">遁入虚空</div>
+      <div class="pv-sub">THE VOID OPENS · 3D FANTASY</div>
+    </div>
+    <div class="pv-card" data-card="1">
+      <div class="pv-k">BEYOND THE EDGE</div>
+      <div class="pv-title">虚空骑迹</div>
+      <div class="pv-sub">VOID RIDER · A RIDE THROUGH THE UNKNOWN</div>
+    </div>
+    <div class="pv-card" data-card="2">
+      <div class="pv-k">ULTIMATE EVOLUTION</div>
+      <div class="pv-title">幻想显现</div>
+      <div class="pv-sub">FANTASY MANIFEST · REAL-TIME 3D</div>
+    </div>
+    <div class="pv-card" data-card="3">
+      <div class="pv-k">THE RIDE CONTINUES</div>
+      <div class="pv-title">继续往后骑</div>
+      <div class="pv-sub">KEEP RIDING BACKWARD · INTO THE STARS</div>
+    </div>
+    <div class="pv-corner tl"></div><div class="pv-corner tr"></div>
+    <div class="pv-corner bl"></div><div class="pv-corner br"></div>
+    <button id="pvSkip" class="pv-skip" type="button"><span>跳过 PV</span><kbd>Enter</kbd></button>
+    <div class="pv-audio" id="pvAudio"><span class="pulse-dot"></span>点击画面 / 按任意键 · 开启声场</div>
+    <div class="pv-foot">OMEGA / VOID RIDER — HAND-BUILT WEBGL2 · RUST/WASM CORE · ONE FILE</div>
+  </div>
+
+  <!-- game HUD -->
+  <div id="hud" class="hud" aria-hidden="true">
+    <div class="hud-top">
+      <div class="hud-brand">
+        <div class="hb-omega"><span class="brand-star">✦</span> OMEGA</div>
+        <div class="hb-cn">虚空骑迹</div>
+        <div class="hb-meta"><span id="hudSector">SECTOR 01 · 虚空海</span><span class="dot"></span><span id="hudLap">LAP 01</span></div>
+      </div>
+      <div class="hud-status">
+        <div class="chips">
+          <span class="chip" id="fpsChip">FPS —</span>
+          <span class="chip wasm" id="wasmChip">RUST/WASM</span>
+          <span class="chip" id="camChip">3RD</span>
+          <span class="chip coop" id="coopChip" hidden>CO-OP</span>
+          <span class="chip trick" id="trickChip" hidden>AIR</span>
+        </div>
+        <div class="hud-btns">
+          <button id="btnNet" class="icon-btn net-pill" type="button" aria-label="匿名协同联机" title="匿名协同联机 (N)">联机</button>
+          <button id="btnAudio" class="icon-btn" type="button" aria-label="开启或关闭声场" title="声场 (M)"></button>
+          <button id="btnPhoto" class="icon-btn" type="button" aria-label="隐藏 HUD / 拍照模式" title="拍照模式 (H)"></button>
+          <button id="btnPause" class="icon-btn" type="button" aria-label="暂停" title="暂停 (P)"></button>
+          <button id="btnFull" class="icon-btn" type="button" aria-label="全屏" title="全屏 (F)"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-feed" id="gateFeed" aria-live="polite"></div>
+    <div class="hud-banner" id="sectorBanner">
+      <div class="sb-k" id="sbK">SECTOR 02</div>
+      <div class="sb-t" id="sbT">极光荒原</div>
+      <div class="sb-e" id="sbE">AURORA WILDS</div>
+    </div>
+    <div class="hud-banner lap" id="lapBanner">
+      <div class="sb-k" id="lbK">VOID LOOP</div>
+      <div class="sb-t" id="lbT">LAP 02</div>
+      <div class="sb-e" id="lbE">THE RIDE CONTINUES</div>
+    </div>
+
+    <div class="hud-left">
+      <div class="speed-wrap">
+        <div class="speed-label"><span>VELOCITY</span><i>速度</i></div>
+        <div class="speed-line"><span id="speedBig">000</span><small>KM/H</small></div>
+        <div class="speed-ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="boost-wrap">
+        <div class="boost-head"><span><b>星爆</b> BOOST</span><span id="boostPct">100%</span></div>
+        <div class="boost-track"><i id="boostBar"></i><div class="boost-shine"></div></div>
+        <div class="boost-sub"><span>SHIFT 星爆 · SPACE 跳跃</span><span>星屑 · 门环充能</span></div>
+      </div>
+    </div>
+
+    <div class="hud-right">
+      <div class="score-label">SCORE <i>骑迹</i></div>
+      <div class="score-big" id="scoreBig">000000</div>
+      <div class="score-row">
+        <span class="combo" id="comboBig">×1</span>
+        <span class="score-sub">COMBO</span>
+        <span class="score-best">BEST <b id="bestBig">000000</b></span>
+      </div>
+      <div class="stat-row">
+        <div><span>GATES</span><b id="gateCount">0 / 20</b></div>
+        <div><span>STARDUST</span><b id="orbCount">0</b></div>
+        <div><span>RINGS</span><b id="ringCount">0 / 24</b></div>
+        <div><span>DIST</span><b id="distBig">0 m</b></div>
+      </div>
+    </div>
+
+    <div class="hud-hint" id="hudHints">
+      <span><kbd>A</kbd><kbd>D</kbd> 转向 · 星旋</span><span><kbd>W</kbd> 加速</span><span><kbd>S</kbd> 减速</span><span><kbd>SPACE</kbd> 跳跃</span><span><kbd>SHIFT</kbd> 星爆 · 星翻</span><span><kbd>V</kbd> 视角</span><span><kbd>H</kbd> 拍照</span><span><kbd>N</kbd> 联机</span><span><kbd>C</kbd> 角色</span><span><kbd>L</kbd> 日志</span><span><kbd>P</kbd> 暂停</span>
+    </div>
+    <div class="hud-audio" id="audioHint"><span class="pulse-dot"></span>点击或按任意键 · 开启声场</div>
+    <div class="trick-banner" id="trickBanner" aria-live="polite">
+      <div class="tb-k" id="trickK"></div>
+      <div class="tb-t" id="trickT"></div>
+      <div class="tb-s" id="trickS"></div>
+    </div>
+  </div>
+
+  <div id="photoTag" class="photo-tag"><span>PHOTO MODE</span><i>H 返回</i></div>
+
+  <!-- pause / menu -->
+  <div id="pause" class="pause" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
+    <div class="pause-card">
+      <div class="p-k">VOYAGE PAUSED · 星海暂歇 · v2.1 幻想狂咲</div>
+      <div class="p-title" id="pauseTitle">暂停</div>
+      <div class="p-stats" id="pauseStats"></div>
+      <div class="p-actions">
+        <button id="btnResume" class="p-btn primary" type="button"><span>继续骑行</span><kbd>P</kbd></button>
+        <button id="btnPauseNet" class="p-btn" type="button"><span>匿名联机</span><kbd>N</kbd></button>
+        <button id="btnPauseChar" class="p-btn" type="button"><span>切换角色</span><kbd>C</kbd></button>
+        <button id="btnRestart" class="p-btn" type="button"><span>重新开始</span><kbd>R</kbd></button>
+        <button id="btnPausePOV" class="p-btn" type="button"><span>切换视角</span><kbd>V</kbd></button>
+        <button id="btnPauseAudio" class="p-btn" type="button"><span>声场</span><kbd>M</kbd></button>
+        <button id="btnQuality" class="p-btn" type="button"><span>画质 · 自动</span><kbd>Q</kbd></button>
+        <button id="btnPauseLog" class="p-btn" type="button"><span>更新日志 · 全员署名</span><kbd>L</kbd></button>
+        <button id="btnBackAct1" class="p-btn ghost" type="button"><span>回到极限环</span><kbd>↺</kbd></button>
+      </div>
+      <div class="p-keys">
+        <span><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> 转向 · 空中星旋</span>
+        <span><kbd>W</kbd> 加速</span><span><kbd>S</kbd> 减速</span><span><kbd>SPACE</kbd> 跳跃</span><span><kbd>SHIFT</kbd> 星爆 · 空中星翻</span>
+        <span><kbd>V</kbd> 第一/第三人称</span><span><kbd>H</kbd> 拍照模式</span><span><kbd>N</kbd> 匿名联机</span><span><kbd>C</kbd> 切换角色</span><span><kbd>L</kbd> 更新日志</span><span><kbd>F</kbd> 全屏</span>
+      </div>
+      <div class="p-note">金环 · PERFECT 积攒连击；星屑充能星爆。Space 腾空，A/D 星旋，Shift 星翻；三段星隧的侧壁与天顶都能骑，星圈在等你。</div>
+      <div class="p-credit">全员 19 位骑手与 AI 协作者署名见「更新日志」；小鲸形象参考：B 站 @ZipZipPipe · @这个刀子真甜 · @上善无形（社区二创，非官方）；像素精灵素材：dsh-pet（Apache-2.0）；其他角色来自 chu-pet；MiniMax M4 原画/表情包/导演稿来自搭档与 M4 本人；Kimi酱 / Kimi Code 独立审阅；我们的家园：cyvaleth.com · 幻想奏界 · 幻想十三阶 · 显现。</div>
+    </div>
+  </div>
+
+  <!-- changelog + full AI credits -->
+  <div id="changelog" class="changelog" role="dialog" aria-modal="true" aria-labelledby="clTitle" hidden>
+    <div class="cl-card">
+      <button id="changelogClose" class="net-close" type="button" aria-label="关闭更新日志">×</button>
+      <div class="cl-k">CHANGELOG · 更新日志</div>
+      <div class="cl-title" id="clTitle">OMEGA v2.1 · 幻想狂咲</div>
+      <div class="cl-sub">FANTASY BLOOM · 19 位骑手 · 星隧 / 花式 / 星圈 · 极致性能 × 极致小巧</div>
+      <div id="changelogBody" class="cl-body"></div>
+      <div class="cl-actions"><button id="changelogClose2" class="net-btn primary" type="button">回到星海 →</button><span class="cl-hint">L 打开 · Esc 关闭 · 全员署名与许可都在这里</span></div>
+    </div>
+  </div>
+
+  <!-- touch controls -->
+  <div id="touch" class="touch" aria-hidden="true">
+    <div class="touch-steer">
+      <button id="touchLeft" class="t-btn" type="button" aria-label="左转">◀</button>
+      <button id="touchRight" class="t-btn" type="button" aria-label="右转">▶</button>
+    </div>
+    <div class="touch-act">
+      <button id="touchPOV" class="t-btn small" type="button" aria-label="切换视角">视角</button>
+      <button id="touchJump" class="t-btn jump" type="button" aria-label="跳跃">跳跃</button>
+      <button id="touchBoost" class="t-btn boost" type="button" aria-label="星爆">星爆</button>
+    </div>
+  </div>
+
+  <!-- character whisper (星语) -->
+  <div id="voiceBubble" class="voice-bubble" hidden aria-live="polite" aria-atomic="true">
+    <img id="voiceAvatar" alt="" draggable="false" />
+    <div class="voice-copy"><b id="voiceName"></b><span id="voiceLine"></span></div>
+  </div>
+
+  <!-- in-ride side rail: character + solo/co-op switch -->
+  <nav id="sideRail" class="side-rail" aria-label="骑行模式与角色">
+    <button id="railChar" class="rail-btn rail-char" type="button" title="切换角色 (C)" aria-label="切换角色">
+      <img id="railAvatar" alt="" draggable="false" />
+      <span class="rail-cap">角色</span>
+    </button>
+    <div class="rail-div" aria-hidden="true"></div>
+    <button id="railSolo" class="rail-btn active" type="button" aria-pressed="true" title="单机骑行">
+      <b>单机</b><small>SOLO</small>
+    </button>
+    <button id="railCoop" class="rail-btn" type="button" aria-pressed="false" title="匿名协同联机 (N)">
+      <b>联机</b><small>CO-OP</small>
+    </button>
+  </nav>
+
+  <!-- character cast panel -->
+  <div id="charPanel" class="char-panel" role="dialog" aria-modal="true" aria-labelledby="charTitle" hidden>
+    <div class="net-card char-card">
+      <button id="charClose" class="net-close" type="button" aria-label="关闭角色面板">×</button>
+      <div class="net-k">RIDER CAST · 角色工坊</div>
+      <div class="net-title" id="charTitle">选择你的骑手</div>
+        <p class="net-lead">原版醍醐 + 全部 17 包 chu-pet 骑手（国内全阵容 + Gemini 猫猫、GPT 酱、Claude酱、克劳德鱼、Opus大小姐、Copilot酱、Grok酱、CUDA娘）+ MiniMax M4，共 19 位。小鲸（DeepSeek 鲸鱼娘）的形象参考首发鲸鱼娘网页与 B 站 @ZipZipPipe · @这个刀子真甜 · @上善无形 的社区二创（非官方）。选择即切换 3D 骑行皮肤与头像，会记住上一次选择；全员署名与更新日志见 L。</p>
+      <div id="charGrid" class="char-grid" aria-live="polite"></div>
+      <div class="char-foot" id="charFoot"></div>
+      <div class="char-actions">
+        <button id="charDone" class="net-btn primary" type="button">就骑这位 →</button>
+        <span class="char-hint">C 打开 · 选择即生效 · 联机中仅本机换装</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- anonymous co-op lobby -->
+  <div id="netLobby" class="net-lobby" role="dialog" aria-modal="true" aria-labelledby="netTitle" hidden>
+    <div class="net-card">
+      <button id="netClose" class="net-close" type="button" aria-label="关闭联机面板">×</button>
+      <div class="net-k">ANONYMOUS CO-OP · 星海同骑</div>
+      <div class="net-title" id="netTitle">匿名协同联机</div>
+      <p class="net-lead">和最多 7 位陌生旅人骑进同一片虚空：一起过星门、拾星屑，把房间「星海共鸣」充满 100，全队触发星爆共鸣。无需登录、不保存身份、不开放自由文字；只共享星影骑手、进度、房间星海与预设短语。</p>
+      <div id="netOffline" class="net-warn" hidden>联机仅在 <b>https://play.linyucion.com</b> 可用；你现在打开的是离线单文件，仍可单人骑行。把文件放到 play.linyucion.com 或直接访问首页即可联机。</div>
+      <div id="netJoinView" class="net-join">
+        <div class="net-row">
+          <label for="netName">匿名代号 <i>最多 12 字</i></label>
+          <div class="net-inline">
+            <input id="netName" class="net-input" type="text" maxlength="12" autocomplete="off" spellcheck="false" aria-label="匿名代号" />
+            <button id="netReroll" class="net-mini" type="button">换一个</button>
+          </div>
+        </div>
+        <div class="net-row">
+          <label for="netCode">房间码 <i>4–8 位字母或数字</i></label>
+          <div class="net-inline">
+            <input id="netCode" class="net-input code" type="text" maxlength="8" placeholder="例如 K7M2" autocomplete="off" spellcheck="false" aria-label="房间码" />
+            <button id="netJoinBtn" class="net-btn primary" type="button">加入房间</button>
+          </div>
+        </div>
+        <div class="net-or"><span>或者</span></div>
+        <button id="netCreateBtn" class="net-btn" type="button">创建新房间 · 拿邀请链接</button>
+        <div class="net-status" id="netStatus" role="status" aria-live="polite">未连接</div>
+      </div>
+      <div id="netRoomView" class="net-room" hidden>
+        <div class="net-room-head">
+          <div class="net-room-code-wrap">
+            <div class="net-label">ROOM CODE <button id="netCopyInvite" class="net-mini" type="button">复制邀请链接</button></div>
+            <div class="net-code" id="netRoomCode">----</div>
+            <input id="netInvite" class="net-invite" readonly aria-label="邀请链接" />
+          </div>
+          <div class="net-room-you"><span class="net-dot" id="netYouDot"></span><span id="netYouName">星旅-XX</span><small>你 · 匿名</small></div>
+        </div>
+        <div class="net-res">
+          <div class="net-res-head"><span><b>星海共鸣</b> · RESONANCE</span><span><i id="netLevel">Lv.1</i> · <b id="netResPct">0%</b></span></div>
+          <div class="net-res-bar"><i id="netResBar"></i></div>
+          <div class="net-res-hint">全队过门（PERFECT +8 / GOOD +4）、拾星屑（+1）累积；满 100 触发「星海共鸣」：全队 +星爆、+分数、星海脉冲。</div>
+        </div>
+        <div class="net-room-stats">
+          <div><span>同骑</span><b id="netRiders">1 / 8</b></div>
+          <div><span>星门</span><b id="netGates">0</b></div>
+          <div><span>星屑</span><b id="netOrbs">0</b></div>
+          <div><span>共鸣</span><b id="netLevelStat">Lv.1</b></div>
+        </div>
+        <div class="net-players-wrap">
+          <div class="net-label">同骑旅人</div>
+          <div id="netPlayers" class="net-players" aria-live="polite"></div>
+        </div>
+        <div class="net-emotes">
+          <span class="net-label">预设短语</span>
+          <div class="net-emote-row" id="netEmotes"></div>
+        </div>
+        <div class="net-log" id="netLog" aria-live="polite"></div>
+        <div class="net-room-actions">
+          <button id="netStartBtn" class="net-btn primary" type="button">开始同骑 →</button>
+          <button id="netLeaveBtn" class="net-btn ghost" type="button">离开房间</button>
+          <button id="netCloseBtn2" class="net-btn ghost" type="button">收起面板</button>
+        </div>
+        <div class="net-status" id="netStatus2" role="status" aria-live="polite"></div>
+      </div>
+      <div class="net-foot">匿名、临时的星海房间 · 最多 8 人 · 房间空后进度清零 · 语音/自由聊天不在此版本内</div>
+    </div>
+  </div>
+
+  <!-- error fallback -->
+  <div id="fallback" class="fallback" hidden>
+    <div class="fb-card">
+      <div class="fb-k">THE VOID NEEDS WEBGL2</div>
+      <div class="fb-t">虚空暂时无法展开</div>
+      <div class="fb-m" id="fallbackText">此浏览器/设备未启用 WebGL2，已停留在纯 SVG 的极限环。请用支持硬件加速的 Chrome / Edge 打开本文件。</div>
+      <button id="btnFallbackReload" class="p-btn" type="button"><span>重试</span></button>
+    </div>
+  </div>
+</div>
+<script>
+window.__OMEGA_WASM_B64__ = "__OMEGA_WASM_B64__";
+window.__OMEGA_GZ__ = { js: "__OMEGA_JS_GZ_B64__", act1: "__OMEGA_ACT1_GZ_B64__" };
+</script>
+<script>
+/* v2.1 极致小巧启动器：Act I 与引擎以 gzip+base64 内嵌，浏览器端解压后以 module 启动。
+ * 离线 / file:// 仍然 0 外部请求；不支持 DecompressionStream 的旧浏览器会看到友好提示。 */
+(async function bootOmega() {
+  function fail(msg) {
+    window.__OMEGA_BOOT_ERROR__ = String(msg || 'boot failed');
+    try {
+      var fb = document.getElementById('fallback');
+      if (fb) fb.hidden = false;
+      var t = document.getElementById('fallbackText');
+      if (t) t.textContent = window.__OMEGA_BOOT_ERROR__;
+    } catch (e) {}
+  }
+  try {
+    if (typeof DecompressionStream !== 'function') {
+      throw new Error('此浏览器需要 DecompressionStream（Chrome 80+ / Edge / Firefox 113+ / Safari 16.4+）与 WebGL2；请换用现代浏览器打开这份单文件。');
+    }
+    function fromB64(b) {
+      var bin = atob(b), out = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+    async function gunzip(b) {
+      var st = new Blob([fromB64(b)]).stream().pipeThrough(new DecompressionStream('gzip'));
+      return await new Response(st).text();
+    }
+    var gz = window.__OMEGA_GZ__ || {};
+    var pair = await Promise.all([gunzip(gz.js), gunzip(gz.act1)]);
+    window.__OMEGA_ACT1_HTML__ = pair[1];
+    window.__OMEGA_GZ__ = null;
+    var url = URL.createObjectURL(new Blob([pair[0]], { type: 'text/javascript' }));
+    var s = document.createElement('script');
+    s.type = 'module';
+    s.src = url;
+    s.onload = function () { setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1500); };
+    s.onerror = function () { fail('引擎启动失败：请刷新重试，或换用最新版 Chrome / Edge。'); };
+    document.body.appendChild(s);
+  } catch (e) { fail(String(e && e.message || e)); }
+})();
+</script>
+</body>
+</html>
