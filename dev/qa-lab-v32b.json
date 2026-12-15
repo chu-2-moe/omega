@@ -1,0 +1,445 @@
+{
+ "shots": [
+  {
+   "file": "qa-lab-v32-ultra-plus-deepseek.png",
+   "desc": "小鲸 ULTRA+ 实机游玩（关面板后继续骑；HUD chip · ULTRA+）"
+  },
+  {
+   "file": "qa-lab-v32-ultra-plus-deepseek-closeup.png",
+   "desc": "小鲸 ULTRA+ 近景（双星环/12 星/珍珠流苏/星纱长尾/星露）"
+  },
+  {
+   "file": "qa-lab-v32-ultra-plus-m4.png",
+   "desc": "M4 ULTRA+ 实机游玩（导演胶片环/场记板/金穗/红纱/金钻）"
+  },
+  {
+   "file": "qa-lab-v32-ultra-plus-m4-closeup.png",
+   "desc": "M4 ULTRA+ 近景"
+  },
+  {
+   "file": "qa-lab-v32-mobile-panel.png",
+   "desc": "移动端 MAX ULTRA 模型库面板（390×844）"
+  },
+  {
+   "file": "qa-lab-v32-mobile-panel-loaded.png",
+   "desc": "移动端：小鲸 ULTRA+ 已载入（面板状态）"
+  },
+  {
+   "file": "qa-lab-v32-mobile-ultra-play.png",
+   "desc": "移动端：ULTRA+ 实机游玩 + 6 键多指"
+  }
+ ],
+ "logs": {
+  "desktop": {
+   "errors": [],
+   "pe": [],
+   "failed": [],
+   "req": 7
+  },
+  "mobile": {
+   "errors": [],
+   "pe": [],
+   "failed": [],
+   "req": 7
+  },
+  "file": {
+   "errors": [],
+   "pe": [],
+   "failed": [],
+   "req": 2
+  }
+ },
+ "base": {
+  "chip": "✦ 鲸跃三段",
+  "measure": {
+   "frames": 179,
+   "avgFps": 60,
+   "p95": 16.7,
+   "p99": 16.8,
+   "max": 16.8,
+   "over33": 0
+  },
+  "world": {
+   "quality": "ultra",
+   "pixelRatio": 1,
+   "size": {
+    "w": 1600,
+    "h": 900
+   },
+   "drawingBuffer": {
+    "w": 1600,
+    "h": 900
+   },
+   "calls": 232,
+   "triangles": 764065,
+   "geometries": 152,
+   "textures": 23
+  }
+ },
+ "desktop": {
+  "baseChip": "✦ 鲸跃三段",
+  "pre": {
+   "mode": "pause",
+   "open": true
+  },
+  "opened": {
+   "mode": "pause",
+   "open": true,
+   "state": {
+    "loaded": true,
+    "char": "deepseek",
+    "busy": false,
+    "open": true,
+    "mod": true,
+    "status": "✅ 已载入 R2 ULTRA+：DeepSeek 鲸鱼娘 · 双星环 / 星纱 / 珍珠流苏 / 星露光尘 已生效，继续骑吧！",
+    "count": 4,
+    "stats": {
+     "attached": 4,
+     "ribbons": 2,
+     "stars": 12,
+     "spin": 2,
+     "groups": [
+      "Group",
+      "Group",
+      "Mesh",
+      "Mesh"
+     ]
+    }
+   }
+  },
+  "closed": {
+   "mode": "play",
+   "open": false,
+   "chip": "✦ 鲸跃三段 · ULTRA+",
+   "state": {
+    "loaded": true,
+    "char": "deepseek",
+    "busy": false,
+    "open": false,
+    "mod": true,
+    "status": "✅ 已载入 R2 ULTRA+：DeepSeek 鲸鱼娘 · 双星环 / 星纱 / 珍珠流苏 / 星露光尘 已生效，继续骑吧！",
+    "count": 4,
+    "stats": {
+     "attached": 4,
+     "ribbons": 2,
+     "stars": 12,
+     "spin": 2,
+     "groups": [
+      "Group",
+      "Group",
+      "Mesh",
+      "Mesh"
+     ]
+    }
+   }
+  },
+  "perfDeepseek": {
+   "measure": {
+    "frames": 179,
+    "avgFps": 60,
+    "p95": 16.8,
+    "p99": 16.8,
+    "max": 16.8,
+    "over33": 0
+   },
+   "world": {
+    "quality": "ultra",
+    "pixelRatio": 1,
+    "size": {
+     "w": 1600,
+     "h": 900
+    },
+    "drawingBuffer": {
+     "w": 1600,
+     "h": 900
+    },
+    "calls": 318,
+    "triangles": 773869,
+    "geometries": 160,
+    "textures": 23
+   }
+  },
+  "m4": {
+   "chip": "✦ 导演的加长镜 · ULTRA+",
+   "state": {
+    "loaded": true,
+    "char": "minimax-m4",
+    "busy": false,
+    "open": false,
+    "mod": true,
+    "status": "✅ 已载入 R2 ULTRA+：DeepSeek 鲸鱼娘 · 双星环 / 星纱 / 珍珠流苏 / 星露光尘 已生效，继续骑吧！",
+    "count": 5,
+    "stats": {
+     "attached": 5,
+     "ribbons": 3,
+     "stars": 9,
+     "spin": 2,
+     "groups": [
+      "Group",
+      "Group",
+      "Mesh",
+      "Mesh",
+      "Mesh"
+     ]
+    }
+   },
+   "mode": "play",
+   "measure": {
+    "frames": 179,
+    "avgFps": 60,
+    "p95": 16.8,
+    "p99": 16.8,
+    "max": 16.8,
+    "over33": 0
+   },
+   "world": {
+    "quality": "ultra",
+    "pixelRatio": 1,
+    "size": {
+     "w": 1600,
+     "h": 900
+    },
+    "drawingBuffer": {
+     "w": 1600,
+     "h": 900
+    },
+    "calls": 281,
+    "triangles": 787311,
+    "geometries": 212,
+    "textures": 24
+   }
+  },
+  "nonUltra": {
+   "char": "claude",
+   "chip": "✦ 雏菊祝福",
+   "state": {
+    "loaded": false,
+    "char": "",
+    "busy": false,
+    "open": false,
+    "mod": false,
+    "status": "当前骑手不是小鲸 / M4，ULTRA+ 增强层已卸载；切回小鲸或 M4 可重新载入（实机 MAX ULTRA 始终可用）。",
+    "count": 0,
+    "stats": null
+   }
+  },
+  "backToDeepseek": {
+   "chip": "✦ 鲸跃三段",
+   "state": {
+    "loaded": false,
+    "char": "",
+    "busy": false,
+    "open": false,
+    "mod": false,
+    "status": "当前骑手不是小鲸 / M4，ULTRA+ 增强层已卸载；切回小鲸或 M4 可重新载入（实机 MAX ULTRA 始终可用）。",
+    "count": 0,
+    "stats": null
+   }
+  },
+  "reload": {
+   "state": {
+    "loaded": true,
+    "char": "deepseek",
+    "busy": false,
+    "open": true,
+    "mod": true,
+    "status": "✅ 已载入 R2 ULTRA+：DeepSeek 鲸鱼娘 · 双星环 / 星纱 / 珍珠流苏 / 星露光尘 已生效，继续骑吧！",
+    "count": 4,
+    "stats": {
+     "attached": 4,
+     "ribbons": 2,
+     "stars": 12,
+     "spin": 2,
+     "groups": [
+      "Group",
+      "Group",
+      "Mesh",
+      "Mesh"
+     ]
+    }
+   },
+   "chip": "✦ 鲸跃三段"
+  },
+  "closeX": {
+   "mode": "play",
+   "open": false,
+   "chip": "✦ 鲸跃三段 · ULTRA+"
+  },
+  "ejectBefore": false,
+  "eject": {
+   "state": {
+    "loaded": false,
+    "char": "",
+    "busy": false,
+    "open": true,
+    "mod": false,
+    "status": "已卸载 ULTRA+ 增强层；实机 MAX ULTRA 仍在，离线照常玩。",
+    "count": 0,
+    "stats": null
+   },
+   "chip": "✦ 鲸跃三段 · ULTRA+",
+   "status": "已卸载 ULTRA+ 增强层；实机 MAX ULTRA 仍在，离线照常玩。",
+   "ejectHidden": true
+  },
+  "ejectClose": {
+   "mode": "play",
+   "chip": "✦ 鲸跃三段"
+  }
+ },
+ "mobile": {
+  "panel": {
+   "card": {
+    "x": 23,
+    "y": 285,
+    "w": 344,
+    "h": 345
+   },
+   "ov": 0
+  },
+  "modeOpen": "pause",
+  "av": [
+   0,
+   1024
+  ],
+  "load": {
+   "state": {
+    "loaded": true,
+    "char": "deepseek",
+    "busy": false,
+    "open": true,
+    "mod": true,
+    "status": "✅ 已载入 R2 ULTRA+：DeepSeek 鲸鱼娘 · 双星环 / 星纱 / 珍珠流苏 / 星露光尘 已生效，继续骑吧！",
+    "count": 4,
+    "stats": {
+     "attached": 4,
+     "ribbons": 2,
+     "stars": 12,
+     "spin": 2,
+     "groups": [
+      "Group",
+      "Group",
+      "Mesh",
+      "Mesh"
+     ]
+    }
+   },
+   "status": "✅ 已载入 R2 ULTRA+：DeepSeek 鲸鱼娘 · 双星环 / 星纱 / 珍珠流苏 / 星露光尘 已生效，继续骑吧！"
+  },
+  "closed": {
+   "mode": "play",
+   "chip": "✦ 鲸跃三段 · ULTRA+",
+   "open": false,
+   "state": {
+    "loaded": true,
+    "char": "deepseek",
+    "busy": false,
+    "open": false,
+    "mod": true,
+    "status": "✅ 已载入 R2 ULTRA+：DeepSeek 鲸鱼娘 · 双星环 / 星纱 / 珍珠流苏 / 星露光尘 已生效，继续骑吧！",
+    "count": 4,
+    "stats": {
+     "attached": 4,
+     "ribbons": 2,
+     "stars": 12,
+     "spin": 2,
+     "groups": [
+      "Group",
+      "Group",
+      "Mesh",
+      "Mesh"
+     ]
+    }
+   }
+  },
+  "keys": {
+   "touchPOV": {
+    "x": 189,
+    "y": 720,
+    "w": 38,
+    "h": 38,
+    "cx": 208,
+    "cy": 739
+   },
+   "touchFlip": {
+    "x": 259,
+    "y": 720,
+    "w": 38,
+    "h": 38,
+    "cx": 278,
+    "cy": 739
+   },
+   "touchTrick": {
+    "x": 329,
+    "y": 720,
+    "w": 38,
+    "h": 38,
+    "cx": 348,
+    "cy": 739
+   },
+   "touchJump": {
+    "x": 180,
+    "y": 767,
+    "w": 56,
+    "h": 56,
+    "cx": 208,
+    "cy": 795
+   },
+   "touchGlide": {
+    "x": 259,
+    "y": 776,
+    "w": 38,
+    "h": 38,
+    "cx": 278,
+    "cy": 795
+   },
+   "touchBoost": {
+    "x": 317,
+    "y": 764,
+    "w": 62,
+    "h": 62,
+    "cx": 348,
+    "cy": 795
+   },
+   "touchLeft": {
+    "x": 10,
+    "y": 768,
+    "w": 58,
+    "h": 58,
+    "cx": 39,
+    "cy": 797
+   },
+   "touchRight": {
+    "x": 76,
+    "y": 768,
+    "w": 58,
+    "h": 58,
+    "cx": 105,
+    "cy": 797
+   }
+  },
+  "multi": {
+   "right": true,
+   "jump": true,
+   "lat": -1.67,
+   "airActive": true,
+   "airY": 1.72,
+   "jumps": 1,
+   "mode": "play"
+  },
+  "logs": {
+   "e": 0,
+   "pe": 0
+  }
+ },
+ "base85": {
+  "keys": [],
+  "lengths": {},
+  "prefix5": "",
+  "prefixNum": null,
+  "charsetSample": [],
+  "nonBase64Chars": 0,
+  "hasDecompression": true,
+  "wasmB64": 16632,
+  "bootError": null
+ }
+}

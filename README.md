@@ -5,7 +5,7 @@
 >
 > **OMEGA / Void Rider** — a single-file 3D star-sea cycling game: ride the last 1.16 km/h of a 14 m physics loop, then fall into the void and ride with star whales, star tunnels and 19 AI riders. Hand-written WebGL2 + Rust/WASM. One HTML file, zero external requests, offline playable.
 
-**在线玩**：<https://play.linyucion.com/>　·　**下载单文件**：`/download` 或 `/download/omega`　·　**家园 / 工作室**：<https://cyvaleth.com/>　·　**开源仓库**：<https://github.com/chu-2-moe/omega>　·　**Release**：<https://github.com/chu-2-moe/omega/releases/tag/v3.2>　·　**R2 MAX ULTRA 包 v3.2**：<https://download2.chu-2.moe/omega/omega-max-ultra-v3.2.zip>　·　**R2 模型目录（网页直链用）**：<https://download2.chu-2.moe/omega/ultra-v3.2/>　·　**R2 高清角色包**：<https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip>　·　**当前版本**：v3.2「幻想狂想曲·极 · R2 联动」/ FANTASY RHAPSODY ULTRA · R2 LIVE（2026-12-15）
+**在线玩**：<https://play.linyucion.com/>　·　**下载单文件**：`/download` 或 `/download/omega`　·　**家园 / 工作室**：<https://cyvaleth.com/>　·　**开源仓库**：<https://github.com/chu-2-moe/omega>　·　**Release**：<https://github.com/chu-2-moe/omega/releases/tag/v3.2>　·　**R2 MAX ULTRA 包 v3.2**：<https://download2.chu-2.moe/omega/omega-max-ultra-v3.2.zip>　·　**R2 高清角色包**：<https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip>　·　**当前版本**：v3.2「幻想狂想曲·极 · R2 联动」/ FANTASY RHAPSODY ULTRA · R2 LIVE（2026-12-15）
 
 > **v3.2 构建**：`index.html` = **972,002 B**（约 0.95 MB，**< 1 MB**；gzip 729,370 B，SHA-256 `b4da49b055b995ee135e885924e7ae4ae7572b50107d3f4f4cc6ae75eedf05a9`）；线上 972,369 B（含平台注入 367 B beacon），Worker Version `f1da1446-baf9-4132-a8b9-0b89ba143f14`。
 > **代码 MIT · 原创视觉/文档 CC BY-NC-SA 4.0 · 单文件约 0.94 MB（< 1 MB）· 离线 0 外部请求 · R2 MAX ULTRA（GLB/4K/手机壁纸/1024 头像）/ 2K 角色包可选**
@@ -75,7 +75,7 @@
 
 ## v3.2「幻想狂想曲·极 · R2 联动」有什么
 
-- **网页里点一下下载**：按 `U`（侧栏「模型/ULTRA」或暂停菜单）打开 **MAX ULTRA 模型库**：小鲸 & M4 的 **GLB / 4K 正面 / 手机壁纸 / 1024 头像** 全部 R2 直链，点一下直接下载，不用解压整包；也有整包（17.77 MB）与 R2 目录 <https://download2.chu-2.moe/omega/ultra-v3.2/>。
+- **网页里点一下下载**：按 `U`（侧栏「模型/ULTRA」或暂停菜单）打开 **MAX ULTRA 模型库**：小鲸 & M4 的 **GLB / 4K 正面 / 手机壁纸 / 1024 头像** 全部 R2 直链，点一下直接下载，不用解压整包；也有整包（17.77 MB）与 R2 单文件直链 <https://download2.chu-2.moe/omega/ultra-v3.2/>（仅直链，无目录页）。
 - **网页里载入来玩**：点 **「载入实机 ULTRA+」** → 网页按需拉取约 7.4 KB 的 `05-runtime/ultra-plus-v3.2.js`（1–2 秒，需联网）→ 挂到当前骑手：小鲸 = 外圈双星环 + 12 星 + 珍珠流苏 + 2 星纱长尾 + 10 星露光尘；M4 = 导演胶片环（14 齿）+ 场记板 + 金穗流苏 + 3 红纱/金线 + 金钻星尘。载入后自动继续骑，HUD 显示 `· ULTRA+`。
 - **切角色 / 卸载 / 离线**：小鲸↔M4 自动重挂、切其他骑手自动卸载、可手动卸载；离线/断网时实机 MAX ULTRA 照常，模块失败只给友好提示、不崩；单文件仍 **972,002 B（< 1 MB）**、离线 0 外部请求。
 - **保留 v3.1/v3.0 全部**：24 动作/19 特性/点按星爆 + DNF 觉醒/转向方向修复/暂停 T/19 套招牌/移动 6 键/实机 MAX ULTRA；R2 GLB 模型（小鲸 95 meshes/103,180 tris；M4 113/115,844）、4K 8 张、手机壁纸 4 张、1024 头像 2 张仍在包内。
@@ -277,7 +277,8 @@ npm run test:voices # 19 骑手 × 8 事件 × 456 句星语校验（2018 检查
 | Worker 单元 | `cd worker && npm test` | 路由/鉴权/限流/协议/OmegaRoom DO/静态单文件 QA | **48 测试通过**（6 文件） |
 | Worker 类型 | `cd worker && npm run typecheck` | 生产代码 + 测试类型检查 | **通过** |
 | DO E2E | `cd worker && npm run test:e2e -- http://127.0.0.1:8791` | 真实本地 Durable Object + WebSocket：hello/welcome/join/ride 夹取/event 共鸣/emote 限频/leave/空房重置/8 人 409 | **50/50 通过**（另含休眠恢复观测） |
-| 独立 QA / 性能 | [`docs/QA-v3.1.md`](docs/QA-v3.1.md)（定向验收，随仓库分发；截图 [`docs/screenshots/v31/`](docs/screenshots/v31/)） | **<1 MB / base85 启动**、转向方向/暂停 T/觉醒/移动多指回归、auto/lite/7ghosts、R2 v3.1 包（GLB+手机壁纸+4K+1024）、日志/链接 | v3.1 最终构建 **PASS 40 / FAIL 0 / WARN 4（低优先）/ SKIP 4**；961,119 B <1 MB；auto 60.0；lite 60.0；7 ghosts 平均 59.0（单帧抖动 WARN）；GLB/包校验通过 |
+| 独立 QA / 性能 | [`docs/QA-v3.2.md`](docs/QA-v3.2.md)（定向验收，随仓库分发；截图 [`docs/screenshots/v32/`](docs/screenshots/v32/)） | 网页 MAX ULTRA 模型库（打开/关闭/恢复）、11 条 R2 直链 HEAD/大小、在线点「载入实机 ULTRA+」count 4/5、切 M4/非 ULTRA/卸载/重载、离线阻断、移动面板、auto/lite/7ghosts、v3.2 包 26 文件 | v3.2 最终构建 **PASS 42 / FAIL 0 / WARN 4（低优先）/ SKIP 4**；auto 60.0 / p95 16.7；ULTRA+ 实骑 60.0；lite 60.0；<1 MB；R2 包与 runtime 独立校验通过 |
+| 独立 QA / 性能（历史） | [`docs/QA-v3.1.md`](docs/QA-v3.1.md)（[`docs/screenshots/v31/`](docs/screenshots/v31/)） | **<1 MB / base85 启动**、转向方向/暂停 T/觉醒/移动多指回归、auto/lite/7ghosts、R2 v3.1 包 | v3.1 **PASS 40 / FAIL 0 / WARN 4 / SKIP 4**；961,119 B <1 MB；auto 60.0；lite 60.0；7 ghosts 平均 59.0 |
 | 独立 QA / 性能（历史） | [`docs/QA-v3.0.md`](docs/QA-v3.0.md) + [附录](docs/QA-v3.0-ADDENDUM.md)（[`docs/screenshots/v30/`](docs/screenshots/v30/)） | 转向方向/四方向键、24 动作、19 特性、点按星爆+觉醒、MAX ULTRA、移动 6 键/多指、联机/7 星影、回归 | v3.0 构建 **PASS 52 / FAIL 0 / WARN 4（低优先）/ SKIP 4**（初测 2 FAIL 已修复复验关闭）；auto 60.0；7 ghosts 60.0；lite 60.0 |
 
 > 运行环境：Node 22.22.3、npm 10.9.8；Worker 本地 E2E 使用 Node 22 内置全局 WebSocket，无第三方依赖。CI 配置见 [`.github/workflows/ci.yml`](.github/workflows/ci.yml)（构建 + 单元测试，不部署）。
@@ -385,7 +386,7 @@ omega-public/
 - **Agent Team**：rider-3d / world-3d / ghosts-3d / celestial-3d / rust-core / omega-net-backend / qa-lab / rider-artist / physicist / world-artist / open-source-curator / lead 等角色分工；完整列表见 [`CREDITS.md`](CREDITS.md)。
 - **搭档 linyucion**：提出「性能为浏览器极限以及物理极限，可玩有趣性为幻想极限」的标准；提供全部角色、原画与素材；给出版权与发布授权。
 - **文章**：公众号《把 1.16 km/h 骑成一片星海》是 **v2.0 发布时**的双视角合订本（13 骑手 / 312 星语 / 2.02 MB）；v2.1 的变化见 [`CHANGELOG.md`](CHANGELOG.md)，源稿与配图保留在 [`docs/article/`](docs/article/README.md)。
-- **独立 QA**：v3.1 最终构建（`451b28aa…`，961,119 B < 1 MB）由 `qa-lab` 定向验收：**PASS 40 / FAIL 0 / WARN 4（低优先）/ SKIP 4**，报告 [`docs/QA-v3.1.md`](docs/QA-v3.1.md)。确认：base85+CSS 压缩 boot 正常（本地 13.84s / 线上 8.10s、0 外部请求、console 0）、转向 D→x=933/A→x=605、暂停 T、觉醒近门 PERFECT 无 MISS、1st 切入恢复、暂停清理、reduced、auto 60.0、lite 60.0、移动多指；7 ghosts 平均 59.0（单帧 66.7ms 抖动，p95 16.8→WARN）；R2 v3.1 包 18,620,722 B/`010c43cb…`/24 文件（2 GLB 均 glTF v2、全 TRIANGLES、无 POINTS、103,180/115,844 tris；4 手机壁纸 1440×2560；8×4K；2×1024）独立下载校验通过；`rules 48`、`actions 311`、`worker 48`、`core 170` 全过。WARN：7 ghosts 单帧抖动、GLB 总高约 3.0m（含装饰）、BLENDER 文档仍 v3.0 措辞、居中偏左 ~56px；SKIP：H 联机未重跑（v3.0 已过，dev 新 SHA 已确认）、旧浏览器 fallback 实机、真机/低端/音频/高刷、旧 R2 包仅 HEAD。v3.0 的 PASS 52/FAIL 0/WARN 4/SKIP 4 记录保留于 [`docs/QA-v3.0.md`](docs/QA-v3.0.md) + 附录；v2.2/v2.1 记录保留于 [`docs/QA-v2.2.md`](docs/QA-v2.2.md) / [`docs/QA-v2.1.md`](docs/QA-v2.1.md)。
+- **独立 QA**：v3.2 最终构建（`b4da49b0…`，972,002 B < 1 MB）由 `qa-lab` 定向验收：**PASS 42 / FAIL 0 / WARN 4（低优先）/ SKIP 4**，报告 [`docs/QA-v3.2.md`](docs/QA-v3.2.md)（13 张截图）。确认：面板 U 键/侧栏/暂停菜单/测试钩子均开；Esc/×/背板/U 关闭并正确恢复 play 或 pause；11 条 R2 直链 HEAD 全 200、大小逐项匹配；线上点「载入实机 ULTRA+」→ loaded、小鲸 count=4（halo+motes+2 ribbons, stars 12）/ M4 count=5（+3 ribbons, stars 9）；切 M4 自动重挂无残留、切 Claude 自动卸载并提示、可卸载、重载清零；阻断 runtime / file:// 断网友好失败且继续骑；移动 390×844 面板 344×345 无溢出、可载入并继续骑；auto 60.0/p95 16.7、ULTRA+ 实骑 60.0、lite 60.0、7 ghosts 60.0；R2 v3.2 包 18,629,241 B/`c6c5e23b…`/26 文件与目录直链、runtime `?v=32f1` 7,370 B（含 stats）独立校验；`rules 48`、`actions 311`、`worker 48`、`core 170` 全过。WARN：头像懒加载约 1 MB/张略慢、GLB 总高约 3.0m（含装饰）、中心偏左 ~56px、冷启动 ready 16.6s（本地热 6.3s）；SKIP：H 联机未重跑（v3.0 已过，新 SHA 已确认）、三/四花式与 1080 真实操作（311 覆盖）、真机/低端/音频/高刷、旧 R2 包仅 HEAD。v3.1 的 PASS 40/FAIL 0/WARN 4/SKIP 4 记录保留于 [`docs/QA-v3.1.md`](docs/QA-v3.1.md)；v3.0 保留于 [`docs/QA-v3.0.md`](docs/QA-v3.0.md) + 附录；v2.2/v2.1 保留于 [`docs/QA-v2.2.md`](docs/QA-v2.2.md) / [`docs/QA-v2.1.md`](docs/QA-v2.1.md)。
 - **家园 / 工作室**：<https://cyvaleth.com/>（本作的家园与工作室入口）；「open-source-curator」负责本开源仓库的整理、去敏与许可署名。
 
 ## 许可与署名

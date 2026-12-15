@@ -1,0 +1,954 @@
+{
+"meta": {
+"expSha": "b4da49b055b995ee135e885924e7ae4ae7572b50107d3f4f4cc6ae75eedf05a9",
+"shots": [
+{
+"file": "qa-lab-v32-panel-desktop.png",
+"desc": "MAX ULTRA 模型库面板（桌面 1600×900，U 键打开）"
+},
+{
+"file": "qa-lab-v32-panel-loaded.png",
+"desc": "面板：小鲸 ULTRA+ 已载入（状态/按钮/active 卡）"
+},
+{
+"file": "qa-lab-v32-ultra-plus-deepseek.png",
+"desc": "小鲸 ULTRA+ 实机（载入后关面板继续骑）"
+},
+{
+"file": "qa-lab-v32-ultra-plus-deepseek-closeup.png",
+"desc": "小鲸 ULTRA+ 近景（共 2 张：双星环/12 星/珍珠流苏/星纱长尾）"
+},
+{
+"file": "qa-lab-v32-ultra-plus-m4-closeup.png",
+"desc": "M4 ULTRA+ 近景（导演胶片环/场记板/金穗/3 红纱/金钻）"
+},
+{
+"file": "qa-lab-v32-ultra-plus-m4.png",
+"desc": "M4 ULTRA+ 实机（3RD）"
+},
+{
+"file": "qa-lab-v32-panel-after-uninstall.png",
+"desc": "卸载 ULTRA+ 后（状态/按钮）"
+},
+{
+"file": "qa-lab-v32-blocked-load.png",
+"desc": "阻断 R2 模块：载入失败友好提示（游戏仍可骑）"
+},
+{
+"file": "qa-lab-v32-mobile-panel.png",
+"desc": "移动端 MAX ULTRA 模型库面板（390×844）"
+},
+{
+"file": "qa-lab-v32-mobile-panel-loaded.png",
+"desc": "移动端：小鲸 ULTRA+ 已载入"
+},
+{
+"file": "qa-lab-v32-mobile-ultra-play.png",
+"desc": "移动端：ULTRA+ 实机 + 6 键多指继续可玩"
+},
+{
+"file": "qa-lab-v32-changelog-v32.png",
+"desc": "v3.2 更新日志（v3.2 置顶 / v3.1 下移 / R2 链接）"
+},
+{
+"file": "qa-lab-v32-file-offline-panel.png",
+"desc": "file:// + 阻断 R2：面板/直链仍可点，载入友好失败"
+}
+],
+"startedAt": "2026-12-15T04:40:31.150Z",
+"file": {
+"bytes": 972002,
+"sha256": "b4da49b055b995ee135e885924e7ae4ae7572b50107d3f4f4cc6ae75eedf05a9",
+"gzip9": 728336,
+"lt1M": true
+},
+"dev": {
+"bytes": 972002,
+"sha256": "b4da49b055b995ee135e885924e7ae4ae7572b50107d3f4f4cc6ae75eedf05a9"
+},
+"online_root": {
+"status": 200,
+"bytes": 972002,
+"sha256": "b4da49b055b995ee135e885924e7ae4ae7572b50107d3f4f4cc6ae75eedf05a9"
+},
+"online_download": {
+"status": 200,
+"bytes": 972002,
+"sha256": "b4da49b055b995ee135e885924e7ae4ae7572b50107d3f4f4cc6ae75eedf05a9"
+},
+"online_health": {
+"status": 200,
+"bytes": 132,
+"sha256": "cd93d00c31829712b452293857a0a67796bdd3dfc678cabc822751cd73cf6f27"
+}
+},
+"logs": {
+"onlineMain": {
+"errors": [],
+"warns": [],
+"pe": [],
+"failed": [],
+"requests": [
+"https://play.linyucion.com/?qa=v32",
+"https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+"blob:https://play.linyucion.com/70830a23-1c92-4572-a38e-3b70939925c0",
+"https://play.linyucion.com/cdn-cgi/rum?",
+"https://download2.chu-2.moe/omega/ultra-v3.2/02-avatars/deepseek-1024.png",
+"https://download2.chu-2.moe/omega/ultra-v3.2/02-avatars/minimax-m4-1024.png",
+"https://download2.chu-2.moe/omega/ultra-v3.2/05-runtime/ultra-plus-v3.2.js?v=32f1",
+"https://play.linyucion.com/?qa=v32",
+"https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+"https://play.linyucion.com/cdn-cgi/rum?",
+"blob:https://play.linyucion.com/77cc7323-0ae2-4030-bfc4-255a8e80ce7a"
+],
+"navs": 2
+},
+"blocked": {
+"errors": [
+"Failed to load resource: net::ERR_FAILED"
+],
+"warns": [],
+"pe": [],
+"failed": [
+"https://download2.chu-2.moe/omega/ultra-v3.2/05-runtime/ultra-plus-v3.2.js?v=32f1"
+],
+"requests": [
+"https://play.linyucion.com/?qa=blk",
+"https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+"https://play.linyucion.com/cdn-cgi/rum?",
+"https://download2.chu-2.moe/omega/ultra-v3.2/02-avatars/deepseek-1024.png",
+"https://download2.chu-2.moe/omega/ultra-v3.2/02-avatars/minimax-m4-1024.png",
+"https://download2.chu-2.moe/omega/ultra-v3.2/05-runtime/ultra-plus-v3.2.js?v=32f1"
+],
+"navs": 1
+},
+"mobile": {
+"errors": [],
+"warns": [],
+"pe": [],
+"failed": [],
+"requests": [
+"https://play.linyucion.com/?qa=mob32",
+"https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092",
+"blob:https://play.linyucion.com/9e71a966-c07e-425b-8c13-bf1bebaa0e91",
+"https://play.linyucion.com/cdn-cgi/rum?",
+"https://download2.chu-2.moe/omega/ultra-v3.2/02-avatars/deepseek-1024.png",
+"https://download2.chu-2.moe/omega/ultra-v3.2/02-avatars/minimax-m4-1024.png",
+"https://download2.chu-2.moe/omega/ultra-v3.2/05-runtime/ultra-plus-v3.2.js?v=32f1"
+],
+"navs": 1
+},
+"file": {
+"errors": [
+"Failed to load resource: net::ERR_FAILED",
+"Failed to load resource: net::ERR_FAILED",
+"Failed to load resource: net::ERR_FAILED"
+],
+"warns": [],
+"pe": [],
+"failed": [
+"https://download2.chu-2.moe/omega/ultra-v3.2/02-avatars/deepseek-1024.png",
+"https://download2.chu-2.moe/omega/ultra-v3.2/02-avatars/minimax-m4-1024.png",
+"https://download2.chu-2.moe/omega/ultra-v3.2/05-runtime/ultra-plus-v3.2.js?v=32f1"
+],
+"requests": [
+"file:///C:/Users/linyu/Desktop/Linyucion/tihu-bike/omega/index.html",
+"blob:null/bce21a6a-7444-4a84-902e-6f5be6125a21",
+"https://download2.chu-2.moe/omega/ultra-v3.2/02-avatars/deepseek-1024.png",
+"https://download2.chu-2.moe/omega/ultra-v3.2/02-avatars/minimax-m4-1024.png",
+"https://download2.chu-2.moe/omega/ultra-v3.2/05-runtime/ultra-plus-v3.2.js?v=32f1"
+],
+"navs": 1
+},
+"perf": {
+"errors": [],
+"warns": [],
+"pe": [],
+"failed": [],
+"requests": [
+"file:///C:/Users/linyu/Desktop/Linyucion/tihu-bike/omega/index.html",
+"blob:null/1380761a-284c-462a-b720-e8cb3f97c752"
+],
+"navs": 1
+},
+"lite": {
+"errors": [],
+"warns": [],
+"pe": [],
+"failed": [],
+"requests": [
+"file:///C:/Users/linyu/Desktop/Linyucion/tihu-bike/omega/index.html?low=1",
+"blob:null/93d3fc71-e061-4bae-bd88-400ab3a2efe3"
+],
+"navs": 1
+}
+},
+"links": {
+"glb_deepseek": {
+"status": 200,
+"bytes": 8909292,
+"etag": "\"289df116258471e86143a133c2e5aed6\"",
+"ct": "model/gltf-binary"
+},
+"glb_m4": {
+"status": 200,
+"bytes": 10183496,
+"etag": "\"05ef11c485a6a48182e2d988b0d385fb\"",
+"ct": "model/gltf-binary"
+},
+"k4_front_deepseek": {
+"status": 200,
+"bytes": 1398604,
+"etag": "\"531fcef740647d9ecea49e091aa978ac\"",
+"ct": "image/jpeg"
+},
+"k4_front_m4": {
+"status": 200,
+"bytes": 1435545,
+"etag": "\"fd7ffb1cf586642969ba5ca6f44d7383\"",
+"ct": "image/jpeg"
+},
+"k4_aw_deepseek": {
+"status": 200,
+"bytes": 888686,
+"etag": "\"68072f4951563539f507d2731ae09ba3\"",
+"ct": "image/jpeg"
+},
+"k4_aw_m4": {
+"status": 200,
+"bytes": 900577,
+"etag": "\"0a63418067d0a8937f903a9d50fc20c3\"",
+"ct": "image/jpeg"
+},
+"phone_front_deepseek": {
+"status": 200,
+"bytes": 620362,
+"etag": "\"3d7ef93cdab45c614ded38de0ab3989d\"",
+"ct": "image/jpeg"
+},
+"phone_front_m4": {
+"status": 200,
+"bytes": 635712,
+"etag": "\"8b06dfde253211670b83e70025ff4dbe\"",
+"ct": "image/jpeg"
+},
+"phone_aw_deepseek": {
+"status": 200,
+"bytes": 433934,
+"etag": "\"f1577703f3f301af9e1ca84d84dbd661\"",
+"ct": "image/jpeg"
+},
+"phone_aw_m4": {
+"status": 200,
+"bytes": 452894,
+"etag": "\"609ac476cf8ebe98d08b8968c2d04663\"",
+"ct": "image/jpeg"
+},
+"avatar_deepseek": {
+"status": 200,
+"bytes": 1057434,
+"etag": "\"98f8fa207b5f0c8b9c2013c8911a1a24\"",
+"ct": "image/png"
+},
+"avatar_m4": {
+"status": 200,
+"bytes": 1067517,
+"etag": "\"dde465a15a02c96bd5e41d93cbab176c\"",
+"ct": "image/png"
+},
+"pack_v32": {
+"status": 200,
+"bytes": 18629241,
+"etag": "\"4ae56bd19cec789a94622dd362421031\"",
+"ct": "application/zip"
+},
+"runtime_v32f1": {
+"status": 200,
+"bytes": 7370,
+"etag": "\"3e4f0c5ccaa5ed317691c8db4da7caad\"",
+"ct": null
+},
+"runtime_nov": {
+"status": 200,
+"bytes": 7370,
+"etag": "\"3e4f0c5ccaa5ed317691c8db4da7caad\"",
+"ct": null
+},
+"pack_v31": {
+"status": 200,
+"bytes": 18620722,
+"etag": "\"b004b3a071b66e0da0138b51bd7997a8\"",
+"ct": "application/zip"
+},
+"pack_v30": {
+"status": 200,
+"bytes": 12430037,
+"etag": "\"7733c3d559cc01019d3ba6b84232855b\"",
+"ct": "application/zip"
+},
+"hd_v22": {
+"status": 200,
+"bytes": 29658815,
+"etag": "\"f8c0b60982e19d0249a4d9dd7ca7b183\"",
+"ct": "application/zip"
+}
+},
+"runtime": {
+"bytes": 7370,
+"sha": "5e85f81f569cb99a",
+"hasStats": true,
+"hasRibbons": true,
+"hasStars": true,
+"novBytes": 7215,
+"novSha": "4a7623bf7c70bc74",
+"same": false
+},
+"boot": {
+"readyMs": 16588,
+"bootError": null,
+"version": "3.2",
+"buildName": "幻想狂想曲·极",
+"character": "deepseek",
+"trait": "鲸跃三段",
+"moves": 24,
+"chars": 19,
+"mode": "play",
+"quality": "ultra"
+},
+"panel": {
+"open": true,
+"mode": "pause",
+"panel": {
+"x": 0,
+"y": 0,
+"w": 1600,
+"h": 900,
+"right": 1600,
+"bottom": 900
+},
+"card": {
+"x": 327,
+"y": 375,
+"w": 466,
+"h": 232,
+"right": 793,
+"bottom": 607
+},
+"cards": [
+{
+"id": "deepseek",
+"links": [
+{
+"href": "https://download2.chu-2.moe/omega/ultra-v3.2/03-models/deepseek-max-ultra.glb",
+"text": "⬇ GLB · 8.9 MB"
+},
+{
+"href": "https://download2.chu-2.moe/omega/ultra-v3.2/01-4k/deepseek-4k-front.jpg",
+"text": "⬇ 4K 正面"
+},
+{
+"href": "https://download2.chu-2.moe/omega/ultra-v3.2/04-phone/deepseek-phone-front.jpg",
+"text": "⬇ 手机壁纸"
+},
+{
+"href": "https://download2.chu-2.moe/omega/ultra-v3.2/02-avatars/deepseek-1024.png",
+"text": "⬇ 1024 头像"
+},
+{
+"href": "https://download2.chu-2.moe/omega/omega-max-ultra-v3.2.zip",
+"text": "⬇ 整包 · GLB + 4K + 壁纸 + 头像 + 文档"
+}
+],
+"hasLoad": true,
+"loadText": "⚡ 载入实机 ULTRA+",
+"av": {
+"src": "https://download2.chu-2.moe/omega/ultra-v3.2/02-avatars/deepseek-1024.png",
+"complete": false,
+"nw": 1024
+}
+},
+{
+"id": "minimax-m4",
+"links": [
+{
+"href": "https://download2.chu-2.moe/omega/ultra-v3.2/03-models/minimax-m4-max-ultra.glb",
+"text": "⬇ GLB · 10.2 MB"
+},
+{
+"href": "https://download2.chu-2.moe/omega/ultra-v3.2/01-4k/minimax-m4-4k-front.jpg",
+"text": "⬇ 4K 正面"
+},
+{
+"href": "https://download2.chu-2.moe/omega/ultra-v3.2/04-phone/minimax-m4-phone-front.jpg",
+"text": "⬇ 手机壁纸"
+},
+{
+"href": "https://download2.chu-2.moe/omega/ultra-v3.2/02-avatars/minimax-m4-1024.png",
+"text": "⬇ 1024 头像"
+},
+{
+"href": "https://download2.chu-2.moe/omega/omega-max-ultra-v3.2.zip",
+"text": "⬇ 整包 · GLB + 4K + 壁纸 + 头像 + 文档"
+}
+],
+"hasLoad": true,
+"loadText": "⚡ 载入实机 ULTRA+",
+"av": {
+"src": "https://download2.chu-2.moe/omega/ultra-v3.2/02-avatars/minimax-m4-1024.png",
+"complete": false,
+"nw": 0
+}
+}
+],
+"cardsN": 2,
+"avatars": [
+{
+"src": "https://download2.chu-2.moe/omega/ultra-v3.2/02-avatars/deepseek-1024.png",
+"nw": 1024
+},
+{
+"src": "https://download2.chu-2.moe/omega/ultra-v3.2/02-avatars/minimax-m4-1024.png",
+"nw": 0
+}
+],
+"links": [
+"https://download2.chu-2.moe/omega/ultra-v3.2/03-models/deepseek-max-ultra.glb",
+"https://download2.chu-2.moe/omega/ultra-v3.2/01-4k/deepseek-4k-front.jpg",
+"https://download2.chu-2.moe/omega/ultra-v3.2/04-phone/deepseek-phone-front.jpg",
+"https://download2.chu-2.moe/omega/ultra-v3.2/02-avatars/deepseek-1024.png",
+"https://download2.chu-2.moe/omega/omega-max-ultra-v3.2.zip",
+"https://download2.chu-2.moe/omega/ultra-v3.2/03-models/minimax-m4-max-ultra.glb",
+"https://download2.chu-2.moe/omega/ultra-v3.2/01-4k/minimax-m4-4k-front.jpg",
+"https://download2.chu-2.moe/omega/ultra-v3.2/04-phone/minimax-m4-phone-front.jpg",
+"https://download2.chu-2.moe/omega/ultra-v3.2/02-avatars/minimax-m4-1024.png",
+"https://download2.chu-2.moe/omega/omega-max-ultra-v3.2.zip",
+"https://download2.chu-2.moe/omega/omega-max-ultra-v3.2.zip"
+],
+"ejectHidden": true,
+"status": "实机 MAX ULTRA 已启用。点「载入实机 ULTRA+」从 R2 拉取极·增强层（约 1–2 秒，需联网）；离线时实机 MAX ULTRA 照常可用。",
+"ov": 0,
+"title": "最好的模型：点击下载 · 载入实机",
+"scroll": {
+"sh": 542,
+"ch": 542
+},
+"avatarsAfter": [
+{
+"src": "https://download2.chu-2.moe/omega/ultra-v3.2/02-avatars/deepseek-1024.png",
+"nw": 1024
+},
+{
+"src": "https://download2.chu-2.moe/omega/ultra-v3.2/02-avatars/minimax-m4-1024.png",
+"nw": 1024
+}
+],
+"closeEsc": {
+"open": false,
+"mode": "play"
+},
+"openRail": {
+"open": true,
+"mode": "pause"
+},
+"closeX": {
+"open": false,
+"mode": "play"
+},
+"closeBackdrop": {
+"open": false,
+"mode": "play"
+},
+"openFromPause": {
+"open": true,
+"mode": "pause"
+},
+"closeFromPauseByU": {
+"open": false,
+"mode": "pause"
+}
+},
+"perf": {
+"base": {
+"frames": 180,
+"avgFps": 60,
+"p50": 16.7,
+"p95": 16.8,
+"p99": 16.8,
+"max": 16.8,
+"over33": 0,
+"world": {
+"quality": "ultra",
+"pixelRatio": 1,
+"size": {
+"w": 1600,
+"h": 900
+},
+"drawingBuffer": {
+"w": 1600,
+"h": 900
+},
+"calls": 318,
+"triangles": 857765,
+"geometries": 152,
+"textures": 23
+}
+},
+"ultraDeepseek": {
+"frames": 179,
+"avgFps": 60,
+"p50": 16.7,
+"p95": 16.7,
+"p99": 16.8,
+"max": 16.8,
+"over33": 0,
+"world": {
+"quality": "ultra",
+"pixelRatio": 1,
+"size": {
+"w": 1600,
+"h": 900
+},
+"drawingBuffer": {
+"w": 1600,
+"h": 900
+},
+"calls": 482,
+"triangles": 877117,
+"geometries": 160,
+"textures": 23
+}
+},
+"ultraM4": {
+"frames": 179,
+"avgFps": 60,
+"p50": 16.7,
+"p95": 16.8,
+"p99": 16.8,
+"max": 16.8,
+"over33": 0,
+"world": {
+"quality": "ultra",
+"pixelRatio": 1,
+"size": {
+"w": 1600,
+"h": 900
+},
+"drawingBuffer": {
+"w": 1600,
+"h": 900
+},
+"calls": 270,
+"triangles": 777201,
+"geometries": 212,
+"textures": 24
+}
+},
+"auto": {
+"frames": 179,
+"avgFps": 60,
+"p50": 16.7,
+"p95": 16.7,
+"p99": 16.8,
+"max": 16.8,
+"over33": 0
+},
+"autoWorld": {
+"quality": "ultra",
+"pixelRatio": 1,
+"size": {
+"w": 1600,
+"h": 900
+},
+"drawingBuffer": {
+"w": 1600,
+"h": 900
+},
+"calls": 232,
+"triangles": 764065,
+"geometries": 152,
+"textures": 23
+},
+"ghosts7": {
+"frames": 179,
+"avgFps": 60,
+"p50": 16.7,
+"p95": 16.7,
+"p99": 16.8,
+"max": 16.8,
+"over33": 0,
+"count": 7
+},
+"lite": {
+"quality": "lite",
+"measured": {
+"frames": 179,
+"avgFps": 60,
+"p50": 16.7,
+"p95": 16.7,
+"p99": 16.8,
+"max": 16.8,
+"over33": 0
+}
+}
+},
+"load": {
+"state": {
+"loaded": true,
+"char": "deepseek",
+"busy": false,
+"open": true,
+"mod": true,
+"status": "✅ 已载入 R2 ULTRA+：DeepSeek 鲸鱼娘 · 双星环 / 星纱 / 珍珠流苏 / 星露光尘 已生效，继续骑吧！",
+"count": 4,
+"stats": {
+"attached": 4,
+"ribbons": 2,
+"stars": 12,
+"spin": 2,
+"groups": [
+"Group",
+"Group",
+"Mesh",
+"Mesh"
+]
+}
+},
+"status": "✅ 已载入 R2 ULTRA+：DeepSeek 鲸鱼娘 · 双星环 / 星纱 / 珍珠流苏 / 星露光尘 已生效，继续骑吧！",
+"traitChip": "✦ 鲸跃三段",
+"busy": false,
+"runtimeReqs": [
+"https://download2.chu-2.moe/omega/ultra-v3.2/05-runtime/ultra-plus-v3.2.js?v=32f1"
+],
+"newRequests": [
+"https://download2.chu-2.moe/omega/ultra-v3.2/05-runtime/ultra-plus-v3.2.js?v=32f1"
+],
+"loadBtnText": "✓ ULTRA+ 已载入 · 点此重载",
+"ejectHidden": false
+},
+"afterLoad": {
+"mode": "pause",
+"open": false,
+"chip": "✦ 鲸跃三段",
+"state": {
+"loaded": true,
+"char": "deepseek",
+"busy": false,
+"open": false,
+"mod": true,
+"status": "✅ 已载入 R2 ULTRA+：DeepSeek 鲸鱼娘 · 双星环 / 星纱 / 珍珠流苏 / 星露光尘 已生效，继续骑吧！",
+"count": 4,
+"stats": {
+"attached": 4,
+"ribbons": 2,
+"stars": 12,
+"spin": 2,
+"groups": [
+"Group",
+"Group",
+"Mesh",
+"Mesh"
+]
+}
+},
+"s": 470
+},
+"switchM4": {
+"char": "minimax-m4",
+"traitChip": "✦ 鲸跃三段",
+"state": {
+"loaded": true,
+"char": "minimax-m4",
+"busy": false,
+"open": false,
+"mod": true,
+"status": "✅ 已载入 R2 ULTRA+：DeepSeek 鲸鱼娘 · 双星环 / 星纱 / 珍珠流苏 / 星露光尘 已生效，继续骑吧！",
+"count": 5,
+"stats": {
+"attached": 5,
+"ribbons": 3,
+"stars": 9,
+"spin": 2,
+"groups": [
+"Group",
+"Group",
+"Mesh",
+"Mesh",
+"Mesh"
+]
+}
+}
+},
+"switchNonUltra": {
+"char": "claude",
+"chip": "✦ 鲸跃三段",
+"state": {
+"loaded": false,
+"char": "",
+"busy": false,
+"open": false,
+"mod": false,
+"status": "当前骑手不是小鲸 / M4，ULTRA+ 增强层已卸载；切回小鲸或 M4 可重新载入（实机 MAX ULTRA 始终可用）。",
+"count": 0,
+"stats": null
+}
+},
+"switchBack": {
+"char": "deepseek",
+"chip": "✦ 鲸跃三段",
+"state": {
+"loaded": false,
+"char": "",
+"busy": false,
+"open": false,
+"mod": false,
+"status": "当前骑手不是小鲸 / M4，ULTRA+ 增强层已卸载；切回小鲸或 M4 可重新载入（实机 MAX ULTRA 始终可用）。",
+"count": 0,
+"stats": null
+}
+},
+"uninstall": {
+"state": {
+"loaded": false,
+"char": "",
+"busy": false,
+"open": true,
+"mod": false,
+"status": "已卸载 ULTRA+ 增强层；实机 MAX ULTRA 仍在，离线照常玩。",
+"count": 0,
+"stats": null
+},
+"chip": "✦ 鲸跃三段",
+"status": "已卸载 ULTRA+ 增强层；实机 MAX ULTRA 仍在，离线照常玩。",
+"ejectHidden": true
+},
+"reload": {
+"mode": "act1",
+"char": "deepseek",
+"state": {
+"loaded": false,
+"char": "",
+"busy": false,
+"open": false,
+"mod": false,
+"status": "",
+"count": 0,
+"stats": null
+}
+},
+"blocked": {
+"pre": {
+"open": true,
+"mode": "pause"
+},
+"afterClick": {
+"loaded": false,
+"busy": false,
+"status": "载入失败：R2 网络不可用。离线或网络受限时，实机 MAX ULTRA 仍然可用，下载包也不受影响。",
+"state": {
+"loaded": false,
+"char": "",
+"busy": false,
+"open": true,
+"mod": false,
+"status": "载入失败：R2 网络不可用。离线或网络受限时，实机 MAX ULTRA 仍然可用，下载包也不受影响。",
+"count": 0,
+"stats": null
+},
+"traitChip": "✦ 鲸跃三段"
+},
+"afterClose": {
+"mode": "play",
+"open": false,
+"moving": true,
+"s0": 130.3,
+"s1": 151
+},
+"pageErrors": [],
+"consoleErrors": [
+"Failed to load resource: net::ERR_FAILED"
+],
+"failed": [
+"https://download2.chu-2.moe/omega/ultra-v3.2/05-runtime/ultra-plus-v3.2.js?v=32f1"
+]
+},
+"mobile": {
+"error": "TypeError: Cannot read properties of undefined (reading 'active')\n    at file:///C:/Users/linyu/Desktop/Linyucion/tihu-bike/omega/dev/qa-lab-v32.mjs:143:174"
+},
+"file": {
+"readyMs": 6261,
+"bootError": null,
+"version": "3.2",
+"buildName": "幻想狂想曲·极",
+"character": "deepseek",
+"moves": 24,
+"chars": 19,
+"req": 2,
+"external": 0,
+"lt1M": true,
+"base85": false
+},
+"steer": {
+"center": 744,
+"keyD": {
+"lat": -3.5,
+"x": 933
+},
+"keyA": {
+"lat": 3.5,
+"x": 607
+}
+},
+"pauseT": {
+"mode": "pause",
+"poseT": 0.5
+},
+"awaken": {
+"gate": {
+"gateS": 242,
+"gateLat": 1.53,
+"lat": -1.7,
+"gates": 1,
+"combo": 3
+},
+"sawCut": true,
+"missSeen": false,
+"perfectNoMiss": true,
+"tl": [
+{
+"cutT": 0.84,
+"gates": 1,
+"combo": 3,
+"feed": "AWAKENING鲸跃三段 · 2.2s"
+},
+{
+"cutT": 0.74,
+"gates": 1,
+"combo": 3,
+"feed": "AWAKENING鲸跃三段 · 2.2s"
+},
+{
+"cutT": 0.64,
+"gates": 1,
+"combo": 3,
+"feed": "AWAKENING鲸跃三段 · 2.2s"
+},
+{
+"cutT": 0.54,
+"gates": 1,
+"combo": 3,
+"feed": "AWAKENING鲸跃三段 · 2.2s"
+},
+{
+"cutT": 0.44,
+"gates": 1,
+"combo": 3,
+"feed": "AWAKENING鲸跃三段 · 2.2s"
+},
+{
+"cutT": 0.34,
+"gates": 2,
+"combo": 5,
+"feed": "PERFECT+900 · ×3"
+},
+{
+"cutT": 0.24,
+"gates": 2,
+"combo": 5,
+"feed": "PERFECT+900 · ×3"
+},
+{
+"cutT": 0.12,
+"gates": 2,
+"combo": 5,
+"feed": "PERFECT+900 · ×3"
+},
+{
+"cutT": 0.02,
+"gates": 2,
+"combo": 5,
+"feed": "PERFECT+900 · ×3"
+},
+{
+"cutT": 0,
+"gates": 2,
+"combo": 5,
+"feed": "PERFECT+900 · ×3"
+},
+{
+"cutT": 0,
+"gates": 2,
+"combo": 5,
+"feed": "PERFECT+900 · ×3"
+},
+{
+"cutT": 0,
+"gates": 2,
+"combo": 5,
+"feed": "PERFECT+900 · ×3"
+}
+]
+},
+"changelog": {
+"title": "OMEGA v3.2 · 幻想狂想曲·极 · R2 联动",
+"len": 8742,
+"tbd": 0,
+"sisters": 12,
+"credits": 31,
+"links": [
+"https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip",
+"https://download2.chu-2.moe/omega/omega-max-ultra-v3.2.zip"
+],
+"hasV32": true,
+"hasV31": true,
+"hasV30": true,
+"hasUltraLink": true,
+"hasOldPackLink": false
+},
+"fileOffline": {
+"panel": {
+"open": true,
+"mode": "pause",
+"cardsN": 2,
+"avs": [
+{
+"nw": 192,
+"complete": true
+},
+{
+"nw": 192,
+"complete": true
+}
+],
+"links": [
+"https://download2.chu-2.moe/omega/ultra-v3.2/03-models/deepseek-max-ultra.glb",
+"https://download2.chu-2.moe/omega/ultra-v3.2/01-4k/deepseek-4k-front.jpg",
+"https://download2.chu-2.moe/omega/ultra-v3.2/04-phone/deepseek-phone-front.jpg",
+"https://download2.chu-2.moe/omega/ultra-v3.2/02-avatars/deepseek-1024.png",
+"https://download2.chu-2.moe/omega/omega-max-ultra-v3.2.zip",
+"https://download2.chu-2.moe/omega/ultra-v3.2/03-models/minimax-m4-max-ultra.glb",
+"https://download2.chu-2.moe/omega/ultra-v3.2/01-4k/minimax-m4-4k-front.jpg",
+"https://download2.chu-2.moe/omega/ultra-v3.2/04-phone/minimax-m4-phone-front.jpg",
+"https://download2.chu-2.moe/omega/ultra-v3.2/02-avatars/minimax-m4-1024.png",
+"https://download2.chu-2.moe/omega/omega-max-ultra-v3.2.zip",
+"https://download2.chu-2.moe/omega/omega-max-ultra-v3.2.zip"
+],
+"linkCount": 11,
+"loadText": "⚡ 载入实机 ULTRA+"
+},
+"afterClick": {
+"loaded": false,
+"status": "载入失败：R2 网络不可用。离线或网络受限时，实机 MAX ULTRA 仍然可用，下载包也不受影响。",
+"traitChip": "✦ 鲸跃三段"
+},
+"afterClose": {
+"mode": "play",
+"open": false,
+"moving": true,
+"s0": 338.8,
+"s1": 359.6
+},
+"pageErrors": [],
+"consoleErrors": 3
+},
+"finishedAt": "2026-12-15T04:43:54.393Z"
+}

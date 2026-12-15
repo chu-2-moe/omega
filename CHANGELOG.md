@@ -12,6 +12,7 @@
 - **「载入实机 ULTRA+」**：网页按需拉取 ~7.4 KB 的 R2 模块并挂到当前骑手——小鲸（外圈双星环 + 12 星 + 珍珠流苏 + 2 星纱长尾 + 10 星露光尘）、M4（导演胶片环 14 齿 + 场记板 + 金穗流苏 + 3 红纱/金线 + 金钻星尘）；载入后自动继续骑，HUD `· ULTRA+`；小鲸↔M4 自动重挂、其他骑手自动卸载、可手动卸载、离线/断网友好失败。
 - **单文件仍 < 1 MB**：972,002 B（base85 + CSS 压缩；离线 0 外部请求）；全部 v3.0/v3.1 玩法与修复保留。
 - **R2 包 v3.2**：18,629,241 B（17.77 MB）/ 26 文件：2×GLB + 2×预览 + 4×手机壁纸 + 8×4K + 2×1024 头像 + 6 文档 + 2×ULTRA+ 模块；SHA-256 `c6c5e23b…`：<https://download2.chu-2.moe/omega/omega-max-ultra-v3.2.zip>；旧 v3.1/v3.0/HD 包保留。
+- **独立 QA**：最终构建 `b4da49b0…` **PASS 42 / FAIL 0 / WARN 4（低优先）/ SKIP 4**（13 张截图；[`docs/QA-v3.2.md`](docs/QA-v3.2.md)）：面板/关闭恢复、11 条 R2 直链 HEAD/大小、线上真实点击 ULTRA+（小鲸 count 4 / M4 count 5）、切角色/卸载/重载、移动 390×844、阻断/离线友好失败、auto/ULTRA+ 实骑/lite/7ghosts 均 60fps、R2 包与 runtime 独立校验；rules 48 / actions 311 / worker 48 / core 170 全过。WARN：头像懒加载略慢、GLB 含装饰约 3.0m 高、居中偏左 ~56px、冷启动 16.6s；ULTRA+ 模块须带 `?v=32f1`（旧 `?v=32` 被 CDN 缓存）；`ultra-v3.2/` 非目录索引页（用面板直链或整包）。
 
 ## v3.1 — 幻想狂想曲·极 / FANTASY RHAPSODY ULTRA
 

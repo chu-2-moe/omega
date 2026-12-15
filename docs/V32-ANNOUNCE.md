@@ -2,7 +2,7 @@
 
 > 线上：https://play.linyucion.com/　·　家园：https://cyvaleth.com/　·　开源：https://github.com/chu-2-moe/omega  
 > 单文件：**972,002 B**（约 0.95 MB，**< 1 MB**；SHA256 `b4da49b0…`，gzip 729,370 B）；线上 972,369 B；Worker `f1da1446…`  
-> R2 目录直链：https://download2.chu-2.moe/omega/ultra-v3.2/  
+> R2 单文件直链前缀（非目录页）：https://download2.chu-2.moe/omega/ultra-v3.2/  
 > 整包 v3.2：https://download2.chu-2.moe/omega/omega-max-ultra-v3.2.zip（**18,629,241 B / 17.77 MB**，SHA256 `c6c5e23b…`；26 文件）  
 > 保留：v3.1（451b28aa）、v3.0、v2.2、v2.1、凌晨 v2.0。
 
@@ -18,7 +18,7 @@
 - R2 包 v3.2 = 26 文件：2×GLB + 2×预览 + 4×手机壁纸 + 8×4K + 2×1024 头像 + 6 文档 + 2×ULTRA+ 模块。
 
 在线玩：https://play.linyucion.com/  
-模型库（R2）：https://download2.chu-2.moe/omega/ultra-v3.2/  
+模型库（面板内直链，R2 文件前缀）：https://download2.chu-2.moe/omega/ultra-v3.2/  
 整包：https://download2.chu-2.moe/omega/omega-max-ultra-v3.2.zip  
 开源/Release：https://github.com/chu-2-moe/omega/releases/tag/v3.2  
 幻想奏界 · 幻想十三阶 · 显现 ❤

@@ -18,7 +18,7 @@
 
 - **凌晨首发版 `72e6a97c`** 是 OMEGA v2.0 第一次公开上线的样子：13 位骑手、312 句星语，小鲸第一次换首发页鲸鱼娘的新装，@ZipZipPipe · @这个刀子真甜 · @上善无形 的署名第一次写进暂停页。它是这段旅程的「开机第一条」，因此按用户要求**永久保留，不删除**。
 - **QA 候选 `14ca820b`** 是独立 QA 认证过的候选构建（主轮 PASS 60 + 最终候选 PASS 29 / FAIL 0），保留作为验收证据，便于对照后续的形象/署名修订。
-- **v3.2 `b4da49b0`** 是当前线上版与推荐版本；网页内 MAX ULTRA 模型库（GLB/4K/壁纸/头像 R2 直链一键下载）与「载入实机 ULTRA+」；R2 v3.2 包 `https://download2.chu-2.moe/omega/omega-max-ultra-v3.2.zip`，目录直链 `https://download2.chu-2.moe/omega/ultra-v3.2/`。
+- **v3.2 `b4da49b0`** 是当前线上版与推荐版本；网页内 MAX ULTRA 模型库（GLB/4K/壁纸/头像 R2 直链一键下载）与「载入实机 ULTRA+」；R2 v3.2 包 `https://download2.chu-2.moe/omega/omega-max-ultra-v3.2.zip`，单文件直链前缀 `https://download2.chu-2.moe/omega/ultra-v3.2/`（无目录索引页）。
 - **v3.1 `451b28aa`** 保留为上一版；单文件用 base85 + CSS 压缩回到 <1 MB，功能与 v3.0 一致；R2 MAX ULTRA 包 v3.1 保留。
 - **v3.0 `26bc162b`** 保留为上一版：24 动作/19 特性/觉醒/MAX ULTRA 首版（1.02 MB），作为历史对照保留。
 - **v2.2 `99e9a484`** 保留为上一版；B 欣赏视角、头部回眸、拍照/暂停/移动端、低端 `lite` 档与 R2 2K 角色包；作为历史对照保留。
