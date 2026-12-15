@@ -1,8 +1,17 @@
 # 更新日志 · Changelog
 
-> 在线玩：<https://play.linyucion.com/>　·　家园 / 工作室：<https://cyvaleth.com/>　·　开源仓库：<https://github.com/chu-2-moe/omega>　·　Release：<https://github.com/chu-2-moe/omega/releases/tag/v3.1>
+> 在线玩：<https://play.linyucion.com/>　·　家园 / 工作室：<https://cyvaleth.com/>　·　开源仓库：<https://github.com/chu-2-moe/omega>　·　Release：<https://github.com/chu-2-moe/omega/releases/tag/v3.2>
 > 本文件与游戏内更新日志（[`src/changelog.js`](src/changelog.js)）保持同步；改版本号或条目时请同时更新两处。
-> 历史单文件构建保存在 [`releases/`](releases/README.md)；当前线上只发布 v3.1，旧版本（v3.0、v2.2、v2.1、凌晨 v2.0、QA 候选）作为可下载归档保留。
+> 历史单文件构建保存在 [`releases/`](releases/README.md)；当前线上只发布 v3.2，旧版本（v3.1、v3.0、v2.2、v2.1、凌晨 v2.0、QA 候选）作为可下载归档保留。
+
+## v3.2 — 幻想狂想曲·极 · R2 联动 / FANTASY RHAPSODY ULTRA · R2 LIVE
+
+**发布日期**：2026-12-15 · **版本**：3.2.0 · **构建**：972,002 B（约 0.95 MB，< 1 MB；SHA-256 `b4da49b0…`，gzip 729,370 B）· **线上**：972,369 B，Worker `f1da1446…`；R2 目录 `https://download2.chu-2.moe/omega/ultra-v3.2/`
+
+- **网页内「MAX ULTRA 模型库」**（侧栏「模型/ULTRA」/ 暂停菜单 / `U` 键）：小鲸 & M4 的 **GLB / 4K 正面 / 手机壁纸 / 1024 头像** R2 直链一键下载（不用解压整包）+ 整包 17.77 MB；头像/卡片从 R2 载入。
+- **「载入实机 ULTRA+」**：网页按需拉取 ~7.4 KB 的 R2 模块并挂到当前骑手——小鲸（外圈双星环 + 12 星 + 珍珠流苏 + 2 星纱长尾 + 10 星露光尘）、M4（导演胶片环 14 齿 + 场记板 + 金穗流苏 + 3 红纱/金线 + 金钻星尘）；载入后自动继续骑，HUD `· ULTRA+`；小鲸↔M4 自动重挂、其他骑手自动卸载、可手动卸载、离线/断网友好失败。
+- **单文件仍 < 1 MB**：972,002 B（base85 + CSS 压缩；离线 0 外部请求）；全部 v3.0/v3.1 玩法与修复保留。
+- **R2 包 v3.2**：18,629,241 B（17.77 MB）/ 26 文件：2×GLB + 2×预览 + 4×手机壁纸 + 8×4K + 2×1024 头像 + 6 文档 + 2×ULTRA+ 模块；SHA-256 `c6c5e23b…`：<https://download2.chu-2.moe/omega/omega-max-ultra-v3.2.zip>；旧 v3.1/v3.0/HD 包保留。
 
 ## v3.1 — 幻想狂想曲·极 / FANTASY RHAPSODY ULTRA
 

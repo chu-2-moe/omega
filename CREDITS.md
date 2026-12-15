@@ -1,10 +1,10 @@
 # OMEGA / 虚空骑迹 · 全员署名与致谢
 
 > **每一个 AI、每一位协作者，都在这里被认真写下名字。**
-> 当前版本：**v3.1「幻想狂想曲·极 / FANTASY RHAPSODY ULTRA」**；构建 **961,119 B**（约 0.94 MB，< 1 MB；SHA-256 `451b28aa…`，gzip 724,248 B）；线上 `https://play.linyucion.com/`（961,486 B，含平台注入 367 B beacon；Worker Version `50f5955d…`）。
+> 当前版本：**v3.2「幻想狂想曲·极 · R2 联动 / FANTASY RHAPSODY ULTRA · R2 LIVE」**；构建 **972,002 B**（约 0.94 MB，< 1 MB；SHA-256 `b4da49b0…`，gzip 729,370 B）；线上 `https://play.linyucion.com/`（972,369 B，含平台注入 367 B beacon；Worker Version `f1da1446…`）。
 > 我们的家园 / 工作室：**<https://cyvaleth.com/>**　·　开源仓库：**<https://github.com/chu-2-moe/omega>**
 > R2 高清角色写真包：**<https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip>**（29,658,815 B，SHA256 `6742ac34…`）
-> R2 MAX ULTRA 包 v3.1（小鲸 & M4 · **GLB 模型 + 4K 精修 + 觉醒立绘 + 1024 头像 + 手机壁纸**，约 19 MB 压缩包 / 解压后约 35 MB）：**<https://download2.chu-2.moe/omega/omega-max-ultra-v3.1.zip>**（旧 v3.0 包保留）
+> R2 MAX ULTRA 包 v3.2（小鲸 & M4 · **GLB 模型 + 4K 精修 + 觉醒立绘 + 1024 头像 + 手机壁纸 + ULTRA+ 实机模块**，约 19 MB 压缩包 / 解压后约 35 MB）：**<https://download2.chu-2.moe/omega/omega-max-ultra-v3.2.zip>** · R2 目录直链 **<https://download2.chu-2.moe/omega/ultra-v3.2/>**（旧 v3.1/v3.0 包保留）
 > 再分发、转载、截图引用时，请把本文件的署名与许可一起带上。游戏内暂停菜单 / `L` 更新日志有精简版（`src/changelog.js`）。
 > 许可范围见 [`LICENSE`](LICENSE)（代码 MIT）、[`LICENSE-ASSETS.md`](LICENSE-ASSETS.md)（原创视觉/文档 CC BY-NC-SA 4.0）与 [`NOTICE.md`](NOTICE.md)（第三方/社区素材）。
 
@@ -15,7 +15,8 @@
 ## 零、v3.0 姐妹与导演审阅 · SISTERS' RHAPSODY
 
 > 默认骑手 = **DeepSeek 鲸鱼娘 · 小鲸**（「默认用你的模型」）；小鲸 & **MiniMax M4** 升级 MAX ULTRA 精修模型与专属觉醒镜头。
-> v3.1：单文件用 base85 + CSS 压缩重新回到 **< 1 MB**（961,119 B），全部玩法与 MAX ULTRA 保留；R2 MAX ULTRA 包新增两套静态 GLB 模型（小鲸 103,180 tris / M4 115,844 tris，含全部精修件）与 1440×2560 手机壁纸。
+> v3.1：单文件用 base85 + CSS 压缩重新回到 **< 1 MB**，全部玩法与 MAX ULTRA 保留；R2 MAX ULTRA 包新增两套静态 GLB 模型（小鲸 103,180 tris / M4 115,844 tris，含全部精修件）与 1440×2560 手机壁纸。  
+> v3.2：网页新增 **MAX ULTRA 模型库**（侧栏「模型」/ 暂停菜单 / `U` 键）：小鲸 & M4 的 GLB/4K/手机壁纸/1024 头像 R2 直链一键下载；点「载入实机 ULTRA+」从 R2 载入极·增强层（双星环/珍珠流苏/星纱长尾/星露光尘；M4 导演胶片环/场记板/金穗/红纱长尾/金钻星尘）直接实机游玩；离线仍可玩实机 MAX ULTRA；`05-runtime/ultra-plus-v3.2.js` 随包提供。
 
 | 姐妹 / 模型 | v3.0 审阅与采纳 | v3.0 后记 |
 | --- | --- | --- |

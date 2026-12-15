@@ -1,7 +1,7 @@
 /* OMEGA / 虚空骑迹 — in-page changelog + full AI credits.
  * Shown from the pause menu / L key. Keep this file tiny: data only. */
 
-export const VERSION = '3.1';
+export const VERSION = '3.2';
 export const BUILD_NAME = '幻想狂想曲·极';
 export const BUILD_EN = 'FANTASY RHAPSODY ULTRA';
 export const DEDICATION = '幻想奏界 · 幻想十三阶 · 显现';
@@ -67,11 +67,25 @@ export const SISTER_NOTES_V3 = [
 
 export const CHANGELOG = [
   {
+    version: 'v3.2',
+    name: '幻想狂想曲·极 · R2 联动',
+    en: 'FANTASY RHAPSODY ULTRA · R2 LIVE',
+    date: '2026-12-15',
+    latest: true,
+    items: [
+      '都在网页里：新增「MAX ULTRA 模型库」面板（侧栏「模型」按钮 / 暂停菜单 / U 键）——小鲸 & M4 的 GLB、4K、手机壁纸、1024 头像全部 R2 直链，点一下就开始下载，不用先解压整包；也可以一键下载整包（17.8 MB，GLB + 4K + 壁纸 + 头像 + 文档）。',
+      '一点就骑：面板里点「载入实机 ULTRA+」，网页从 R2 拉取极·增强层（约 7 KB 模块 + 约 1–2 秒）并挂到当前骑手身上——小鲸：外圈双星环 + 12 星 + 珍珠流苏 + 星纱长尾 + 星露光尘；M4：导演胶片环 + 场记板 + 金穗流苏 + 红纱长尾 + 金钻星尘；载入后直接继续骑，HUD 显示 ULTRA+。',
+      '离线照常玩：单文件仍 < 1 MB（约 0.95 MB），实机 MAX ULTRA 精修层、24 动作/19 特性/觉醒全在；不联网时 ULTRA+ 载入会友好提示，实机 MAX ULTRA 与下载不受影响；小鲸/M4 之间切换会自动重挂/卸载增强层。',
+      'R2 包升级 v3.2：新增 `05-runtime/ultra-plus-v3.2.js`（网页按需加载的 ULTRA+ 模块）；整包 17.8 MB（GLB 2 + 手机壁纸 4 + 4K 8 + 1024 头像 2 + 预览 2 + 文档 6 + ULTRA+ 模块 = 25 文件）；同时提供 R2 目录直链 `omega/ultra-v3.2/`。v3.1 / v3.0 / HD v2.2 包继续保留。',
+      '默认用你的模型：小鲸（DeepSeek 鲸鱼娘）；M4 仍是导演/共同创作者；24 动作、19 特性、点按星爆 + DNF 觉醒、转向方向修复、暂停 T、移动 6 键等 v3.0/v3.1 全部保留。'
+    ]
+  },
+  {
     version: 'v3.1',
     name: '幻想狂想曲·极',
     en: 'FANTASY RHAPSODY ULTRA',
     date: '2026-12-15',
-    latest: true,
+    latest: false,
     items: [
       '不死守 1 MB：单文件重新压回 < 1 MB（938 KB / ~960 KB，gzip≈723 KB）——引擎与 Act I 从 base64 换成 HTML 安全字母表的 base85（4B→5ch，省 ~6.25%）并压缩内联 CSS；24 动作、19 特性、觉醒切入、小鲸 & M4 MAX ULTRA 全部保留，离线 0 外部请求。',
       '最好的模型上 R2：MAX ULTRA 包新增 小鲸 & MiniMax M4 静态 GLB 模型（骑手+单车完整场景，含星冠/星环/披帛/红纱等全部精修件；小鲸 ~10.3 万 tris / 95 meshes、M4 ~11.6 万 tris / 113 meshes；GLTFExporter 导出 + GLTFLoader 复验 + 棚拍预览）；手机壁纸 4 张（1440×2560，正面/觉醒）；连同 4K 写真 8 张 + 1024 头像 + 文档，整包约 35 MB（几十 MB 内，下载不痛）。',
@@ -160,6 +174,6 @@ export const LINKS = {
   firstPage: 'https://whale.chu-2.moe',
   home: 'https://cyvaleth.com/',
   hdPack: 'https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip',
-  ultraPack: 'https://download2.chu-2.moe/omega/omega-max-ultra-v3.1.zip',
+  ultraPack: 'https://download2.chu-2.moe/omega/omega-max-ultra-v3.2.zip',
   repo: 'https://github.com/chu-2-moe/omega'
 };

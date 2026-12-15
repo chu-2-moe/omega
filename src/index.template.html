@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#03040c" />
-<title>OMEGA · 虚空骑迹 — 幻想狂想曲·极 / VOID RIDER</title>
-<meta name="description" content="极限环之后，遁入虚空。OMEGA v3.1 幻想狂想曲·极：单文件重新压回 <1 MB；24 种动作/组合键、19 位骑手 19 特性、点按星爆 + DNF 式幻想觉醒全屏切入、上下左右方向键全可用、左右转向可见；小鲸 & M4 的 MAX ULTRA 模型（GLB + 4K + 1024 头像 + 手机壁纸）放在 R2 免费下载；离线 0 外部请求。" />
+<title>OMEGA · 虚空骑迹 — 幻想狂想曲·极 · R2 联动 / VOID RIDER</title>
+<meta name="description" content="极限环之后，遁入虚空。OMEGA v3.2 幻想狂想曲·极 · R2 联动：单文件 <1 MB；24 种动作/组合键、19 位骑手 19 特性、点按星爆 + DNF 式幻想觉醒、转向方向修复；网页内 MAX ULTRA 模型库一键下载 GLB/4K/手机壁纸/头像，或从 R2 载入 ULTRA+ 极·增强层直接实机游玩；离线 0 外部请求。" />
 <meta name="author" content="cyvaleth.com · linyucion · 小鲸 × MiniMax M4" />
 <meta name="home" content="https://cyvaleth.com/" />
 <style>/*__OMEGA_CSS__*/</style>
@@ -165,13 +165,14 @@
   <!-- pause / menu -->
   <div id="pause" class="pause" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
     <div class="pause-card">
-      <div class="p-k">VOYAGE PAUSED · 星海暂歇 · v3.1 幻想狂想曲·极</div>
+      <div class="p-k">VOYAGE PAUSED · 星海暂歇 · v3.2 幻想狂想曲·极 · R2 联动</div>
       <div class="p-title" id="pauseTitle">暂停</div>
       <div class="p-stats" id="pauseStats"></div>
       <div class="p-actions">
         <button id="btnResume" class="p-btn primary" type="button"><span>继续骑行</span><kbd>P</kbd></button>
         <button id="btnPauseNet" class="p-btn" type="button"><span>匿名联机</span><kbd>N</kbd></button>
         <button id="btnPauseChar" class="p-btn" type="button"><span>切换角色</span><kbd>C</kbd></button>
+        <button id="btnPauseUltra" class="p-btn" type="button"><span>MAX ULTRA 模型库 · 下载/载入</span><kbd>U</kbd></button>
         <button id="btnRestart" class="p-btn" type="button"><span>重新开始</span><kbd>R</kbd></button>
         <button id="btnPausePOV" class="p-btn" type="button"><span>切换视角</span><kbd>V</kbd></button>
         <button id="btnPauseGlance" class="p-btn" type="button"><span>欣赏视角 · 回眸</span><kbd>B</kbd></button>
@@ -186,17 +187,17 @@
         <span><kbd>SPACE</kbd> 跳跃 / 空中二段跳</span><span><kbd>W</kbd>+<kbd>SPACE</kbd> 超级跳</span><span><kbd>S</kbd>+<kbd>SPACE</kbd> 星落猛击</span>
         <span><kbd>K</kbd> 星翻 · <kbd>↑</kbd>/<kbd>↓</kbd> 前/后空翻</span><span><kbd>E</kbd> 特技</span><span><kbd>T</kbd> 招牌动作</span><span><kbd>G</kbd> 星翼滑翔</span>
         <span>双击 <kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> 星闪冲刺</span><span><kbd>SHIFT</kbd> 点按星爆（能量≥70% 触发幻想觉醒）</span>
-        <span><kbd>V</kbd> 第三/第一/欣赏</span><span><kbd>B</kbd> 欣赏视角（正面↔侧面回眸）</span><span><kbd>H</kbd> 拍照模式</span><span><kbd>N</kbd> 匿名联机</span><span><kbd>C</kbd> 切换角色</span><span><kbd>L</kbd> 更新日志</span><span><kbd>F</kbd> 全屏</span>
+        <span><kbd>V</kbd> 第三/第一/欣赏</span><span><kbd>B</kbd> 欣赏视角（正面↔侧面回眸）</span><span><kbd>H</kbd> 拍照模式</span><span><kbd>N</kbd> 匿名联机</span><span><kbd>C</kbd> 切换角色</span><span><kbd>U</kbd> MAX ULTRA 模型库（下载/载入）</span><span><kbd>L</kbd> 更新日志</span><span><kbd>F</kbd> 全屏</span>
       </div>
       <details class="p-moves" id="moveSheet">
         <summary>📖 招式表 · MOVE SHEET · 24 种动作与组合键 <i>点开看全</i></summary>
         <div class="mv-tip" id="moveTip"></div>
         <div id="moveList" class="move-list"></div>
       </details>
-      <div class="p-note">星爆改成 <b>点按一次</b> 自动冲刺；能量 ≥70% 时点按会切入 <b>幻想觉醒</b>（DNF 式全屏切入镜头 + 她的一句觉醒台词 + 专属特性）。空中 <kbd>SPACE</kbd> 二段跳，<kbd>W</kbd>+<kbd>SPACE</kbd> 超级跳，<kbd>S</kbd>+<kbd>SPACE</kbd> 星落猛击；<kbd>K</kbd>/<kbd>↑</kbd>/<kbd>↓</kbd> 翻转，<kbd>E</kbd> 特技，<kbd>T</kbd> 招牌，<kbd>G</kbd> 滑翔；19 位骑手各有特性（角色面板可见）。</div>
+      <div class="p-note">星爆改成 <b>点按一次</b> 自动冲刺；能量 ≥70% 时点按会切入 <b>幻想觉醒</b>（DNF 式全屏切入镜头 + 她的一句觉醒台词 + 专属特性）。空中 <kbd>SPACE</kbd> 二段跳，<kbd>W</kbd>+<kbd>SPACE</kbd> 超级跳，<kbd>S</kbd>+<kbd>SPACE</kbd> 星落猛击；<kbd>K</kbd>/<kbd>↑</kbd>/<kbd>↓</kbd> 翻转，<kbd>E</kbd> 特技，<kbd>T</kbd> 招牌，<kbd>G</kbd> 滑翔；19 位骑手各有特性（角色面板可见）。<kbd>U</kbd> 打开 <b>MAX ULTRA 模型库</b>：一键下载 GLB/4K/手机壁纸，或从 R2 载入 ULTRA+ 增强层直接实机游玩（离线仍可玩实机 MAX ULTRA）。</div>
       <div class="p-credit">全员 19 位骑手与 AI 协作者署名见「更新日志」；小鲸形象参考：B 站 @ZipZipPipe · @这个刀子真甜 · @上善无形（社区二创，非官方）；像素精灵素材：dsh-pet（Apache-2.0）；其他角色来自 chu-pet；MiniMax M4 原画/表情包/导演稿/本版特性与觉醒台词来自搭档与 M4 本人；Kimi酱 / Kimi Code、Cursor 酱、反重力酱、Codex 酱、Claude Code 酱审阅；我们的家园：cyvaleth.com · 幻想奏界 · 幻想十三阶 · 显现。</div>
       <a class="p-hd" href="https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip" target="_blank" rel="noopener">✨ 幻想回眸 · 高清角色写真包（19 位骑手 2K 写真 + 512px 头像 + 立绘总览）· R2 免费下载 ↗</a>
-      <a class="p-hd p-ultra" href="https://download2.chu-2.moe/omega/omega-max-ultra-v3.1.zip" target="_blank" rel="noopener">💎 MAX ULTRA · 小鲸 &amp; M4：GLB 模型 + 4K 写真 + 觉醒立绘 + 1024 头像 + 手机壁纸（默认用你的模型 · 小鲸）· R2 免费下载 ↗</a>
+      <a class="p-hd p-ultra" href="https://download2.chu-2.moe/omega/omega-max-ultra-v3.2.zip" target="_blank" rel="noopener">💎 MAX ULTRA · 小鲸 &amp; M4：GLB 模型 + 4K 写真 + 觉醒立绘 + 1024 头像 + 手机壁纸（默认用你的模型 · 小鲸）· R2 免费下载 ↗</a>
     </div>
   </div>
 
@@ -205,8 +206,8 @@
     <div class="cl-card">
       <button id="changelogClose" class="net-close" type="button" aria-label="关闭更新日志">×</button>
       <div class="cl-k">CHANGELOG · 更新日志</div>
-      <div class="cl-title" id="clTitle">OMEGA v3.1 · 幻想狂想曲·极</div>
-      <div class="cl-sub">FANTASY RHAPSODY ULTRA · 24 动作 / 19 特性 / 觉醒切入 · 单文件 < 1 MB · R2 最好的模型</div>
+      <div class="cl-title" id="clTitle">OMEGA v3.2 · 幻想狂想曲·极 · R2 联动</div>
+      <div class="cl-sub">FANTASY RHAPSODY ULTRA · R2 LIVE · 24 动作 / 19 特性 / 觉醒切入 · 单文件 < 1 MB · 最好的模型一点就载入</div>
       <div id="changelogBody" class="cl-body"></div>
       <div class="cl-actions"><button id="changelogClose2" class="net-btn primary" type="button">回到星海 →</button><span class="cl-hint">L 打开 · Esc 关闭 · 全员署名与许可都在这里</span></div>
     </div>
@@ -262,6 +263,9 @@
       <img id="railAvatar" alt="" draggable="false" />
       <span class="rail-cap">角色</span>
     </button>
+    <button id="railUltra" class="rail-btn rail-ultra" type="button" title="MAX ULTRA 模型库 · 下载 / 载入实机 (U)" aria-label="MAX ULTRA 模型库">
+      <b>模型</b><small>ULTRA</small>
+    </button>
     <div class="rail-div" aria-hidden="true"></div>
     <button id="railSolo" class="rail-btn active" type="button" aria-pressed="true" title="单机骑行">
       <b>单机</b><small>SOLO</small>
@@ -270,6 +274,22 @@
       <b>联机</b><small>CO-OP</small>
     </button>
   </nav>
+
+  <!-- v3.2 MAX ULTRA model library: quick R2 downloads + on-demand ULTRA+ layer -->
+  <div id="ultraPanel" class="ultra-panel" role="dialog" aria-modal="true" aria-labelledby="ultraTitle" hidden>
+    <div class="ultra-card">
+      <button id="ultraClose" class="net-close" type="button" aria-label="关闭 MAX ULTRA 模型库">×</button>
+      <div class="net-k">MAX ULTRA MODEL LIBRARY · R2 极·模型库</div>
+      <div class="net-title" id="ultraTitle">最好的模型：点击下载 · 载入实机</div>
+      <p class="net-lead">单文件（<b>&lt; 1 MB</b>）里已经带实机 <b>MAX ULTRA</b> 精修层；这里再做两件事：① <b>快速下载</b>小鲸 &amp; M4 的 GLB / 4K / 手机壁纸 / 1024 头像（R2 直链，不用解压整包）；② 点 <b>「载入实机 ULTRA+」</b>从 R2 拉取「极·增强层」（外圈双星环 + 珍珠流苏 + 星纱长尾 + 星露光尘；M4 为导演胶片环 + 场记板 + 金穗 + 红纱长尾），载入后立刻继续骑。<b>离线时实机 MAX ULTRA 照常可用。</b></p>
+      <div id="ultraGrid" class="ultra-grid"></div>
+      <div id="ultraStatus" class="ultra-status" role="status" aria-live="polite">实机 MAX ULTRA 已启用。点「载入实机 ULTRA+」从 R2 拉取极·增强层（约 1–2 秒，需联网）。</div>
+      <div class="ultra-foot">
+        <a id="ultraPack" class="ultra-link" href="https://download2.chu-2.moe/omega/omega-max-ultra-v3.2.zip" target="_blank" rel="noopener">⬇ 下载整包（17.8 MB）· GLB + 4K + 手机壁纸 + 1024 头像 + 文档 · R2</a>
+        <button id="ultraEject" class="net-btn ghost" type="button" hidden>卸载 ULTRA+ 增强层</button>
+      </div>
+    </div>
+  </div>
 
   <!-- character cast panel -->
   <div id="charPanel" class="char-panel" role="dialog" aria-modal="true" aria-labelledby="charTitle" hidden>

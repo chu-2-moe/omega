@@ -1,13 +1,13 @@
 # OMEGA / 虚空骑迹
 
 > **一个装进单个 HTML 的 3D 星海骑行游戏。**
-> 先骑完 14 米极限环里只多 1.16 km/h 的执念，再遁入虚空——星鲸、镜海、极光、三段星隧与 19 位 AI 娘骑手，一起骑进这片星海。**v3.1「幻想狂想曲·极」**：单文件重新压回 **< 1 MB（961,119 B）**；24 动作/19 特性/觉醒/小鲸 & M4 MAX ULTRA 全保留；**最好的模型放 R2**（GLB + 4K + 手机壁纸 + 1024 头像，17.76 MB）。
+> 先骑完 14 米极限环里只多 1.16 km/h 的执念，再遁入虚空——星鲸、镜海、极光、三段星隧与 19 位 AI 娘骑手，一起骑进这片星海。**v3.2「幻想狂想曲·极 · R2 联动」**：单文件仍 **< 1 MB（972,002 B）**；网页内 **MAX ULTRA 模型库**——GLB/4K/手机壁纸/头像 R2 直链一键下载，点「载入实机 ULTRA+」从 R2 载入增强层直接骑；离线照常玩实机 MAX ULTRA。
 >
 > **OMEGA / Void Rider** — a single-file 3D star-sea cycling game: ride the last 1.16 km/h of a 14 m physics loop, then fall into the void and ride with star whales, star tunnels and 19 AI riders. Hand-written WebGL2 + Rust/WASM. One HTML file, zero external requests, offline playable.
 
-**在线玩**：<https://play.linyucion.com/>　·　**下载单文件**：`/download` 或 `/download/omega`　·　**家园 / 工作室**：<https://cyvaleth.com/>　·　**开源仓库**：<https://github.com/chu-2-moe/omega>　·　**Release**：<https://github.com/chu-2-moe/omega/releases/tag/v3.1>　·　**R2 MAX ULTRA 包 v3.1**：<https://download2.chu-2.moe/omega/omega-max-ultra-v3.1.zip>　·　**R2 高清角色包**：<https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip>　·　**当前版本**：v3.1「幻想狂想曲·极」/ FANTASY RHAPSODY ULTRA（2026-12-15）
+**在线玩**：<https://play.linyucion.com/>　·　**下载单文件**：`/download` 或 `/download/omega`　·　**家园 / 工作室**：<https://cyvaleth.com/>　·　**开源仓库**：<https://github.com/chu-2-moe/omega>　·　**Release**：<https://github.com/chu-2-moe/omega/releases/tag/v3.2>　·　**R2 MAX ULTRA 包 v3.2**：<https://download2.chu-2.moe/omega/omega-max-ultra-v3.2.zip>　·　**R2 模型目录（网页直链用）**：<https://download2.chu-2.moe/omega/ultra-v3.2/>　·　**R2 高清角色包**：<https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip>　·　**当前版本**：v3.2「幻想狂想曲·极 · R2 联动」/ FANTASY RHAPSODY ULTRA · R2 LIVE（2026-12-15）
 
-> **v3.1 构建**：`index.html` = **961,119 B**（约 0.94 MB，**< 1 MB**；gzip 724,248 B，SHA-256 `451b28aae22e475fc917997ab3fd963829e103875944ad91107a2bc07f74364e`）；线上 961,486 B（含平台注入 367 B beacon），Worker Version `50f5955d-81a5-42fb-ad9f-0602bc7833d3`。
+> **v3.2 构建**：`index.html` = **972,002 B**（约 0.95 MB，**< 1 MB**；gzip 729,370 B，SHA-256 `b4da49b055b995ee135e885924e7ae4ae7572b50107d3f4f4cc6ae75eedf05a9`）；线上 972,369 B（含平台注入 367 B beacon），Worker Version `f1da1446-baf9-4132-a8b9-0b89ba143f14`。
 > **代码 MIT · 原创视觉/文档 CC BY-NC-SA 4.0 · 单文件约 0.94 MB（< 1 MB）· 离线 0 外部请求 · R2 MAX ULTRA（GLB/4K/手机壁纸/1024 头像）/ 2K 角色包可选**
 > 小鲸 / 鲸鱼娘是**社区二创，非 DeepSeek 官方角色**；再分发请保留 [`CREDITS.md`](CREDITS.md) 与 [`NOTICE.md`](NOTICE.md) 的署名。详见[许可](#许可与署名)。
 > **献词**：幻想奏界 · 幻想十三阶 · 显现 —— 献给所有可爱的她们，与我们的家园 [cyvaleth.com](https://cyvaleth.com/) ❤
@@ -22,7 +22,8 @@
 
 - [这是什么](#这是什么)
 - [截图](#截图)
-- [v3.1「幻想狂想曲·极」有什么](#v31幻想狂想曲极有什么)
+- [v3.2「幻想狂想曲·极 · R2 联动」有什么](#v32幻想狂想曲极--r2-联动有什么)
+- [v3.1「幻想狂想曲·极」有什么（历史）](#v31幻想狂想曲极有什么)
 - [v3.0「幻想狂想曲」有什么（历史）](#v30幻想狂想曲有什么)
 - [v2.2「幻想回眸」有什么（历史）](#v22幻想回眸有什么)
 - [v2.1「幻想狂咲」有什么（历史）](#v21幻想狂咲有什么)
@@ -72,7 +73,14 @@
 | ![19 位骑手角色面板](docs/screenshots/05-roster-19.jpg) **角色工坊**：原版 / 国内 / 海外 19 位骑手，选择即生效 | ![星语气泡](docs/screenshots/06-character-whisper.jpg) **星语 Character Whispers**：坐在后座的 Claude酱台词 |
 | ![匿名协同联机星影](docs/screenshots/07-coop-ghosts.jpg) **匿名协同联机**：前方星影骑手「星旅-A」与姓名牌（最多 8 人同骑） | ![更新日志与全员署名](docs/screenshots/09-changelog.jpg) **更新日志（`L`）**：v2.1 条目、M4 导演手记与全员署名 |
 
-## v3.1「幻想狂想曲·极」有什么
+## v3.2「幻想狂想曲·极 · R2 联动」有什么
+
+- **网页里点一下下载**：按 `U`（侧栏「模型/ULTRA」或暂停菜单）打开 **MAX ULTRA 模型库**：小鲸 & M4 的 **GLB / 4K 正面 / 手机壁纸 / 1024 头像** 全部 R2 直链，点一下直接下载，不用解压整包；也有整包（17.77 MB）与 R2 目录 <https://download2.chu-2.moe/omega/ultra-v3.2/>。
+- **网页里载入来玩**：点 **「载入实机 ULTRA+」** → 网页按需拉取约 7.4 KB 的 `05-runtime/ultra-plus-v3.2.js`（1–2 秒，需联网）→ 挂到当前骑手：小鲸 = 外圈双星环 + 12 星 + 珍珠流苏 + 2 星纱长尾 + 10 星露光尘；M4 = 导演胶片环（14 齿）+ 场记板 + 金穗流苏 + 3 红纱/金线 + 金钻星尘。载入后自动继续骑，HUD 显示 `· ULTRA+`。
+- **切角色 / 卸载 / 离线**：小鲸↔M4 自动重挂、切其他骑手自动卸载、可手动卸载；离线/断网时实机 MAX ULTRA 照常，模块失败只给友好提示、不崩；单文件仍 **972,002 B（< 1 MB）**、离线 0 外部请求。
+- **保留 v3.1/v3.0 全部**：24 动作/19 特性/点按星爆 + DNF 觉醒/转向方向修复/暂停 T/19 套招牌/移动 6 键/实机 MAX ULTRA；R2 GLB 模型（小鲸 95 meshes/103,180 tris；M4 113/115,844）、4K 8 张、手机壁纸 4 张、1024 头像 2 张仍在包内。
+
+## v3.1「幻想狂想曲·极」有什么（历史）
 
 - **单文件重回 < 1 MB**：引擎与 Act I 从 base64 改为 **base85**（HTML 安全 85 字符表，4 byte → 5 char，省约 6.25%；gzip 数据不变、前置 5 字符长度）+ esbuild 压缩内联 CSS；**961,119 B（0.94 MB）**，全部 24 动作/19 特性/觉醒/小鲸 & M4 MAX ULTRA 实机层保留，离线 0 外部请求、首屏无额外请求。
 - **最好的模型放 R2（17.76 MB，几十 MB 内）**：新增 **小鲸 & M4 MAX ULTRA 静态 GLB** —— `deepseek-max-ultra.glb`（8.7 MB / 95 meshes / 103,180 tris / 28 materials）与 `minimax-m4-max-ultra.glb`（9.9 MB / 113 meshes / 115,844 tris / 45 materials），骑手+单车完整展示场景，含星冠/星环/披帛/鲸辫/红纱/金穗/星露等全部精修件；GLTFExporter 导出、GLTFLoader 复验 + 棚拍预览。
@@ -340,7 +348,7 @@ omega-public/
 │   ├── screenshots/          README 用 v2.1 截图（压缩 JPG）
 │   ├── article/              公众号长文、配图、海报源、X/群分享文案、M4 审阅
 │   └── RELEASE-CHECKLIST.md  发布前待填/校验清单
-├── releases/                 历史版本归档（v3.1 / v3.0 / v2.2 / v2.1 / v2.0 凌晨版 / v2.0 QA 候选）
+├── releases/                 历史版本归档（v3.2 / v3.1 / v3.0 / v2.2 / v2.1 / v2.0 凌晨版 / v2.0 QA 候选）
 ├── LICENSES/                 Apache-2.0、three MIT、esbuild MIT、CC BY-NC-SA 4.0 全文
 ├── .github/workflows/ci.yml  构建 + 测试（不部署）
 ├── .gitignore / .gitattributes
@@ -348,12 +356,13 @@ omega-public/
 
 ## 历史版本 / Releases
 
-> 线上只发布 **v3.1**；旧版作为可下载归档保留在 [`releases/`](releases/README.md)，不删除、不再改，署名与许可同样适用。
-> GitHub Release（六份单文件可下载）：<https://github.com/chu-2-moe/omega/releases/tag/v3.1>
+> 线上只发布 **v3.2**；旧版作为可下载归档保留在 [`releases/`](releases/README.md)，不删除、不再改，署名与许可同样适用。
+> GitHub Release（七份单文件可下载）：<https://github.com/chu-2-moe/omega/releases/tag/v3.2>
 
 | 版本 | 日期 | 文件 | 大小 | SHA-256 | 功能 / 保留原因 |
 | --- | --- | --- | --- | --- | --- |
-| **v3.1 幻想狂想曲·极（当前）** | 2026-12-15 | [`releases/omega-v3.1-451b28aa.html`](releases/omega-v3.1-451b28aa.html) | **961,119 B**（约 0.94 MB，< 1 MB） | `451b28aae22e475fc917997ab3fd963829e103875944ad91107a2bc07f74364e` | 单文件 < 1 MB（base85 + CSS 压缩）/ R2 MAX ULTRA v3.1（GLB + 4K + 手机壁纸 + 1024 头像）；当前线上版 |
+| **v3.2 幻想狂想曲·极 · R2 联动（当前）** | 2026-12-15 | [`releases/omega-v3.2-b4da49b0.html`](releases/omega-v3.2-b4da49b0.html) | **972,002 B**（约 0.95 MB，< 1 MB） | `b4da49b055b995ee135e885924e7ae4ae7572b50107d3f4f4cc6ae75eedf05a9` | 网页 MAX ULTRA 模型库：R2 直链下载 + 「载入实机 ULTRA+」增强层直接骑；单文件 <1 MB；当前线上版 |
+| **v3.1 幻想狂想曲·极** | 2026-12-15 | [`releases/omega-v3.1-451b28aa.html`](releases/omega-v3.1-451b28aa.html) | 961,119 B（约 0.94 MB，< 1 MB） | `451b28aae22e475fc917997ab3fd963829e103875944ad91107a2bc07f74364e` | 单文件 < 1 MB（base85 + CSS 压缩）/ R2 MAX ULTRA v3.1（GLB + 4K + 手机壁纸 + 1024 头像） |
 | **v3.0 幻想狂想曲** | 2026-12-15 | [`releases/omega-v3.0-26bc162b.html`](releases/omega-v3.0-26bc162b.html) | 1,022,421 B（约 1.02 MB） | `26bc162bea7209b230adde0653e925f4d4375ec5395385862a8ab1d3b368b1a5` | 24 动作 / 19 特性 / 点按星爆 + 幻想觉醒 / 小鲸 & M4 MAX ULTRA / 转向可见；上一版 |
 | **v2.2 幻想回眸** | 2026-12-15 | [`releases/omega-v2.2-99e9a484.html`](releases/omega-v2.2-99e9a484.html) | 988,362 B | `99e9a4847e918863f99289d4f681fd5f8f9649a505d0baf7329672235e753acf` | 欣赏视角 / 回眸头部 / 低端 lite / R2 2K 包 / 5 姐妹审阅 |
 | **v2.1 幻想狂咲** | 2026-12-15 | [`releases/omega-v2.1-3224c7f5.html`](releases/omega-v2.1-3224c7f5.html) | 979,951 B | `3224c7f553af06233e316a0b8a4b91ac29da4a1fbd146327675bffc5245adfd2` | 19 骑手 / 456 星语 / 三段星隧 / 跳跃与花式 / 24 星圈 / gzip 启动器 |
@@ -361,7 +370,7 @@ omega-public/
 | **v2.0 QA 候选** | 2026-12-15 01:52 | [`releases/omega-v2.0-14ca820b.html`](releases/omega-v2.0-14ca820b.html) | 1,990,669 B | `14ca820b01b1402a001b7ddf6843f00ab70d14d89c1549c416b01b5d649526ef` | 13 骑手 / 312 星语 / 匿名同骑；鲸鱼娘新装之前；保留原因：独立 QA 候选与历史验收证据 |
 
 - 归档单文件均为**离线可玩**；下载后双击即可打开。旧版不包含 v2.1 的跳跃、星隧、星圈与 6 位新骑手，也没有 v2.1 的 gzip 启动器。
-- 线上只发布 v3.1；v3.0（`26bc162b`，24 动作/19 特性/觉醒/MAX ULTRA 首版）、v2.2（`99e9a484`，欣赏视角/回眸头部/低端 lite）、v2.1（`3224c7f5`，19 骑手/456 星语/星隧/花式/24 星圈）、v2.0 凌晨首发版（`72e6a97c`，13 骑手/312 星语，小鲸首发鲸鱼娘新装 + ZipZipPipe 等署名）与 v2.0 QA 候选（`14ca820b`）按用户要求**永久保留**，不删除、不修改；旧版同样包含公开角色素材，署名与许可（MIT + CC BY-NC-SA 4.0 + 第三方声明）同样适用。
+- 线上只发布 v3.2；v3.1（`451b28aa`，单文件 <1 MB base85）、v3.0（`26bc162b`，24 动作/19 特性/觉醒/MAX ULTRA 首版）、v2.2（`99e9a484`，欣赏视角/回眸头部/低端 lite）、v2.1（`3224c7f5`，19 骑手/456 星语/星隧/花式/24 星圈）、v2.0 凌晨首发版（`72e6a97c`，13 骑手/312 星语，小鲸首发鲸鱼娘新装 + ZipZipPipe 等署名）与 v2.0 QA 候选（`14ca820b`）按用户要求**永久保留**，不删除、不修改；旧版同样包含公开角色素材，署名与许可（MIT + CC BY-NC-SA 4.0 + 第三方声明）同样适用。
 - 旧版联机入口指向 `play.linyucion.com`（或你部署的同源 Worker）；离线打开只提示，不影响单机。
 - 校验方式与保留说明见 [`releases/README.md`](releases/README.md)。
 

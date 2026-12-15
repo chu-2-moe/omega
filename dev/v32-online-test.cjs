@@ -1,0 +1,51 @@
+const { chromium } = require('C:/Program Files/nodejs/node_modules/@playwright/mcp/node_modules/playwright');
+const path = require('path');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+(async () => {
+  const browser = await chromium.launch({ headless: true, args: ['--enable-gpu', '--ignore-gpu-blocklist'] });
+  // 1) live: open panel, load ULTRA+ from R2 via real script tag
+  const page = await (await browser.newContext({ viewport: { width: 1600, height: 900 } })).newPage();
+  const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('console', (m) => { if (m.type() === 'error') errs.push('c:' + m.text()); });
+  const reqs = []; page.on('request', (r) => { if (/ultra-v3\.2|ultra-plus/.test(r.url())) reqs.push(r.url()); });
+  await page.goto('https://play.linyucion.com/?quality=ultra', { waitUntil: 'load', timeout: 120000 });
+  await page.waitForFunction(() => window.__OMEGA__ && window.__OMEGA__.ready, null, { timeout: 60000 });
+  console.log('boot', await page.evaluate(() => ({ v: __OMEGA__.version, online: location.host, ready: __OMEGA__.ready })));
+  await page.evaluate(() => __OMEGA_TEST__.startGame());
+  await page.waitForFunction(() => __OMEGA__.mode === 'play', null, { timeout: 60000 });
+  await page.click('#glCanvas', { position: { x: 800, y: 450 } }).catch(() => {});
+  await sleep(2400);
+  await page.keyboard.press('KeyU'); await sleep(900);
+  const panelOpen = await page.evaluate(() => ({ open: !document.getElementById('ultraPanel').hidden, cards: document.querySelectorAll('.u-card').length, imgs: Array.from(document.querySelectorAll('.u-av')).map((i) => i.naturalWidth) }));
+  await page.screenshot({ path: path.join(__dirname, '..', 'shots', 'v32-online-panel.png') });
+  await page.click('.u-load[data-ultra="deepseek"]');
+  await page.waitForFunction(() => __OMEGA_TEST__.ultraState().loaded || /失败/.test(document.getElementById('ultraStatus').textContent), null, { timeout: 20000 });
+  await sleep(1000);
+  const st = await page.evaluate(() => ({ ultra: __OMEGA_TEST__.ultraState(), status: document.getElementById('ultraStatus').textContent, chip: document.getElementById('traitChip').textContent, body: document.body.className }));
+  await page.screenshot({ path: path.join(__dirname, '..', 'shots', 'v32-online-panel-loaded.png') });
+  await page.keyboard.press('Escape'); await sleep(600);
+  await page.evaluate(() => { __OMEGA_TEST__.setCameraMode('3rd'); const S = __OMEGA_DEBUG__.S; __OMEGA_TEST__.teleport(196, 0, 24); });
+  await sleep(3400);
+  const perf = await page.evaluate(() => ({ fps: __OMEGA__.fps, p95: __OMEGA__.p95, q: __OMEGA__.quality, cam: __OMEGA_DEBUG__.S.cameraMode, mode: __OMEGA__.mode, ultra: __OMEGA_TEST__.ultraState() }));
+  await page.screenshot({ path: path.join(__dirname, '..', 'shots', 'v32-online-play-deepseek.png') });
+  // switch to M4 while loaded -> auto rebuild
+  await page.evaluate(() => { __OMEGA_TEST__.setCharacter('minimax-m4'); __OMEGA_TEST__.teleport(196, 0, 24); __OMEGA_TEST__.setCameraMode('beauty'); __OMEGA_TEST__.setGlanceOrbit(0.62); });
+  await sleep(1400);
+  const m4 = await page.evaluate(() => ({ ultra: __OMEGA_TEST__.ultraState(), chip: document.getElementById('traitChip').textContent }));
+  await page.screenshot({ path: path.join(__dirname, '..', 'shots', 'v32-online-plus-m4.png') });
+  console.log('panel', JSON.stringify(panelOpen), 'loaded', JSON.stringify(st), 'perf', JSON.stringify(perf), 'm4', JSON.stringify(m4));
+  console.log('reqs', JSON.stringify(reqs));
+  console.log('errs', errs.length ? errs.slice(0, 5) : 'none');
+  // 2) offline/blocked R2: load fails gracefully, gameplay/ultra base still works
+  const ctx2 = await browser.newContext({ viewport: { width: 1600, height: 900 } });
+  const p2 = await ctx2.newPage();
+  await p2.route('**/ultra-plus-v3.2.js*', (r) => r.abort());
+  await p2.goto('https://play.linyucion.com/?quality=ultra', { waitUntil: 'load', timeout: 120000 });
+  await p2.waitForFunction(() => window.__OMEGA__ && window.__OMEGA__.ready, null, { timeout: 60000 });
+  await p2.evaluate(() => __OMEGA_TEST__.startGame());
+  await p2.waitForFunction(() => __OMEGA__.mode === 'play', null, { timeout: 60000 });
+  await sleep(1800);
+  const r2 = await p2.evaluate(async () => { await __OMEGA_TEST__.loadUltra('deepseek'); return { ultra: __OMEGA_TEST__.ultraState(), status: document.getElementById('ultraStatus').textContent, mode: __OMEGA__.mode }; });
+  await p2.screenshot({ path: path.join(__dirname, '..', 'shots', 'v32-online-blocked.png') });
+  console.log('blocked', JSON.stringify(r2));
+  await browser.close();
+})().catch((e) => { console.error('FATAL', e && e.stack || e); process.exit(1); });

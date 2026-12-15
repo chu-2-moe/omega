@@ -1,0 +1,31 @@
+const { chromium } = require('C:/Program Files/nodejs/node_modules/@playwright/mcp/node_modules/playwright');
+const path = require('path');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+(async () => {
+  const browser = await chromium.launch({ headless: true, args: ['--enable-gpu', '--ignore-gpu-blocklist'] });
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
+  const page = await ctx.newPage();
+  const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('console', (m) => { if (m.type() === 'error') errs.push('c:' + m.text()); });
+  await page.goto('https://play.linyucion.com/?quality=ultra', { waitUntil: 'load', timeout: 120000 });
+  await page.waitForFunction(() => window.__OMEGA__ && window.__OMEGA__.ready, null, { timeout: 60000 });
+  await page.evaluate(() => __OMEGA_TEST__.startGame());
+  await page.waitForFunction(() => __OMEGA__.mode === 'play', null, { timeout: 60000 });
+  await sleep(2200);
+  await page.evaluate(() => __OMEGA_TEST__.openUltra());
+  await sleep(1800);
+  await page.screenshot({ path: path.join(__dirname, '..', 'shots', 'v32-mobile-panel.png') });
+  const info = await page.evaluate(() => {
+    const card = document.querySelector('.ultra-card'); const r = card.getBoundingClientRect();
+    const btns = Array.from(document.querySelectorAll('.u-load')).map((b) => { const x = b.getBoundingClientRect(); return { t: b.textContent.slice(0, 12), w: Math.round(x.width), h: Math.round(x.height), inView: x.right <= innerWidth + 1 && x.left >= -1 }; });
+    const links = Array.from(document.querySelectorAll('.u-dl')).map((a) => ({ t: a.textContent.trim().slice(0, 18), href: a.getAttribute('href') }));
+    return { card: { w: Math.round(r.width), h: Math.round(r.height), top: Math.round(r.top), bottom: Math.round(r.bottom) }, vw: innerWidth, vh: innerHeight, overflowX: document.documentElement.scrollWidth - innerWidth, btns, links, avatars: Array.from(document.querySelectorAll('.u-av')).map((i) => i.naturalWidth), status: document.getElementById('ultraStatus').textContent };
+  });
+  await page.evaluate(async () => { await __OMEGA_TEST__.loadUltra('minimax-m4'); });
+  await sleep(1600);
+  await page.screenshot({ path: path.join(__dirname, '..', 'shots', 'v32-mobile-panel-m4.png') });
+  const st = await page.evaluate(() => ({ ultra: __OMEGA_TEST__.ultraState(), status: document.getElementById('ultraStatus').textContent, active: document.querySelectorAll('.u-card.is-on').length }));
+  console.log('INFO', JSON.stringify(info));
+  console.log('M4', JSON.stringify(st));
+  console.log('ERRS', errs.length ? errs.slice(0, 5) : 'none');
+  await browser.close();
+})().catch((e) => { console.error('FATAL', e && e.stack || e); process.exit(1); });

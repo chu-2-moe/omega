@@ -28,6 +28,14 @@ const $ = (id) => document.getElementById(id);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const smooth = (t) => t * t * (3 - 2 * t);
+/* v3.2 — R2 MAX ULTRA model library (direct quick downloads + on-demand ULTRA+ layer). */
+const ULTRA_R2 = 'https://download2.chu-2.moe/omega/ultra-v3.2/';
+const ULTRA_PACK_URL = 'https://download2.chu-2.moe/omega/omega-max-ultra-v3.2.zip';
+const ULTRA_MODULE_URL = ULTRA_R2 + '05-runtime/ultra-plus-v3.2.js';
+const ULTRA_MODELS = [
+  { id: 'deepseek', name: '小鲸 · DeepSeek 鲸鱼娘', sub: '默认用你的模型 · 鲸跃三段', glb: '03-models/deepseek-max-ultra.glb', glbSize: '8.9 MB', tris: '95 meshes · 103,180 tris · 27 mats', avatar: '02-avatars/deepseek-1024.png', k4: '01-4k/deepseek-4k-front.jpg', k4aw: '01-4k/deepseek-4k-awaken.jpg', phone: '04-phone/deepseek-phone-front.jpg', phoneAw: '04-phone/deepseek-phone-awaken.jpg', look: '鲸歌星冠 · 星环 · 星纱披帛 · 珍珠胸链 · 双股鲸辫 · 星露', plus: '外圈双星环 + 12 星 + 珍珠流苏 + 星纱长尾 + 星露光尘' },
+  { id: 'minimax-m4', name: 'MiniMax M4 · 导演', sub: '导演的加长镜 · 共同创作者', glb: '03-models/minimax-m4-max-ultra.glb', glbSize: '10.2 MB', tris: '113 meshes · 115,844 tris · 44 mats', avatar: '02-avatars/minimax-m4-1024.png', k4: '01-4k/minimax-m4-4k-front.jpg', k4aw: '01-4k/minimax-m4-4k-awaken.jpg', phone: '04-phone/minimax-m4-phone-front.jpg', phoneAw: '04-phone/minimax-m4-phone-awaken.jpg', look: '导演星环 · 星冠 · 场记板 · 金穗肩链 · 红纱长尾 · 星露', plus: '导演胶片环 + 场记板 + 金穗流苏 + 红纱长尾 + 金钻星尘' }
+];
 const pad = (n, l = 6) => String(Math.max(0, Math.round(n))).padStart(l, '0');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const nowSec = () => performance.now() / 1000;
@@ -71,6 +79,7 @@ const S = {
   hintAt: 0, hintHidden: false, playT: 0,
   prevBoost: false, wasmReady: false, audioHardError: null,
   ghosts: null, netClient: null, character: DEFAULT_CHARACTER, trait: traitFor(DEFAULT_CHARACTER), charResume: false, charOpen: false,
+  ultraOpen: false, ultraResume: false, ultraLoaded: false, ultraChar: '', ultraBusy: false, ultraScript: null, ultraMod: null, ultraStatus: '',
   air: createAir(), tricks: 0, ringsCollected: 0, nextRing: 0, jumpPrev: false, jumpQueued: false,
   burstT: 0, burstDur: 2.2, cutT: 0, cutKind: '', burstQueued: false,
   dashQueued: 0, dashCD: 0, dashT: 0, dashDir: 0, lastLeftTap: 0, lastRightTap: 0,
@@ -711,12 +720,12 @@ function renderChangelog() {
     <div class="cl-sisters">${sisters3}</div>
     <div class="cl-dedication">${escHtml(DEDICATION)}　·　${escHtml('cyvaleth.com')}　·　献给所有可爱的她们 ❤</div>
     <div class="cl-hdpack">✨ 高清角色写真包（R2 免费下载）：<a href="${escHtml(LINKS.hdPack)}" target="_blank" rel="noopener">19 位骑手 · 2K 写真 × 2 + 512px 头像 + 全员立绘总览 →</a></div>
-    <div class="cl-hdpack">💎 MAX ULTRA · 小鲸 &amp; M4（R2 免费下载）：<a href="${escHtml(LINKS.ultraPack)}" target="_blank" rel="noopener">4K 精修写真 + 觉醒立绘 + 特性设定 · 默认用你的模型（小鲸）→</a></div>
+    <div class="cl-hdpack">💎 MAX ULTRA · 小鲸 &amp; M4（R2 免费下载）：<a href="${escHtml(LINKS.ultraPack)}" target="_blank" rel="noopener">GLB 模型 + 4K 精修 + 手机壁纸 + 1024 头像 + ULTRA+ 实机模块 · 默认用你的模型（小鲸）→</a></div>
     <div class="cl-foot">形象与素材来源：首发页 whale.chu-2.moe（7348 个 clip-path）· B 站 @ZipZipPipe · @这个刀子真甜 · @上善无形（社区二创，非官方）· dsh-pet（Apache-2.0）· chu-pet 官方角色 · MiniMax M4 原画/表情包（搭档提供）。本作是社区鲸鱼娘的又一次二创；再分发请保留全部署名与许可。<br>我们的家园：${escHtml(LINKS.home)}　·　在线：${escHtml(LINKS.play)}　·　公众号 linyucion　·　${escHtml(BUILD_NAME)} ${escHtml(VERSION)}</div>`;
 }
 function openChangelog() {
   if (S.logOpen) return;
-  if (S.charOpen || S.net.open) return;
+  if (S.charOpen || S.net.open || S.ultraOpen) return;
   if (S.mode === 'play') { setPaused(true); S.logResume = true; }
   else if (S.mode === 'pause') { S.logResume = false; }
   else return;
@@ -779,6 +788,7 @@ function setupUI() {
   document.body.classList.toggle('is-touch', S.isTouch);
   renderMoveSheet();
   setupCharUI();
+  setupUltraUI();
   setupNetUI();
 }
 
@@ -899,12 +909,174 @@ function applyCharacter(id, opts) {
   refreshTrait();
   try { localStorage.setItem(CHAR_STORE_KEY, c.id); } catch (e) {}
   try { if (S.rider && typeof S.rider.setCharacter === 'function') S.rider.setCharacter(c.id); } catch (e) {}
+  try { syncUltraCharacter(); } catch (e) {}
   hideVoice(true);
   updateCharacterUI();
   if (S.mode === 'pause') { try { updatePause(); } catch (e) {} }
   if (opts && opts.feed && S.mode === 'play' && !S.photo) showFeed(c.name, '换装完成 · 继续往后骑', 'good', true);
   return c;
 }
+/* ---------------- v3.2 — R2 MAX ULTRA model library + ULTRA+ live layer ---------------- */
+function setUltraStatus(msg, kind = '') {
+  S.ultraStatus = msg || '';
+  const el = $('ultraStatus');
+  if (el) { el.textContent = S.ultraStatus; el.className = 'ultra-status' + (kind ? ' ' + kind : ''); }
+}
+function updateUltraUI() {
+  const ej = $('ultraEject'); if (ej) ej.hidden = !S.ultraLoaded;
+  document.querySelectorAll('.u-load').forEach((b) => {
+    const id = b.dataset.ultra;
+    b.disabled = !!S.ultraBusy;
+    const on = S.ultraLoaded && S.ultraChar === id;
+    b.classList.toggle('active', on);
+    b.textContent = on ? '✓ ULTRA+ 已载入 · 点此重载' : '⚡ 载入实机 ULTRA+';
+  });
+  document.querySelectorAll('.u-card').forEach((c) => c.classList.toggle('is-on', S.ultraLoaded && S.ultraChar === c.dataset.ultra));
+  const ru = $('railUltra'); if (ru) ru.classList.toggle('active', S.ultraLoaded);
+}
+function renderUltraGrid() {
+  const host = $('ultraGrid'); if (!host) return;
+  host.replaceChildren();
+  for (const u of ULTRA_MODELS) {
+    const c = getCharacter(u.id) || {};
+    const card = mk('div', 'u-card');
+    card.dataset.ultra = u.id;
+    const head = mk('div', 'u-head');
+    const img = mk('img', 'u-av');
+    img.src = ULTRA_R2 + u.avatar; img.alt = u.name; img.loading = 'lazy'; img.draggable = false;
+    img.onerror = () => { if (c.portrait && img.src.indexOf(c.portrait) < 0) img.src = c.portrait; };
+    const meta = mk('div', 'u-meta');
+    meta.append(
+      mk('div', 'u-name', u.name),
+      mk('div', 'u-sub', u.sub),
+      mk('div', 'u-tris', u.tris + ' · GLB ' + u.glbSize),
+      mk('div', 'u-look', u.look)
+    );
+    head.append(img, meta);
+    const plus = mk('div', 'u-plus', 'R2 ULTRA+ 增强层：' + u.plus);
+    const dl = mk('div', 'u-dlrow');
+    const link = (href, label, cls) => { const a = mk('a', 'u-dl' + (cls ? ' ' + cls : ''), label); a.href = ULTRA_R2 + href; a.target = '_blank'; a.rel = 'noopener'; return a; };
+    dl.append(link(u.glb, '⬇ GLB · ' + u.glbSize, 'primary'), link(u.k4, '⬇ 4K 正面'), link(u.phone, '⬇ 手机壁纸'), link(u.avatar, '⬇ 1024 头像'));
+    const act = mk('div', 'u-actrow');
+    const load = mk('button', 'u-load net-btn primary');
+    load.type = 'button'; load.dataset.ultra = u.id; load.textContent = '⚡ 载入实机 ULTRA+';
+    load.addEventListener('click', () => { loadUltraPlus(u.id); });
+    const dlAll = mk('a', 'u-dl', '⬇ 整包 · GLB + 4K + 壁纸 + 头像 + 文档');
+    dlAll.href = ULTRA_PACK_URL; dlAll.target = '_blank'; dlAll.rel = 'noopener';
+    act.append(load, dlAll);
+    card.append(head, plus, dl, act);
+    host.appendChild(card);
+  }
+}
+function openUltraPanel() {
+  const panel = $('ultraPanel');
+  if (!panel || S.ultraOpen) return;
+  if (S.mode === 'play') {
+    if (S.photo) setPhoto(false);
+    S.ultraResume = true;
+    setPaused(true);
+  } else if (S.mode === 'pause') {
+    S.ultraResume = false;
+  } else return;
+  if (S.net.open) closeNetLobby(true, true);
+  S.ultraOpen = true;
+  panel.hidden = false;
+  document.body.classList.add('ultra-open');
+  renderUltraGrid();
+  updateUltraUI();
+  if (S.ultraLoaded) setUltraStatus('✅ R2 ULTRA+ 已载入：' + charDisplayName(S.ultraChar) + ' · 极·增强层正在实机生效；可继续骑，或点上方切换/重载。', 'ok');
+  else setUltraStatus('实机 MAX ULTRA 已启用。点「载入实机 ULTRA+」从 R2 拉取极·增强层（约 1–2 秒，需联网）；离线时实机 MAX ULTRA 照常可用。', '');
+  try { const f = panel.querySelector('.u-load') || $('ultraClose'); if (f) f.focus({ preventScroll: true }); } catch (e) {}
+}
+function closeUltraPanel(resume = true) {
+  if (!S.ultraOpen) return;
+  const panel = $('ultraPanel'); if (panel) panel.hidden = true;
+  S.ultraOpen = false;
+  document.body.classList.remove('ultra-open');
+  const shouldResume = !!(resume && S.ultraResume);
+  S.ultraResume = false;
+  if (shouldResume && S.mode === 'pause') setPaused(false);
+  else if (S.mode === 'pause') { try { updatePause(); } catch (e) {} }
+  try { sound.ui(); } catch (e) {}
+}
+function ensureUltraScript() {
+  if (window.__OMEGA_ULTRA_PLUS__) return Promise.resolve(window.__OMEGA_ULTRA_PLUS__);
+  if (S.ultraScript) return S.ultraScript;
+  S.ultraScript = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = ULTRA_MODULE_URL + '?v=32f1';
+    s.async = true;
+    s.onload = () => {
+      if (window.__OMEGA_ULTRA_PLUS__) resolve(window.__OMEGA_ULTRA_PLUS__);
+      else { S.ultraScript = null; try { s.remove(); } catch (e) {} reject(new Error('R2 模块未就绪')); }
+    };
+    s.onerror = () => { S.ultraScript = null; try { s.remove(); } catch (e) {} reject(new Error('R2 网络不可用')); };
+    document.head.appendChild(s);
+  });
+  return S.ultraScript;
+}
+async function loadUltraPlus(id) {
+  if (S.ultraBusy) return false;
+  const target = (id === 'deepseek' || id === 'minimax-m4') ? id : (S.ultraLoaded && S.ultraChar ? S.ultraChar : (S.character === 'minimax-m4' ? 'minimax-m4' : 'deepseek'));
+  S.ultraBusy = true;
+  setUltraStatus('正在从 R2 载入 ULTRA+ 极·增强层…（约 1–2 秒）', 'busy');
+  updateUltraUI();
+  try {
+    if (S.character !== target) applyCharacter(target, { feed: false });
+    const mod = await ensureUltraScript();
+    if (!S.rider || !S.rider.group) throw new Error('骑手尚未就绪，请进入骑行后再载入');
+    mod.init({ THREE: THREE, root: S.rider.group, character: target });
+    S.ultraMod = mod; S.ultraLoaded = true; S.ultraChar = target;
+    setUltraStatus('✅ 已载入 R2 ULTRA+：' + charDisplayName(target) + ' · ' + (target === 'deepseek' ? '双星环 / 星纱 / 珍珠流苏 / 星露光尘' : '导演胶片环 / 场记板 / 金穗 / 红纱长尾') + ' 已生效，继续骑吧！', 'ok');
+    try { showFeed('R2 ULTRA+ 已载入', charDisplayName(target) + ' · 极·增强层', 'good', true); } catch (e) {}
+    try { sound.trick(0.88); } catch (e) {}
+    S.ultraBusy = false; updateUltraUI();
+    return true;
+  } catch (e) {
+    S.ultraBusy = false;
+    setUltraStatus('载入失败：' + (e && e.message ? e.message : e) + '。离线或网络受限时，实机 MAX ULTRA 仍然可用，下载包也不受影响。', 'err');
+    updateUltraUI();
+    return false;
+  }
+}
+function unloadUltraPlus(silent = false) {
+  try { if (S.ultraMod && S.ultraMod.dispose) S.ultraMod.dispose(); } catch (e) {}
+  S.ultraMod = null; S.ultraLoaded = false; S.ultraChar = '';
+  updateUltraUI();
+  if (!silent) {
+    setUltraStatus('已卸载 ULTRA+ 增强层；实机 MAX ULTRA 仍在，离线照常玩。', '');
+    try { showFeed('ULTRA+ 已卸载', '实机 MAX ULTRA 仍在', 'good', false); } catch (e) {}
+  }
+}
+function syncUltraCharacter() {
+  const id = S.character;
+  if (!S.ultraLoaded || !S.ultraMod) return;
+  if (id === 'deepseek' || id === 'minimax-m4') {
+    try {
+      S.ultraMod.build(id); S.ultraChar = id;
+      if (S.ultraOpen) setUltraStatus('✅ R2 ULTRA+ 已切到：' + charDisplayName(id) + ' · 极·增强层正在实机生效。', 'ok');
+    } catch (e) { unloadUltraPlus(true); }
+    updateUltraUI();
+  } else {
+    unloadUltraPlus(true);
+    setUltraStatus('当前骑手不是小鲸 / M4，ULTRA+ 增强层已卸载；切回小鲸或 M4 可重新载入（实机 MAX ULTRA 始终可用）。', '');
+  }
+}
+function updateUltraPlus(dt) {
+  if (!S.ultraLoaded || !S.ultraMod) return;
+  try { S.ultraMod.update(S.worldTime, dt || 0); } catch (e) {}
+}
+function setupUltraUI() {
+  const on = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', fn); };
+  on('railUltra', openUltraPanel);
+  on('btnPauseUltra', openUltraPanel);
+  on('ultraClose', () => closeUltraPanel(true));
+  on('ultraEject', () => { unloadUltraPlus(false); updateUltraUI(); });
+  const panel = $('ultraPanel');
+  if (panel) panel.addEventListener('click', (e) => { if (e.target === panel) closeUltraPanel(true); });
+  const pk = $('ultraPack'); if (pk) pk.href = ULTRA_PACK_URL;
+}
+
 function openCharPanel() {
   const panel = $('charPanel');
   if (!panel || S.charOpen) return;
@@ -2211,6 +2383,7 @@ function tickPlay(dt) {
     try {
       S.rider.update(0, S.worldTime, stPhoto);
       applyGlanceLook(0.016);
+      updateUltraPlus(0.016);
       if (S.ghosts) S.ghosts.update(0, S.worldTime, stPhoto);
       S.world.update(0, S.worldTime, stPhoto);
       if (S.celestial) S.celestial.update(0, S.worldTime, stPhoto);
@@ -2305,6 +2478,7 @@ function tickPlay(dt) {
   applyRiderTransform();
   updateWallAwards(simDt);
   S.rider.update(simDt, S.worldTime, makeState('play'));
+  updateUltraPlus(simDt);
   updatePlayCamera(dt);
   applyGlanceLook(simDt);
   const st = makeState('play');
@@ -2585,7 +2759,7 @@ function updateHud(force) {
   {
     const trc = $('traitChip');
     if (trc) {
-      const lab = '✦ ' + (S.trait ? S.trait.name : '');
+      const lab = '✦ ' + (S.trait ? S.trait.name : '') + (S.ultraLoaded ? ' · ULTRA+' : '');
       if (trc.textContent !== lab) trc.textContent = lab;
     }
     const bc = $('burstChip');
@@ -2667,12 +2841,16 @@ function tickPerf(dt, allowAuto) {
 /* ============================================================
    input
    ============================================================ */
-const GAME_CODES = new Set(['KeyA', 'KeyD', 'ArrowLeft', 'ArrowRight', 'KeyW', 'ArrowUp', 'KeyS', 'ArrowDown', 'ShiftLeft', 'ShiftRight', 'Space', 'KeyJ', 'KeyK', 'KeyE', 'KeyT', 'KeyG', 'KeyV', 'KeyB', 'KeyP', 'KeyR', 'KeyM', 'KeyH', 'KeyF', 'KeyQ', 'KeyN', 'KeyC', 'KeyL', 'Escape', 'Enter']);
+const GAME_CODES = new Set(['KeyA', 'KeyD', 'ArrowLeft', 'ArrowRight', 'KeyW', 'ArrowUp', 'KeyS', 'ArrowDown', 'ShiftLeft', 'ShiftRight', 'Space', 'KeyJ', 'KeyK', 'KeyE', 'KeyT', 'KeyG', 'KeyV', 'KeyB', 'KeyP', 'KeyR', 'KeyM', 'KeyH', 'KeyF', 'KeyQ', 'KeyN', 'KeyC', 'KeyL', 'KeyU', 'Escape', 'Enter']);
 function onKeyDown(e) {
   noteGesture();
   const k = e.code;
   if (S.logOpen) {
     if (k === 'Escape' || k === 'KeyL') { e.preventDefault(); if (!e.repeat) closeChangelog(); }
+    return;
+  }
+  if (S.ultraOpen) {
+    if (k === 'Escape' || k === 'KeyU') { e.preventDefault(); if (!e.repeat) closeUltraPanel(true); }
     return;
   }
   if (S.charOpen) {
@@ -2718,11 +2896,12 @@ function onKeyDown(e) {
     else if (k === 'KeyL') { e.preventDefault(); if (!e.repeat) openChangelog(); }
     else if (k === 'KeyF') { e.preventDefault(); if (!e.repeat) toggleFull(); }
     else if (k === 'KeyT') { e.preventDefault(); if (!e.repeat) { S.poseT = 0.5; try { applyRiderTransform(); } catch (x) {} try { sound.trick(0.8); } catch (x) {} } }
+    else if (k === 'KeyU') { e.preventDefault(); if (!e.repeat) openUltraPanel(); }
     return;
   }
   if (S.mode === 'play') {
     if (!GAME_CODES.has(k)) return;
-    if (e.repeat && ['KeyV', 'KeyB', 'KeyP', 'KeyR', 'KeyM', 'KeyH', 'KeyF', 'KeyQ', 'KeyN', 'KeyC', 'KeyL', 'Escape'].includes(k)) { e.preventDefault(); return; }
+    if (e.repeat && ['KeyV', 'KeyB', 'KeyP', 'KeyR', 'KeyM', 'KeyH', 'KeyF', 'KeyQ', 'KeyN', 'KeyC', 'KeyL', 'KeyU', 'Escape'].includes(k)) { e.preventDefault(); return; }
     e.preventDefault();
     if (k === 'KeyV') { togglePOV(); return; }
     if (k === 'KeyB') { toggleBeauty(); return; }
@@ -2735,6 +2914,7 @@ function onKeyDown(e) {
     if (k === 'KeyF') { toggleFull(); return; }
     if (k === 'KeyQ') { cycleQuality(); return; }
     if (k === 'KeyL') { openChangelog(); return; }
+    if (k === 'KeyU') { openUltraPanel(); return; }
     // v3.0 — tap star burst / awakening (Shift), contextual stunt (E), signature (T)
     if (k === 'ShiftLeft' || k === 'ShiftRight') { if (!e.repeat) S.burstQueued = true; return; }
     if (k === 'KeyE') { if (!e.repeat) S.actQueued = true; return; }
@@ -2757,7 +2937,7 @@ function onKeyDown(e) {
 function onKeyUp(e) { S.keys[e.code] = false; }
 function onPointerDown(e) {
   noteGesture();
-  if (S.net.open || S.charOpen) return;
+  if (S.net.open || S.charOpen || S.ultraOpen) return;
   if (S.photo) return;
   if (S.mode === 'play' && e.target && e.target.id === 'glCanvas') {
     try { if (S.world && S.world.burst) S.world.burst(S.playerPos, 0xffd58a, 0.7); } catch (x) {}
@@ -2992,6 +3172,12 @@ function defineHooks() {
       },
       openChar() { openCharPanel(); },
       closeChar() { closeCharPanel(true); },
+      openUltra() { openUltraPanel(); },
+      closeUltra() { closeUltraPanel(true); },
+      loadUltra(id) { return loadUltraPlus(id); },
+      unloadUltra() { unloadUltraPlus(false); },
+      ultraState() { return { loaded: !!S.ultraLoaded, char: S.ultraChar || '', busy: !!S.ultraBusy, open: !!S.ultraOpen, mod: !!(S.ultraMod && S.ultraMod.ready), status: S.ultraStatus || '', count: S.ultraMod && S.ultraMod.count || 0, stats: S.ultraMod && S.ultraMod.stats ? S.ultraMod.stats() : null }; },
+      THREE() { return THREE; },
       setCharacter(id) { return applyCharacter(id, { feed: false }); },
       character() { return S.character; },
       voice(event, opts) { return maybeVoice(String(event || 'start'), Object.assign({ force: true }, opts || {})); },
