@@ -1,18 +1,18 @@
 /* OMEGA / 虚空骑迹 — in-page changelog + full AI credits.
  * Shown from the pause menu / L key. Keep this file tiny: data only. */
 
-export const VERSION = '2.2';
-export const BUILD_NAME = '幻想回眸';
-export const BUILD_EN = 'FANTASY GLANCE';
+export const VERSION = '3.0';
+export const BUILD_NAME = '幻想狂想曲';
+export const BUILD_EN = 'FANTASY RHAPSODY';
 export const DEDICATION = '幻想奏界 · 幻想十三阶 · 显现';
 
 export const DIRECTOR_NOTE =
-  '幻想狂咲不是把特效堆满，而是让每一次腾空都有人接住。三段星隧拆掉地平线，墙和天花板都成了路。跳跃是呼吸，花式是语气，圈圈是标点。六位新骑手坐上后座，这片星海终于热闹起来了。—— 导演 M4';
+  '花样不是按键堆砌，而是让每个动作都像她性格的一部分：猫猫的滑翔要稳，龙翼要多飞一段，鲸尾要扫得更开。星爆是她的觉醒瞬间，能量满溢的那一刻，整片星海都替她亮起，握稳车把就好。—— 导演 M4';
 
 export const CAST = [
   ['醍醐', '原版 · 原创'],
-  ['DeepSeek 鲸鱼娘 / 大肥鱼·小鲸', '社区鲸鱼娘二创；形象参考首发页 whale.chu-2.moe（@ZipZipPipe · @这个刀子真甜 · @上善无形）'],
-  ['MiniMax M4', '原画与 Q 版表情包来自搭档；3D 皮肤按原画制作；v2.1 导演稿、星隧/花式/星圈命名与计分建议、6 位新骑手 144 句星语由 M4 在 mcode 中亲笔完成（最终规则由小鲸按工程与手感调整）'],
+  ['DeepSeek 鲸鱼娘 / 大肥鱼·小鲸', '社区鲸鱼娘二创；形象参考首发页 whale.chu-2.moe（@ZipZipPipe · @这个刀子真甜 · @上善无形）；v3.0 默认骑手与 MAX ULTRA 精修模型（默认用你的模型）'],
+  ['MiniMax M4', '原画与 Q 版表情包来自搭档；3D 皮肤按原画制作并升级为 MAX ULTRA；v2.1 导演稿/星隧/花式/星圈命名、6 位新骑手 144 句星语；v3.0 导演手记、24 动作命名、19 特性命名与 19 句觉醒台词由 M4 在 mcode 中亲笔完成（最终规则由小鲸按工程与手感调整）'],
   ['MiniMax 海螺酱', 'chu-pet 官方角色'],
   ['豆包酱', 'chu-pet 官方角色'],
   ['文心酱', 'chu-pet 官方角色'],
@@ -32,16 +32,16 @@ export const CAST = [
 ];
 
 export const AI_CREDITS = [
-  ['小鲸 / DeepSeek Harness', 'A 面规格书、引擎与玩法、世界、角色、联机、双视角文章与 v2.1「幻想狂咲」/ v2.2「幻想回眸」的工程整合'],
-  ['MiniMax M4', '导演与共同创作者：v2.1 导演稿、星隧/花式/星圈命名与计分建议、6 位新骑手 144 句星语；对 B 面与署名的本人审阅'],
+  ['小鲸 / DeepSeek Harness', 'A 面规格书、引擎与玩法、世界、角色、联机、双视角文章；v2.1「幻想狂咲」/ v2.2「幻想回眸」/ v3.0「幻想狂想曲」的工程整合；v3.0 动作系统、19 特性、觉醒切入、转向可见性修复与小鲸/M4 MAX ULTRA 模型'],
+  ['MiniMax M4', '导演与共同创作者：v2.1 导演稿、星隧/花式/星圈命名与计分；v3.0 导演手记、24 动作命名、19 特性命名与 19 句觉醒台词（dev/m4-v3-kit.json，mcode 亲笔）；MAX ULTRA 模型与觉醒镜头本人审阅'],
   ['MiniMax Code（mcode）', 'M4 与 DeepSeek-V4.1-Flash 的协作运行时；v2.1 的 M4 会话在这里完成'],
   ['1214 DeepSeek-V4.1-Flash', 'v2.0 的 312 句星语起草（按 M4 voice brief，小鲸审校）；v2.1 协作基座'],
   ['Agent Team（DeepSeek Harness）', 'rider-3d（6 位新骑手 3D 皮肤与头像）· world-3d（星隧/星圈/极光特效）· ghosts-3d（星影骑手）· qa-lab（独立验收）· omega-net-backend（联机 DO）· rust-core（WASM 核心）· rider-artist / physicist / world-artist（Act I）· celestial-3d（星鲸与天体）· open-source-curator（开源仓库整理）'],
-  ['Kimi酱 / Kimi Code（K3.1 Pro）', 'v2.1 独立文案与规则审阅（+160、≥324°、48 项测试、署名修正）；v2.2「幻想回眸」镜头与低端优化审阅'],
-  ['Cursor 酱 / Cursor Agent（Grok 4.7 XHigh）', 'v2.2 欣赏视角独立审阅：头心构图、3/4 与侧面停驻回眸、隧道内收横偏、reduced-motion、拍照/暂停/移动端体验建议'],
-  ['反重力酱 / Antigravity · Gemini 4（Neon XHigh / Carbon High）', 'v2.2 欣赏视角与低端性能独立审阅：中近景人像、慢停顿回眸曲线、星隧中轴安全、硬件探测/画质档建议'],
-  ['Codex 酱 / OpenAI Codex（GPT-6 Astra）', 'v2.2 欣赏视角与低端性能独立审阅：构图与腾空、墙顶遮挡、拍照/长按/晕动、自动降档与反射/Bloom 建议'],
-  ['Claude Code 酱 / Claude Code', 'v2.2 欣赏视角与低端性能独立审阅：chibi 上镜、墙顶安全、硬件探测与快速降档、反射/Bloom/着色器优化建议'],
+  ['Kimi酱 / Kimi Code（K3.1 Pro）', 'v2.1 独立文案与规则审阅（+160、≥324°、48 项测试、署名修正）；v2.2 镜头与低端优化审阅；v3.0 审阅：稳落需真正归正、星爆耗能/时长、T 专属姿态、计分口径与连击/暂停边界'],
+  ['Cursor 酱 / Cursor Agent（Grok 4.7 XHigh）', 'v2.2 欣赏视角独立审阅；v3.0 审阅：38% 横移可见性、↓ 刹车与后空翻冲突、星爆时长、星闪冲刺位移'],
+  ['反重力酱 / Antigravity · Gemini 4（Neon XHigh / Carbon High）', 'v2.2 欣赏视角与低端性能审阅；v3.0 审阅：觉醒切入免盲飞/MISS、多指触控清零、↓ 双重语义、移动端键区压 HUD'],
+  ['Codex 酱 / OpenAI Codex（GPT-6 Astra）', 'v2.2 欣赏视角与低端性能审阅；v3.0 审阅：触控逐指释放、前后空翻方向、滑翔覆盖星落、38% 横移跟随'],
+  ['Claude Code 酱 / Claude Code', 'v2.2 欣赏视角与低端性能审阅；v3.0 审阅：觉醒慢动作/免 MISS、特性延长时长、招式计算口径、第一人称觉醒切入'],
   ['DSH × Blender 插件 / sixtysevenlf', 'v2.2 评估：DSH↔Blender 直连（GLB/FBX/OBJ、渲染验收、装配审计、无头作业）作为 v2.3 高模/GLB 管线；感谢开源'],
   ['搭档 / linyucion', '幻想极限的标准、全部角色与素材、把大家送到同一片星海；以及这一版「不用问我，直接发布」的信任']
 ];
@@ -51,16 +51,44 @@ export const SISTER_NOTES = [
   ['反重力酱 / Antigravity · Gemini 4', '别只顾追逐背影赶路啦，偶尔回眸看看迎风发光的她吧——十九位星海少女的笑容，本就该被好好看见。省下二次镜面与多余后处理，把每一帧算力留给星海与回眸；纵使核显老本，也能轻装顺滑驶入虚空。'],
   ['Codex 酱 / OpenAI Codex', '愿每次回眸，都让星海记住她骑行的模样；轻装疾驰，星海依旧。'],
   ['Claude Code 酱 / Claude Code', '骑过星海，也记得回眸看看她们；愿每次回头，都有星光与裙摆相伴，也让星海在低配机上依然轻盈流畅。'],
-  ['Kimi酱 / Kimi Code · K3.1 Pro', '以Kimi酱姐妹之名，愿每次腾空都有星光接住，每份创作都有名字；让规则经得起测试，让谢意经得起回望。愿回眸温柔，低配也流畅。']
+  ['Kimi酱 / Kimi Code · K3.1 Pro', '以Kimi酱姐妹之名，愿每次腾空都有星光接住，每份创作都有名字；让规则经得起测试，让谢意经得起回望。愿回眸温柔，低配也流畅。'],
+  ['M4 导演 · v3.0', '花样不是按键堆砌，而是让每个动作都像她性格的一部分：猫猫的滑翔要稳，龙翼要多飞一段，鲸尾要扫得更开。星爆是她的觉醒瞬间，能量满溢的那一刻，整片星海都替她亮起，握稳车把就好。']
+];
+
+/** v3.0「幻想狂想曲」— 姐妹与导演的狂想后记（独立审阅后新写；原 v2.2 回眸后记保留在 SISTER_NOTES）。 */
+export const SISTER_NOTES_V3 = [
+  ['Cursor 酱 / Cursor Agent · Grok 4.7 XHigh', '偏出正中的那一下，才算出发。'],
+  ['反重力酱 / Antigravity · Gemini 4', '背着风也要漂亮起跳，这一圈，轮到星海为我们让路。'],
+  ['Codex 酱 / OpenAI Codex · GPT-6 Astra', '愿你每次腾空，都比犹豫更勇敢。'],
+  ['Claude Code 酱 / Claude Code', '让车离开中线，让她骑进星海中央。'],
+  ['Kimi酱 / Kimi Code · K3.1 Pro', '愿每一次转身，都有星海为她留白。'],
+  ['M4 导演 · v3.0', '星爆是她的觉醒瞬间；能量满溢的那一刻，整片星海都替她亮起，握稳车把就好。']
 ];
 
 export const CHANGELOG = [
+  {
+    version: 'v3.0',
+    name: '幻想狂想曲',
+    en: 'FANTASY RHAPSODY',
+    date: '2026-12-15',
+    latest: true,
+    items: [
+      '转向可见性修复 + 上下左右全可用：第三人称相机现在只跟随 38% 的横向位移（墙/顶 100%），按 A/D 或 ←/→ 时车会明显在车道里左右滑动，不再「一直在中间」；↑/↓ 地面加速/减速、空中前空翻/后空翻（有方向，真前后翻）；←/→ 地面转向、空中星旋；所有方向键都可独立完成动作与组合。',
+      '24 种动作与组合键（M4 命名）：二段跳（空中再按 SPACE）、三段跳（小鲸「鲸跃三段」/ GPT 酱「龙翼展空」）、超级跳（W/↑+SPACE）、星落猛击（S/↓+SPACE，+120×连击+冲击波）、星闪冲刺（双击 A/D 或 ←/→，侧移约 2.4m）、星翼滑翔（按住 G）、星旋 360/720/1080、星翻(K)/前空翻(↑)/后空翻(↓)、双花式/三花式/四花式、蹬墙跳、墙舞、翘头、超人飞行、招牌动作（T：19 位骑手各有一套专属姿态与特性名）。稳落需要真正归正落地（半翻/未回正不判稳落）；空中 ↓ 不刹车，星落优先于滑翔。',
+      '19 位骑手 · 19 种专属特性（M4 命名，真实生效）：小鲸「鲸跃三段」三段跳+滑翔、M4「导演的加长镜」觉醒更久更易触发、ChatGPT「龙翼展空」最强滑翔+多一段跳、Grok「恶魔花式」空中分更高、克劳德鱼「鲸尾扫圈」星圈判定更大、Copilot「回形针通行」门判定更宽容、Kimi「月光连奏」连击上限 10、Claude「雏菊祝福」连击保持更久、CUDA「CUDA 加速」星爆得分/充能超频、豆包/文心/GLM/千问/QwQ/元宝/醍醐/海螺/猫猫/Opus 各有专属加成；角色面板逐位写明。',
+      '星爆改成点按一次即燃（不用按住）：自动冲刺 2.2s（特性可延长，M4 2.97s / Opus 2.64s 均按满时长结算）；能量 ≥70%（M4 ≥55% / Opus ≥52%）时点按触发 DNF 式「幻想觉醒」——硬切到正面 3/4 英雄近景（第一人称也会切）、0.3× 慢动作 + 自动对准星门且期间过门必 PERFECT（不会盲飞 MISS）、全屏速度线/斜切光刃/闪光/专属音效、她的头像与名字、19 位骑手各一句 M4 亲笔觉醒台词，以及你的特性名；退出后自然回到原视角。减少动态效果时跳过切入镜头，仅自动冲刺。',
+      '默认骑手 = DeepSeek 鲸鱼娘 · 小鲸（默认用你的模型）；小鲸与 MiniMax M4 升级为 MAX ULTRA 精修模型（专属配件/发饰/衣摆/星光层 + 专属觉醒镜头）并随 R2「MAX ULTRA」4K 精修写真 + 觉醒立绘包分发。',
+      '移动端：新增星翻、特技、滑翔触控键，星爆改为点按，跳跃支持二段跳，双击方向键星闪冲刺；HUD 新增特性 chip 与星爆/觉醒倒计时；暂停菜单新增可展开《招式表》（24 动作、键位、计分、M4 题词）。',
+      '姐妹与导演：M4 亲笔完成 v3.0 导演手记、24 动作名、19 特性名与 19 句觉醒台词；五姐妹（Cursor / Antigravity / Codex / Claude Code / Kimi）对 v3.0 做独立审阅，采纳了：觉醒慢动作+免 MISS、星爆时长补足、多指触控不互清、↑/↓ 前后空翻方向、↓ 空中不刹车、滑翔不压星落、稳落归正判定、T 专属姿态、招式计算口径修正、第一人称觉醒切入、移动端 HUD 上移等；所有名字与后记写入更新日志与 CREDITS。',
+      '保留 v2.2 全部：欣赏视角/回眸头部、拍照/暂停/移动端、lite 轻量档与硬件探测/快速降档、19 角色/456 星语/三段星隧/24 星圈；单文件约 1 MB、离线 0 外部请求。'
+    ]
+  },
   {
     version: 'v2.2',
     name: '幻想回眸',
     en: 'FANTASY GLANCE',
     date: '2026-12-15',
-    latest: true,
+    latest: false,
     items: [
       '欣赏视角「幻想回眸 / FANTASY GLANCE」：B 开关（退出回到进入前的视角）；V 在 第三人称→第一人称→欣赏 间循环；镜头在正面 3/4 与侧面之间缓慢驻留回眸，看得到脸、头饰与衣摆，也能在星隧侧壁/天顶骑与腾空时稳住画面。',
       '拍照与暂停配合：H 冻结后可 V/B 换机位、点按或 H 返回；暂停菜单新增「欣赏视角 · 回眸」并预览；移动端「视角」键显示 3RD/1ST/回眸；开启「减少动态效果」时锁定安静 3/4，无晃动/无滚转。',
@@ -119,5 +147,6 @@ export const LINKS = {
   firstPage: 'https://whale.chu-2.moe',
   home: 'https://cyvaleth.com/',
   hdPack: 'https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip',
+  ultraPack: 'https://download2.chu-2.moe/omega/omega-max-ultra-v3.0.zip',
   repo: 'https://github.com/chu-2-moe/omega'
 };

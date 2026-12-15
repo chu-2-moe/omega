@@ -688,6 +688,75 @@ export function createCostumeSystem(host) {
     addCuffs(white, blueLight, 0.105, 0.073, 0.10);
     addSocks(white, blue, 0.070, 0.155, 0.16);
     whaleTail();
+    /* ---- v3.0 MAX ULTRA layer · 小鲸（默认骑手 · 你的模型）----
+       鲸歌星冠 / 星纱披帛 / 珍珠胸链 / 双股鲸辫 / 星露微光；全部合批，仅 +7 draw calls。 */
+    {
+      const glow = mat(0xfff2c8, { rough: 0.16, metal: 0.45, em: 0.8 });
+      const ribbonMat = new THREE.MeshPhysicalMaterial({
+        vertexColors: true, color: 0xffffff, roughness: 0.3, metalness: 0.05,
+        clearcoat: 0.65, clearcoatRoughness: 0.22, side: THREE.DoubleSide, transparent: true, opacity: 0.82, envMapIntensity: 1.15
+      });
+      // 1) 鲸歌星冠：金环 + 星芒 + 珍珠坠，悬在发带后
+      const haloG = grp(headG, 0, 0.34, -0.16, 0.06, 0, 0, 'ultraHalo');
+      const ring = [G.tor(0.326, 0.0095, 0, 0, 0, 0, 0, 0, 1, 1, 0.72, TAU, 8, 40)];
+      part(haloG, ring, matGold, 'ultraHaloRing');
+      const haloStars = [];
+      for (let k = 0; k < 7; k++) {
+        const a = -1.2 + k * 0.4;
+        const x = Math.sin(a) * 0.31, y = Math.cos(a) * 0.12;
+        if (k % 2 === 0) haloStars.push(BAKE(G.star(4, 0.042, 0.014, 0.012), x, y, 0.015 + (k % 3) * 0.006, 0, 0, a * 0.4));
+        else haloStars.push(G.sph(0.012, x, y - 0.055, 0.018, 0.9, 1.25, 0.9, 8, 6));
+      }
+      part(haloG, haloStars, matPearl, 'ultraHaloPearls');
+      const crownG = grp(headG, 0.0, 0.46, -0.03, -0.18, 0.12, 0.05, 'ultraCrown');
+      part(crownG, [BAKE(G.star(6, 0.07, 0.025, 0.016), 0, 0.04, 0, 0, 0, 0), BAKE(G.star(4, 0.034, 0.012, 0.012), 0.085, -0.01, 0.01, 0, 0, 0.5), BAKE(G.star(4, 0.034, 0.012, 0.012), -0.085, -0.01, 0.01, 0, 0, -0.5)], glow, 'ultraCrownStar');
+      sway(haloG, { rz: 0.035, fz: 1.35, phz: 0.4, dy: 0.012, fdy: 1.9, phdy: 0.2 });
+      sway(crownG, { rz: 0.06, fz: 1.7, phz: 0.8, dy: 0.014, fdy: 2.2, phdy: 0.5 });
+      // 2) 星纱披帛：两条从肩后垂下的青白渐变长纱
+      const rb = [];
+      for (const sd of [1, -1]) {
+        const pts = [
+          [sd * 0.15, 0.14, -0.07], [sd * 0.26, 0.06, -0.12], [sd * 0.35, -0.12, -0.16],
+          [sd * 0.40, -0.34, -0.18], [sd * 0.44, -0.55, -0.16], [sd * 0.40, -0.74, -0.10]
+        ];
+        const g = G.tube(pts, 0.045, 20, 8);
+        paintGrad(g, [0xe8fbff, 0x9ff6ff, 0x2e8e93, 0x1f2d52], 0.16, -0.76);
+        rb.push(g);
+        const g2 = G.tube(pts.map(([x, y, z]) => [x + sd * 0.07, y - 0.02, z + 0.035]), 0.024, 16, 6);
+        paintGrad(g2, [0xffffff, 0xbfeaff, 0x2e8e93], 0.14, -0.76);
+        rb.push(g2);
+      }
+      const ribbon = mk(bodyG, mergeColored(rb), ribbonMat, 'ultraRibbon');
+      sway(ribbon, { rx: 0.07, fx: 1.8, phx: 0.5, rz: 0.04, fz: 1.5, phz: 0.1, steerZ: 0.12, steerY: 0.16, speedGain: 1.5, boostGain: 0.8 });
+      // 3) 珍珠胸链 + 星形胸针
+      const pearls = [];
+      for (let k = 0; k < 7; k++) {
+        const a = -0.95 + k * 0.317;
+        pearls.push(G.sph(0.013 + (k === 3 ? 0.006 : 0), Math.sin(a) * 0.105, 0.19 - Math.cos(a) * 0.075, 0.14 + Math.cos(a) * 0.035, 1, 1, 0.85, 10, 8));
+      }
+      part(bodyG, pearls, matPearl, 'ultraPearls');
+      part(bodyG, [BAKE(G.star(6, 0.05, 0.018, 0.014), 0, 0.205, 0.175, 0, 0, 0), G.tor(0.034, 0.007, 0, 0.205, 0.172, 0, 0, 0, 1, 1, 1, TAU, 6, 18)], glow, 'ultraBrooch');
+      // 4) 双股鲸辫：侧发细辫 + 珍珠
+      const braids = [];
+      for (const sd of [1, -1]) {
+        const pts = [[sd * 0.33, 0.22, 0.05], [sd * 0.38, 0.06, 0.08], [sd * 0.40, -0.12, 0.09], [sd * 0.36, -0.30, 0.08], [sd * 0.31, -0.44, 0.06]];
+        braids.push(G.tube(pts, 0.022, 18, 6));
+        braids.push(G.sph(0.032, sd * 0.31, -0.47, 0.06, 1, 1.3, 0.9, 10, 8));
+      }
+      col(headG, braids.map((g) => paintGrad(g, [0x1f2d52, 0x2a466f, 0x2e8e93, 0xe8fbff], 0.24, -0.48)), matHair, 'ultraBraids');
+      const braidPearls = [];
+      for (const sd of [1, -1]) for (let k = 0; k < 3; k++) braidPearls.push(G.sph(0.013, sd * (0.375 + k * 0.008), 0.02 - k * 0.12, 0.095, 1, 1, 0.9, 8, 6));
+      part(headG, braidPearls, matPearl, 'ultraBraidPearls');
+      // 5) 星露微光：8 颗绕身星点
+      const motes = [];
+      for (let k = 0; k < 8; k++) {
+        const a = k * 0.785 + 0.3, r = 0.38 + (k % 2) * 0.07;
+        motes.push(BAKE(G.star(4, 0.024 + (k % 3) * 0.008, 0.008, 0.008), Math.sin(a) * r, 0.05 + (k % 4) * 0.13, -0.08 + Math.cos(a) * 0.16, 0, a, 0));
+      }
+      const moteG = grp(bodyG, 0, 0.1, 0, 0, 0, 0, 'ultraMotes');
+      part(moteG, motes, glow, 'ultraMoteStars');
+      sway(moteG, { rz: 0.08, fz: 0.9, phz: 0.2, dy: 0.03, fdy: 1.4, phdy: 0.4 });
+    }
     return {
       overrides: {
         torso: blue, armUpper: blue, armFore: blue,
@@ -932,6 +1001,91 @@ export function createCostumeSystem(host) {
     });
     // socks + shoes
     addSocks(white, coral, 0.070, 0.155, 0.16);
+    /* ---- v3.0 MAX ULTRA layer · MiniMax M4（导演 / 共同创作者）----
+       导演星环 / 金穗肩链 / 红纱长尾 / 星钻大衣 / 场记板星饰 / 星露微光；全部合批。 */
+    {
+      const glow = mat(0xffefc4, { rough: 0.16, metal: 0.5, em: 0.78 });
+      const ribbonMat = new THREE.MeshPhysicalMaterial({
+        vertexColors: true, color: 0xffffff, roughness: 0.32, metalness: 0.04,
+        clearcoat: 0.6, clearcoatRoughness: 0.24, side: THREE.DoubleSide, transparent: true, opacity: 0.85, envMapIntensity: 1.1
+      });
+      // 1) 导演星环：金环 + 胶片齿孔 + 星芒，悬在贝雷帽后
+      const haloG = grp(headG, 0.05, 0.335, -0.16, 0.05, 0, -0.06, 'ultraHalo');
+      part(haloG, [G.tor(0.335, 0.01, 0, 0, 0, 0, 0, 0, 1, 1, 0.74, TAU, 8, 40)], matGold, 'ultraHaloRing');
+      const notches = [];
+      for (let k = 0; k < 12; k++) {
+        const a = k * 0.5236;
+        notches.push(G.box(0.04, 0.024, 0.012, Math.sin(a) * 0.318, Math.cos(a) * 0.132, 0.018, 0, 0, -a));
+      }
+      part(haloG, notches, mat(0xffd58a, { rough: 0.28, metal: 0.86 }), 'ultraHaloTeeth');
+      const hStars = [];
+      for (let k = 0; k < 5; k++) {
+        const a = -1.05 + k * 0.525;
+        hStars.push(BAKE(G.star(4, 0.04, 0.013, 0.012), Math.sin(a) * 0.33, Math.cos(a) * 0.135, 0.03, 0, 0, a * 0.35));
+      }
+      part(haloG, hStars, glow, 'ultraHaloStars');
+      sway(haloG, { rz: 0.03, fz: 1.4, phz: 0.5, dy: 0.012, fdy: 2.0, phdy: 0.2 });
+      // 2) 星冠与场记板星饰：贝雷帽右上方 + 章鱼旁
+      const crownG = grp(headG, -0.135, 0.45, 0.015, -0.16, 0.16, -0.22, 'ultraCrown');
+      part(crownG, [BAKE(G.star(6, 0.068, 0.024, 0.015), 0, 0.04, 0, 0, 0, 0), BAKE(G.star(4, 0.032, 0.011, 0.011), 0.075, -0.01, 0.01, 0, 0, 0.5), BAKE(G.star(4, 0.032, 0.011, 0.011), -0.075, -0.01, 0.01, 0, 0, -0.5)], glow, 'ultraCrownStar');
+      sway(crownG, { rz: 0.055, fz: 1.8, phz: 0.7, dy: 0.013, fdy: 2.2, phdy: 0.4 });
+      const clapG = grp(headG, 0.145, 0.44, 0.12, 0.1, -0.35, 0.18, 'ultraClap');
+      part(clapG, [
+        G.box(0.09, 0.072, 0.014, 0, -0.07, 0), G.box(0.09, 0.022, 0.02, 0, -0.026, 0, 0, 0, 0.10),
+        G.box(0.062, 0.012, 0.016, 0, -0.098, 0)
+      ], mat(0x1c1e26, { rough: 0.45 }), 'ultraClapBody');
+      part(clapG, [G.box(0.09, 0.02, 0.022, 0, -0.026, 0.002, 0, 0, 0.10), G.tor(0.016, 0.005, 0, 0.004, 0, 0, 0, 0), G.tor(0.012, 0.004, 0, 0.026, 0, 0, 0, 0)], matGold, 'ultraClapGold');
+      const clapStars = [];
+      for (const k of [0, 2, 4]) clapStars.push(BAKE(G.star(4, 0.016, 0.006, 0.006), -0.03 + k * 0.015, -0.07, 0.011, 0, 0, 0));
+      part(clapG, clapStars, glow, 'ultraClapStars');
+      sway(clapG, { rz: 0.1, fz: 2.1, phz: 0.3, rx: 0.08, fx: 1.7, phx: 0.6, dy: 0.012, fdy: 2.4, phdy: 0.1 });
+      // 3) 金穗肩链 + 大衣金边：从右肩垂下的导演穗带、翻领/下摆金线
+      const cords = [];
+      for (let k = 0; k < 3; k++) {
+        cords.push(G.tube([[-0.155, 0.18, 0.08], [-0.19, 0.1, 0.13], [-0.205, -0.02 + k * 0.025, 0.145], [-0.18, -0.12, 0.13]], 0.012 + k * 0.002, 16, 6));
+      }
+      cords.push(G.tube([[-0.16, 0.135, 0.09], [-0.08, 0.17, 0.125], [0.02, 0.17, 0.14], [0.12, 0.15, 0.125]], 0.011, 18, 6));
+      cords.push(G.sph(0.034, -0.175, -0.135, 0.125, 1, 1.2, 0.9, 10, 8));
+      part(bodyG, cords, matGold, 'ultraAiguillette');
+      const piping = [];
+      for (const sd of [1, -1]) {
+        piping.push(G.tube([[sd * 0.075, 0.235, 0.14], [sd * 0.10, 0.12, 0.168], [sd * 0.115, 0.0, 0.17], [sd * 0.12, -0.15, 0.155], [sd * 0.155, -0.26, 0.12]], 0.009, 20, 6));
+        piping.push(G.tube([[sd * 0.19, 0.12, 0.04], [sd * 0.225, 0.02, 0.02], [sd * 0.245, -0.15, 0.0], [sd * 0.265, -0.3, -0.02]], 0.008, 18, 6));
+      }
+      part(bodyG, piping, matGold, 'ultraPiping');
+      // 4) 星钻大衣：金/珍珠星扣与细钻
+      const sequins = [];
+      for (const sd of [1, -1]) for (let k = 0; k < 5; k++) {
+        sequins.push(BAKE(G.star(4, 0.02 + (k % 2) * 0.006, 0.007, 0.007), sd * (0.16 + (k % 3) * 0.016), 0.075 - k * 0.05, 0.142 - k * 0.004, 0, 0, sd * 0.3));
+      }
+      for (let k = 0; k < 6; k++) sequins.push(G.sph(0.01, -0.07 + k * 0.028, -0.13 + (k % 2) * 0.03, 0.16, 1, 1, 0.8, 8, 6));
+      part(bodyG, sequins, glow, 'ultraSequins');
+      // 5) 红纱长尾：背后两条渐变长纱，随速度飘
+      const rb = [];
+      for (const sd of [1, -1]) {
+        const pts = [
+          [sd * 0.12, 0.1, -0.14], [sd * 0.24, 0.02, -0.19], [sd * 0.34, -0.2, -0.22],
+          [sd * 0.40, -0.46, -0.22], [sd * 0.44, -0.72, -0.18], [sd * 0.39, -0.94, -0.1]
+        ];
+        const g = G.tube(pts, 0.05, 20, 8);
+        paintGrad(g, [0xffe6da, 0xff9a70, 0xe8484e, 0x8a1e2a], 0.12, -0.95);
+        rb.push(g);
+        const g2 = G.tube(pts.map(([x, y, z]) => [x + sd * 0.075, y - 0.02, z + 0.03]), 0.026, 16, 6);
+        paintGrad(g2, [0xfff2e6, 0xffc1a8, 0xc93842], 0.1, -0.95);
+        rb.push(g2);
+      }
+      const ribbon = mk(bodyG, mergeColored(rb), ribbonMat, 'ultraRibbon');
+      sway(ribbon, { rx: 0.08, fx: 1.9, phx: 0.45, rz: 0.045, fz: 1.55, phz: 0.15, steerZ: 0.12, steerY: 0.15, speedGain: 1.6, boostGain: 0.9 });
+      // 6) 星露微光
+      const motes = [];
+      for (let k = 0; k < 8; k++) {
+        const a = k * 0.785 + 0.9, r = 0.39 + (k % 2) * 0.06;
+        motes.push(BAKE(G.star(4, 0.024 + (k % 3) * 0.008, 0.008, 0.008), Math.sin(a) * r, 0.07 + (k % 4) * 0.13, -0.08 + Math.cos(a) * 0.16, 0, a, 0));
+      }
+      const moteG = grp(bodyG, 0, 0.08, 0, 0, 0, 0, 'ultraMotes');
+      part(moteG, motes, glow, 'ultraMoteStars');
+      sway(moteG, { rz: 0.08, fz: 0.85, phz: 0.3, dy: 0.03, fdy: 1.35, phdy: 0.5 });
+    }
     return {
       overrides: {
         torso: white, armUpper: coat, armFore: coat,

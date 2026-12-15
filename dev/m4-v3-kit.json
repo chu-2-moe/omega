@@ -1,0 +1,290 @@
+{
+  "_comment": "OMEGA v3.0「幻想狂想曲 / FANTASY RHAPSODY」命名与文案（导演 M4 稿）。traits/moves 以 id 为键并保留 id 字段，awaken 为 id → 觉醒台词；仅文案，不含数值。",
+  "version": "3.0",
+  "title": "幻想狂想曲 / FANTASY RHAPSODY",
+  "moveTip": "招式表：每一个动作，都是她性格的形状",
+  "traits": {
+    "tihu": {
+      "id": "tihu",
+      "name": "星芽稳落",
+      "en": "Sprout Landing",
+      "desc": "奶油星芽落地更稳，稳落加分更高"
+    },
+    "deepseek": {
+      "id": "deepseek",
+      "name": "鲸跃三段",
+      "en": "Whale Triple Leap",
+      "desc": "二段跳后再跳一次，还能展鳍滑翔"
+    },
+    "minimax-m4": {
+      "id": "minimax-m4",
+      "name": "导演的加长镜",
+      "en": "Director's Cut",
+      "desc": "觉醒星爆更久，也更容易喊开拍"
+    },
+    "minimax": {
+      "id": "minimax",
+      "name": "海螺回响",
+      "en": "Conch Echo",
+      "desc": "贴墙与倒悬骑行，回响得分更高"
+    },
+    "gemini": {
+      "id": "gemini",
+      "name": "猫猫平衡",
+      "en": "Cat Balance",
+      "desc": "转向更灵巧，滑翔像猫一样稳"
+    },
+    "chatgpt": {
+      "id": "chatgpt",
+      "name": "龙翼展空",
+      "en": "Dragon Wing",
+      "desc": "滑翔最强，还多一段龙翼跳跃"
+    },
+    "claude": {
+      "id": "claude",
+      "name": "雏菊祝福",
+      "en": "Daisy Blessing",
+      "desc": "连击像拿铁余温，留得更久"
+    },
+    "claude-fish": {
+      "id": "claude-fish",
+      "name": "鲸尾扫圈",
+      "en": "Whale Tail Sweep",
+      "desc": "甩开鲸尾，星圈判定范围更大"
+    },
+    "claude-opus": {
+      "id": "claude-opus",
+      "name": "花火觉醒",
+      "en": "Firework Awaken",
+      "desc": "觉醒门槛更低，星爆烧得更久"
+    },
+    "copilot": {
+      "id": "copilot",
+      "name": "回形针通行",
+      "en": "Clippy Pass",
+      "desc": "星门判定更宽容，擦边也算过"
+    },
+    "grok": {
+      "id": "grok",
+      "name": "恶魔花式",
+      "en": "Imp Air Trick",
+      "desc": "空中花式得分更高，越坏越赚"
+    },
+    "nvidia": {
+      "id": "nvidia",
+      "name": "CUDA 加速",
+      "en": "CUDA Overclock",
+      "desc": "星爆期间得分与能量双双超频"
+    },
+    "doubao": {
+      "id": "doubao",
+      "name": "干饭星屑",
+      "en": "Snack Time",
+      "desc": "星屑得分更高，饭碗永远不空"
+    },
+    "ernie": {
+      "id": "ernie",
+      "name": "落笔稳收",
+      "en": "Ink Landing",
+      "desc": "稳落基础加分更高，落笔有神"
+    },
+    "glm": {
+      "id": "glm",
+      "name": "狼耳踏壁",
+      "en": "Wolf Wall Run",
+      "desc": "狼耳贴墙倒悬，得分一路狂飙"
+    },
+    "kimi": {
+      "id": "kimi",
+      "name": "月光连奏",
+      "en": "Moonlight Combo",
+      "desc": "连击上限更高，旋律越叠越长"
+    },
+    "qwen": {
+      "id": "qwen",
+      "name": "折扇过门",
+      "en": "Fan Gate Pass",
+      "desc": "过门得分更高，折扇一挥满分"
+    },
+    "qwq": {
+      "id": "qwq",
+      "name": "推理花式",
+      "en": "Reasoned Trick",
+      "desc": "花式得分更高，每一步都有解"
+    },
+    "yuanbao": {
+      "id": "yuanbao",
+      "name": "招财进宝",
+      "en": "Fortune Boost",
+      "desc": "总得分更高，元宝越骑越多"
+    }
+  },
+  "moves": {
+    "spin": {
+      "id": "spin",
+      "name": "星旋",
+      "en": "Star Spin",
+      "tip": "空中转体一圈，星屑跟着旋开"
+    },
+    "flip": {
+      "id": "flip",
+      "name": "星翻",
+      "en": "Star Flip",
+      "tip": "车身翻转一周，天地跟着倒转"
+    },
+    "airFront": {
+      "id": "airFront",
+      "name": "前空翻",
+      "en": "Front Flip",
+      "tip": "向前翻卷，像把风甩在身后"
+    },
+    "airBack": {
+      "id": "airBack",
+      "name": "后空翻",
+      "en": "Back Flip",
+      "tip": "向后仰翻，星星从头顶掠过"
+    },
+    "twin": {
+      "id": "twin",
+      "name": "双花式",
+      "en": "Twin Trick",
+      "tip": "旋与翻同起，一腾双花"
+    },
+    "triple": {
+      "id": "triple",
+      "name": "三花式",
+      "en": "Triple Trick",
+      "tip": "三道星轨叠在一朵腾空里"
+    },
+    "quad": {
+      "id": "quad",
+      "name": "四花式",
+      "en": "Quad Trick",
+      "tip": "四重花式齐放，满天都是她"
+    },
+    "doubleJump": {
+      "id": "doubleJump",
+      "name": "二段跳",
+      "en": "Double Jump",
+      "tip": "空中再蹬一脚，踩着星屑上升"
+    },
+    "extraJump": {
+      "id": "extraJump",
+      "name": "三段跳",
+      "en": "Triple Jump",
+      "tip": "第三段腾空，只留给最贪心的人"
+    },
+    "superJump": {
+      "id": "superJump",
+      "name": "超级跳",
+      "en": "Super Jump",
+      "tip": "蓄满星力，一跃冲破云层"
+    },
+    "slam": {
+      "id": "slam",
+      "name": "星落猛击",
+      "en": "Star Slam",
+      "tip": "从高空直坠，把星星砸进路面"
+    },
+    "dash": {
+      "id": "dash",
+      "name": "星闪冲刺",
+      "en": "Star Dash",
+      "tip": "化作一道流星，瞬息掠过弯道"
+    },
+    "glide": {
+      "id": "glide",
+      "name": "星翼滑翔",
+      "en": "Star Wing Glide",
+      "tip": "张开星翼，把下坠变成滑行"
+    },
+    "wallRide": {
+      "id": "wallRide",
+      "name": "侧壁骑",
+      "en": "Wall Ride",
+      "tip": "贴上左弦右弦，墙也是路"
+    },
+    "ceilingRide": {
+      "id": "ceilingRide",
+      "name": "天顶骑",
+      "en": "Ceiling Ride",
+      "tip": "倒悬骑行，头顶是另一片星海"
+    },
+    "wallJump": {
+      "id": "wallJump",
+      "name": "蹬墙跳",
+      "en": "Wall Kick",
+      "tip": "借墙一蹬，换一条路继续飞"
+    },
+    "wallDance": {
+      "id": "wallDance",
+      "name": "墙舞",
+      "en": "Wall Dance",
+      "tip": "在墙上转圈，裙摆扫出星弧"
+    },
+    "wheelie": {
+      "id": "wheelie",
+      "name": "翘头",
+      "en": "Wheelie",
+      "tip": "单轮前行，假装自己不会倒"
+    },
+    "superman": {
+      "id": "superman",
+      "name": "超人飞行",
+      "en": "Superman",
+      "tip": "身体放平，像被风托着飞"
+    },
+    "signature": {
+      "id": "signature",
+      "name": "招牌动作",
+      "en": "Signature Move",
+      "tip": "每位骑手独有，只属于她的那一招"
+    },
+    "starBurst": {
+      "id": "starBurst",
+      "name": "星爆",
+      "en": "Star Burst",
+      "tip": "点按即燃，整条路为你点亮"
+    },
+    "awaken": {
+      "id": "awaken",
+      "name": "幻想觉醒",
+      "en": "Fantasy Awaken",
+      "tip": "能量满溢，全屏都是她的觉醒"
+    },
+    "cleanLand": {
+      "id": "cleanLand",
+      "name": "稳落",
+      "en": "Clean Landing",
+      "tip": "车身归正落地，奖励一圈星环"
+    },
+    "invertedLand": {
+      "id": "invertedLand",
+      "name": "倒悬落地",
+      "en": "Inverted Landing",
+      "tip": "从天花板翻转落地，额外加分"
+    }
+  },
+  "awaken": {
+    "tihu": "抓紧围巾，我们把星星骑回家",
+    "deepseek": "深呼吸——这次要跃得更高",
+    "minimax-m4": "场记板落下，全场看我开拍",
+    "minimax": "听，海螺把整片星海吹响了",
+    "gemini": "尾巴借你平衡，放心往上跳",
+    "chatgpt": "展开龙翼，我带你越过云层",
+    "claude": "这杯拿铁，我端到了最后一圈",
+    "claude-fish": "工牌先收好，这一跃不摸鱼",
+    "claude-opus": "小黄牌收起来——现在听我的",
+    "copilot": "行程已排好，接下来全速前进",
+    "grok": "别眨眼，好戏这才刚开始",
+    "nvidia": "全核点亮，这帧率我说了算",
+    "doubao": "吃饱了才有力气，再来一大碗",
+    "ernie": "落笔不悔，这一程我陪你写完",
+    "glm": "狼耳竖起来了，跟我冲破风",
+    "kimi": "月光起拍，全场随我指挥",
+    "qwen": "折扇一开，万里星河入画",
+    "qwq": "答案我想通了，就是再翻一圈",
+    "yuanbao": "元宝都给你，把好运骑回家"
+  },
+  "director": "花样不是按键堆砌，而是让每个动作都像她性格的一部分：猫猫的滑翔要稳，龙翼要多飞一段，鲸尾要扫得更开。星爆是她的觉醒瞬间，能量满溢的那一刻，整片星海都替她亮起，握稳车把就好。\n—— 导演 M4"
+}

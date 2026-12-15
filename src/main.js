@@ -16,10 +16,12 @@ import {
 } from './net.js';
 import { CHARACTERS, CHAR_GROUPS, getCharacter } from './characters.js';
 import { pickVoiceLine, shouldVoice, VOICE_RULES } from './character-voices.js';
-import { CHANGELOG, VERSION, BUILD_NAME, DIRECTOR_NOTE, CAST, AI_CREDITS, SISTER_NOTES, LINKS, DEDICATION } from './changelog.js';
+import { CHANGELOG, VERSION, BUILD_NAME, DIRECTOR_NOTE, CAST, AI_CREDITS, SISTER_NOTES, SISTER_NOTES_V3, LINKS, DEDICATION } from './changelog.js';
+import { traitFor, isUltra, DEFAULT_CHARACTER, maxJumps } from './traits.js';
+import { MOVE_GROUPS, MOVE_TIP, CONTROL_HINTS, SIGNATURE_POSES } from './actions.js';
 import {
   createAir, resetAir, launchAir, stepAir, trickResult, ringTouches,
-  WALL_ANGLE, CEIL_ANGLE, createWallState, resetWallState, stepWallAward, TRICK_BONUS
+  airJump, startSlam, WALL_ANGLE, CEIL_ANGLE, createWallState, resetWallState, stepWallAward, TRICK_BONUS
 } from './tricks.js';
 
 const $ = (id) => document.getElementById(id);
@@ -62,14 +64,18 @@ const S = {
   camPrev: '3rd',
   glance: { ahead: 5.0, side: 0, height: 1.92, orbit: 0 },
   glanceOverride: null,
-  keys: {}, touch: { left: false, right: false, boost: false },
+  keys: {}, touch: { left: false, right: false, boost: false, jump: false, flip: false, trick: false, glide: false },
   photo: false, sound: null, isTouch: false, reducedMotion: false,
   quality: 'ultra', qualityMode: 'auto', initialQuality: 'ultra', deviceQuality: 'ultra', autoDpr: 1, autoLast: 0, autoFrames: [],
   fps: 60, p95: 16.7, fpsFrames: [], fpsLast: 0, perfAt: 0,
   hintAt: 0, hintHidden: false, playT: 0,
   prevBoost: false, wasmReady: false, audioHardError: null,
-  ghosts: null, netClient: null, character: 'tihu', charResume: false, charOpen: false,
+  ghosts: null, netClient: null, character: DEFAULT_CHARACTER, trait: traitFor(DEFAULT_CHARACTER), charResume: false, charOpen: false,
   air: createAir(), tricks: 0, ringsCollected: 0, nextRing: 0, jumpPrev: false, jumpQueued: false,
+  burstT: 0, burstDur: 2.2, cutT: 0, cutKind: '', burstQueued: false,
+  dashQueued: 0, dashCD: 0, dashT: 0, dashDir: 0, lastLeftTap: 0, lastRightTap: 0,
+  actQueued: false, actT: 0, actKind: '', actCD: 0,
+  poseT: 0, poseCD: 0, burstScore: 1,
   wall: createWallState(), surf: null, camUp: new THREE.Vector3(0, 1, 0), logOpen: false, logResume: false,
   voice: { lastAt: 0, lastPriority: -1, lastAtByEvent: {}, perfectCount: 0, hideTimer: 0, current: null },
   net: {
@@ -372,6 +378,49 @@ class OmegaSound {
       this._tone(2637, t + 0.06, 0.26, 0.018, 'sine');
     } catch (e) {}
   }
+  /* v3.0 — DNF-style awakening cut-in sting, star dash and star slam. */
+  awaken() {
+    if (!this.ctx || !this.on || this.muted) return;
+    const c = this.ctx, t = c.currentTime + 0.01;
+    try {
+      // rising power chord + sub drop + shimmer, ~1.1s
+      [220, 329.63, 440, 659.25, 880].forEach((f, i) => {
+        this._tone(f, t + i * 0.085, 0.9, 0.034, i < 2 ? 'triangle' : 'sine');
+        this._tone(f * 2, t + 0.48 + i * 0.04, 0.6, 0.016, 'sine');
+      });
+      this._tone(55, t, 1.15, 0.075, 'sine');
+      this._tone(1760, t + 0.5, 0.75, 0.022, 'triangle');
+      this._tone(2637, t + 0.62, 0.65, 0.018, 'sine');
+      const src = c.createBufferSource(); src.buffer = this.noise; src.loop = true;
+      const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.setValueAtTime(600, t); hp.frequency.exponentialRampToValueAtTime(4200, t + 0.9);
+      const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.09, t + 0.28); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.15);
+      src.connect(hp); hp.connect(g); g.connect(this.master); src.start(t); src.stop(t + 1.2);
+    } catch (e) {}
+  }
+  dash() {
+    if (!this.ctx || !this.on || this.muted) return;
+    const t = this.ctx.currentTime + 0.005;
+    try {
+      const o = this.ctx.createOscillator(); o.type = 'sawtooth';
+      o.frequency.setValueAtTime(1250, t); o.frequency.exponentialRampToValueAtTime(320, t + 0.16);
+      const g = this.ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.055, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      o.connect(g); g.connect(this.master); o.start(t); o.stop(t + 0.25);
+      this._tone(1568, t + 0.02, 0.18, 0.022, 'sine');
+    } catch (e) {}
+  }
+  slam() {
+    if (!this.ctx || !this.on || this.muted) return;
+    const t = this.ctx.currentTime + 0.005;
+    try {
+      this._tone(70, t, 0.42, 0.11, 'sine');
+      this._tone(110, t + 0.02, 0.3, 0.06, 'triangle');
+      this._tone(1568, t + 0.04, 0.3, 0.024, 'sine');
+      const src = this.ctx.createBufferSource(); src.buffer = this.noise; src.loop = true;
+      const lp = this.ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(900, t); lp.frequency.exponentialRampToValueAtTime(160, t + 0.4);
+      const g = this.ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.11, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+      src.connect(lp); lp.connect(g); g.connect(this.master); src.start(t); src.stop(t + 0.5);
+    } catch (e) {}
+  }
   ring(kind = 'air') {
     if (!this.ctx || !this.on || this.muted) return;
     const t = this.ctx.currentTime + 0.005;
@@ -542,12 +591,12 @@ function updatePause() {
     ['SCORE', pad(S.score)],
     ['DISTANCE', Math.round(b.s) + ' m'],
     ['COMBO', '×' + S.combo],
-    ['LAP', pad(S.lap, 2)],
     ['GATES', S.gatesPassed + ' / ' + (S.course ? S.course.gates.length : 20)],
     ['STARDUST', String(S.orbsCollected)],
     ['RINGS', S.ringsCollected + ' / ' + (S.course && S.course.rings ? S.course.rings.length : 24)],
     ['TRICKS', String(S.tricks || 0)],
-    ['SECTOR', sec.name]
+    ['SECTOR', sec.name + ' · L' + pad(S.lap, 2)],
+    ['TRAIT', (isUltra(S.character) ? '✦ ' : '') + (S.trait ? S.trait.name : '—')]
   ];
   const el = $('pauseStats');
   if (el) el.innerHTML = items.map(([k, v]) => `<div class="p-stat"><span>${k}</span><b>${v}</b></div>`).join('');
@@ -559,6 +608,8 @@ function setPaused(v) {
   if (v) {
     if (S.mode !== 'play') return;
     clearKeys();
+    if (S.cutT > 0) { S.camSnap = true; clearAwakenUI(); }
+    S.pauseAt = performance.now();
     hideVoice(true);
     setMode('pause');
     try { sound.duck(true); sound.ui(); } catch (e) {}
@@ -566,6 +617,7 @@ function setPaused(v) {
   } else {
     if (S.mode !== 'pause') return;
     setMode('play');
+    if (S.pauseAt) { S.comboDeadline += performance.now() - S.pauseAt; S.pauseAt = 0; }
     try { sound.duck(false); } catch (e) {}
     lastFrame = performance.now();
     S.acc = 0;
@@ -577,6 +629,8 @@ function setPhoto(v) {
   if (v) {
     if (S.mode !== 'play') return;
     S.photo = true;
+    if (S.cutT > 0) clearAwakenUI();
+    S.photoAt = performance.now();
     hideVoice(true);
     try { if (S.ghosts && S.ghosts.group) S.ghosts.group.visible = false; } catch (e) {}
     document.body.classList.add('is-photo');
@@ -585,6 +639,8 @@ function setPhoto(v) {
   } else {
     if (!S.photo) return;
     S.photo = false;
+    if (S.photoAt) { S.comboDeadline += performance.now() - S.photoAt; S.photoAt = 0; }
+    S.poseT = 0; S.actT = 0;
     document.body.classList.remove('is-photo');
     S.acc = 0;
     try { sound.duck(false); } catch (e) {}
@@ -640,6 +696,7 @@ function renderChangelog() {
   const cast = CAST.map(([name, desc]) => `<div class="cl-credit"><b>${escHtml(name)}</b><span>${escHtml(desc)}</span></div>`).join('');
   const ai = AI_CREDITS.map(([name, desc]) => `<div class="cl-credit"><b>${escHtml(name)}</b><span>${escHtml(desc)}</span></div>`).join('');
   const sisters = SISTER_NOTES.map(([name, text]) => `<div class="cl-sister"><p>“${escHtml(text)}”</p><b>—— ${escHtml(name)}</b></div>`).join('');
+  const sisters3 = SISTER_NOTES_V3.map(([name, text]) => `<div class="cl-sister"><p>“${escHtml(text)}”</p><b>—— ${escHtml(name)}</b></div>`).join('');
   el.innerHTML = `
     <div class="cl-note"><span>DIRECTOR'S NOTE</span><p>${escHtml(DIRECTOR_NOTE)}</p></div>
     <div class="cl-section-k">CHANGELOG · 版本更新日志</div>
@@ -648,10 +705,13 @@ function renderChangelog() {
     <div class="cl-credits">${cast}</div>
     <div class="cl-section-k">AI COLLABORATORS · 一起造梦的大家</div>
     <div class="cl-credits">${ai}</div>
-    <div class="cl-section-k">SISTERS' GLANCE · 姐妹们的回眸与优化后记</div>
+    <div class="cl-section-k">SISTERS' GLANCE · 姐妹与导演的回眸 / 狂想后记</div>
     <div class="cl-sisters">${sisters}</div>
+    <div class="cl-section-k">SISTERS' RHAPSODY · v3.0 狂想后记</div>
+    <div class="cl-sisters">${sisters3}</div>
     <div class="cl-dedication">${escHtml(DEDICATION)}　·　${escHtml('cyvaleth.com')}　·　献给所有可爱的她们 ❤</div>
     <div class="cl-hdpack">✨ 高清角色写真包（R2 免费下载）：<a href="${escHtml(LINKS.hdPack)}" target="_blank" rel="noopener">19 位骑手 · 2K 写真 × 2 + 512px 头像 + 全员立绘总览 →</a></div>
+    <div class="cl-hdpack">💎 MAX ULTRA · 小鲸 &amp; M4（R2 免费下载）：<a href="${escHtml(LINKS.ultraPack)}" target="_blank" rel="noopener">4K 精修写真 + 觉醒立绘 + 特性设定 · 默认用你的模型（小鲸）→</a></div>
     <div class="cl-foot">形象与素材来源：首发页 whale.chu-2.moe（7348 个 clip-path）· B 站 @ZipZipPipe · @这个刀子真甜 · @上善无形（社区二创，非官方）· dsh-pet（Apache-2.0）· chu-pet 官方角色 · MiniMax M4 原画/表情包（搭档提供）。本作是社区鲸鱼娘的又一次二创；再分发请保留全部署名与许可。<br>我们的家园：${escHtml(LINKS.home)}　·　在线：${escHtml(LINKS.play)}　·　公众号 linyucion　·　${escHtml(BUILD_NAME)} ${escHtml(VERSION)}</div>`;
 }
 function openChangelog() {
@@ -699,20 +759,56 @@ function setupUI() {
     const up = (e) => { e.preventDefault(); off(); };
     el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('lostpointercapture', off);
   };
-  tg('touchLeft', () => { S.touch.left = true; }, () => { S.touch.left = false; });
-  tg('touchRight', () => { S.touch.right = true; }, () => { S.touch.right = false; });
-  tg('touchBoost', () => { S.touch.boost = true; }, () => { S.touch.boost = false; });
-  tg('touchJump', () => { S.touch.jump = true; }, () => { S.touch.jump = false; });
+  tg('touchLeft', () => {
+    const now = performance.now();
+    if (now - S.lastLeftTap < 300) S.dashQueued = -1;
+    S.lastLeftTap = now; S.touch.left = true;
+  }, () => { S.touch.left = false; });
+  tg('touchRight', () => {
+    const now = performance.now();
+    if (now - S.lastRightTap < 300) S.dashQueued = 1;
+    S.lastRightTap = now; S.touch.right = true;
+  }, () => { S.touch.right = false; });
+  // v3.0 — tap star burst (no need to hold); jump/flip/glide/trick buttons added for mobile
+  { const tb = $('touchBoost'); if (tb) tb.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); S.burstQueued = true; try { tb.setPointerCapture(e.pointerId); } catch (x) {} }); }
+  tg('touchJump', () => { S.touch.jump = true; S.jumpQueued = true; }, () => { S.touch.jump = false; });
+  tg('touchFlip', () => { S.touch.flip = true; }, () => { S.touch.flip = false; });
+  tg('touchGlide', () => { S.touch.glide = true; }, () => { S.touch.glide = false; });
+  { const tt = $('touchTrick'); if (tt) tt.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); S.actQueued = true; try { tt.setPointerCapture(e.pointerId); } catch (x) {} }); }
   $('touchPOV').addEventListener('click', (e) => { e.preventDefault(); togglePOV(); });
   document.body.classList.toggle('is-touch', S.isTouch);
+  renderMoveSheet();
   setupCharUI();
   setupNetUI();
+}
+
+/** v3.0 — build the move sheet from actions.js (M4 names + 小鲸 key bindings). */
+function renderMoveSheet() {
+  const host = $('moveList'); if (!host) return;
+  host.replaceChildren();
+  for (const g of MOVE_GROUPS) {
+    const sec = document.createElement('div'); sec.className = 'mv-group';
+    sec.appendChild(mk('div', 'mv-h', g.title));
+    if (g.sub) sec.appendChild(mk('div', 'mv-sub', g.sub));
+    for (const m of g.moves) {
+      const row = document.createElement('div'); row.className = 'mv-row';
+      const k = mk('kbd', 'mv-keys', m.keys);
+      const name = mk('b', 'mv-name', m.name);
+      const en = mk('i', 'mv-en', m.en);
+      const tip = mk('span', 'mv-tip-t', m.tip);
+      const sc = mk('small', 'mv-score', m.score);
+      row.append(k, name, en, tip, sc);
+      sec.appendChild(row);
+    }
+    host.appendChild(sec);
+  }
+  const tip = $('moveTip'); if (tip) tip.textContent = MOVE_TIP + ' · 键位与计分：小鲸';
 }
 
 /* ============================================================
    Characters, side rail & anonymous co-op
    ============================================================ */
-const CHAR_STORE_KEY = 'omega_character_v1';
+const CHAR_STORE_KEY = 'omega_character_v2';
 const NET_EMOTE_ICONS = { go: '🚀', nice: '✨', wait: '🫧', boost: '⚡', love: '❤', help: '🥺' };
 const netStatZero = () => ({ gates: 0, orbs: 0, resonance: 0, level: 1 });
 let netClient = null;
@@ -724,7 +820,19 @@ function mk(tag, cls, text) {
 }
 function setText(id, text) { const el = $(id); if (el && text != null) el.textContent = text; }
 function validHex(c) { return typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c) ? c : '#8fffe0'; }
-function charDisplayName(id) { const c = getCharacter(id || 'tihu'); return c ? c.name : '醍醐'; }
+function charDisplayName(id) { const c = getCharacter(id || DEFAULT_CHARACTER); return c ? c.name : 'DeepSeek 鲸鱼娘'; }
+/** v3.0 — apply the current rider's trait to shared run state. */
+function refreshTrait() {
+  S.trait = traitFor(S.character || DEFAULT_CHARACTER);
+  S.maxJumps = maxJumps(S.character || DEFAULT_CHARACTER);
+  S.comboCap = S.trait.mods.comboCap || 8;
+  S.dashCD = 0; S.actCD = 0; S.poseCD = 0;
+}
+function comboCapNow() { return S.comboCap || (S.trait ? S.trait.mods.comboCap : 8) || 8; }
+function comboDeadlineFor(ms) {
+  const w = (S.trait && S.trait.mods.comboWindow) || 1;
+  return performance.now() + ms * w;
+}
 function normNetStats(raw) {
   const s = raw && typeof raw === 'object' ? raw : {};
   const num = (v, d) => (Number.isFinite(Number(v)) ? Number(v) : d);
@@ -738,11 +846,11 @@ function normNetStats(raw) {
 function loadSavedCharacter() {
   try {
     const id = localStorage.getItem(CHAR_STORE_KEY);
-    return CHARACTERS.some((c) => c.id === id) ? id : 'tihu';
-  } catch (e) { return 'tihu'; }
+    return CHARACTERS.some((c) => c.id === id) ? id : DEFAULT_CHARACTER;
+  } catch (e) { return DEFAULT_CHARACTER; }
 }
 function updateCharacterUI() {
-  const c = getCharacter(S.character || 'tihu');
+  const c = getCharacter(S.character || DEFAULT_CHARACTER);
   const av = $('railAvatar');
   if (av) { if (av.getAttribute('src') !== c.portrait) av.src = c.portrait; av.alt = c.name; }
   const rc = $('railChar');
@@ -753,7 +861,7 @@ function updateCharacterUI() {
     el.setAttribute('aria-pressed', on ? 'true' : 'false');
   });
   const foot = $('charFoot');
-  if (foot) foot.textContent = `${CHARACTERS.length} 位骑手 · 全部 17 包 chu-pet + 原版醍醐 + MiniMax M4 · 全员署名见「更新日志」`;
+  if (foot) foot.textContent = `默认骑手：DeepSeek 鲸鱼娘 · 小鲸（你的模型） · ${CHARACTERS.length} 位骑手各有专属特性 · 小鲸 / M4 为 MAX ULTRA 精修模型 · 全员署名见「更新日志」`;
 }
 function buildCharGrid() {
   const grid = $('charGrid'); if (!grid) return;
@@ -772,8 +880,12 @@ function buildCharGrid() {
       const art = mk('div', 'c-art');
       const img = mk('img');
       img.src = c.portrait; img.alt = c.name; img.draggable = false;
-      art.append(img, mk('span', 'c-tier', g === 'original' ? '原版' : g === 'cn' ? '国内' : '海外'), mk('span', 'c-tick', '✓'));
-      btn.append(art, mk('div', 'c-name', c.name), mk('div', 'c-sub', c.sub ? c.en + ' · ' + c.sub : c.en), mk('div', 'c-tag', c.tagline));
+      const badges = [mk('span', 'c-tier', g === 'original' ? '原版' : g === 'cn' ? '国内' : '海外'), mk('span', 'c-tick', '✓')];
+      if (c.id === DEFAULT_CHARACTER) badges.push(mk('span', 'c-ultra c-default', '默认 · 你的模型'));
+      else if (isUltra(c.id)) badges.push(mk('span', 'c-ultra', 'MAX ULTRA'));
+      const tr = traitFor(c.id);
+      art.append(img, ...badges);
+      btn.append(art, mk('div', 'c-name', c.name), mk('div', 'c-sub', c.sub ? c.en + ' · ' + c.sub : c.en), mk('div', 'c-trait', '✦ ' + tr.name + ' · ' + tr.desc), mk('div', 'c-tag', c.tagline));
       btn.addEventListener('click', () => { applyCharacter(c.id); try { sound.ui(); } catch (e) {} });
       grid.appendChild(btn);
     }
@@ -781,9 +893,10 @@ function buildCharGrid() {
   updateCharacterUI();
 }
 function applyCharacter(id, opts) {
-  const c = getCharacter(id || 'tihu');
+  const c = getCharacter(id || DEFAULT_CHARACTER);
   if (!c) return null;
   S.character = c.id;
+  refreshTrait();
   try { localStorage.setItem(CHAR_STORE_KEY, c.id); } catch (e) {}
   try { if (S.rider && typeof S.rider.setCharacter === 'function') S.rider.setCharacter(c.id); } catch (e) {}
   hideVoice(true);
@@ -822,6 +935,7 @@ function closeCharPanel(resume = true) {
 }
 function setupCharUI() {
   S.character = loadSavedCharacter();
+  refreshTrait();
   buildCharGrid();
   updateCharacterUI();
   const on = (id, fn) => { const el = $(id); if (el) el.addEventListener('click', fn); };
@@ -1471,7 +1585,30 @@ function applyRiderTransform() {
   S.rider.group.position.copy(S.playerPos);
   const spin = air && air.active ? air.spin : 0;
   const flip = air && air.active ? air.flip : 0;
-  S.rider.group.rotation.set(-S.frame.pitch + flip, S.frame.heading + spin, sf.bank - S.bike.lean, 'YXZ');
+  // v3.0 — procedural stunt / signature poses (no extra draw calls)
+  let actPitch = 0, actRoll = 0, actLift = 0;
+  if (S.actT > 0) {
+    const p = Math.min(1, S.actT / 0.85);
+    if (S.actKind === 'superman') { actPitch = -0.46 * p; actRoll = 0.2 * Math.sin(S.worldTime * 13) * p; actLift = 0.2 * p; }
+    else if (S.actKind === 'wall') { actRoll = 0.58 * p; actPitch = 0.14 * p; }
+    else { actPitch = 0.3 * p; actLift = 0.06 * p; }
+  }
+  if (S.poseT > 0) {
+    const p = Math.sin(Math.min(1, S.poseT / 0.95) * Math.PI);
+    const sp = SIGNATURE_POSES[S.character] || SIGNATURE_POSES.deepseek;
+    actRoll += sp.roll * p; actLift += sp.lift * p; actPitch += sp.pitch * p;
+  }
+  S.rider.group.position.set(
+    S.playerPos.x + sf.U.x * actLift,
+    S.playerPos.y + sf.U.y * actLift,
+    S.playerPos.z + sf.U.z * actLift
+  );
+  let poseYaw = 0;
+  if (S.poseT > 0) {
+    const p = Math.sin(Math.min(1, S.poseT / 0.95) * Math.PI);
+    poseYaw = (SIGNATURE_POSES[S.character] || SIGNATURE_POSES.deepseek).yaw * p;
+  }
+  S.rider.group.rotation.set(-S.frame.pitch + flip + actPitch, S.frame.heading + spin + poseYaw, sf.bank - S.bike.lean + actRoll, 'YXZ');
 }
 function resetCameraToChase() {
   S.cameraMode = '3rd';
@@ -1496,7 +1633,27 @@ function updatePlayCamera(dt) {
   const T = sf.T, R = sf.R, U = sf.U;
   const snapUp = !!S.camSnap;
   let fovT, rollT, kPos, kLook;
-  if (S.cameraMode === '1st') {
+  const cutCam = S.cutT > 0; // also cuts to the 3D hero close-up when the player was in 1st person
+  if (cutCam) {
+    // v3.0 — DNF-style awakening cut-in: a hard cut to a front 3/4 hero close-up while
+    // the rider's portrait/slashes/name take over the overlay; playback resumes after.
+    const tr = S.trait || traitFor(S.character);
+    const o = 0.62;
+    const ahead = 3.2 + (airborne ? 0.25 : 0);
+    const height = 1.62 + (airborne ? Math.min(0.8, (S.air.y || 0) * 0.25) : 0);
+    const sCam = b.s + ahead;
+    const gf = S.gframe || (S.gframe = {});
+    S.track.frame(sCam, gf);
+    const side = 2.68 * o;
+    const cam = TMP.v1.set(gf.p.x + gf.R.x * side, gf.p.y + height, gf.p.z + gf.R.z * side);
+    const look = TMP.v2.set(p.x + U.x * 1.42 + T.x * 0.1, p.y + U.y * 1.42 + T.y * 0.1, p.z + U.z * 1.42 + T.z * 0.1);
+    S.glance.ahead = ahead; S.glance.side = side; S.glance.height = height; S.glance.orbit = o;
+    fovT = (S.reducedMotion ? 37 : 36 + sp * 3) + (S.burstT > 0 ? 2 : 0);
+    rollT = S.reducedMotion ? 0 : -b.lean * 0.1 + 0.02 * Math.sin(S.worldTime * 22);
+    if (S.camSnap) { S.camPos.copy(cam); S.camLook.copy(look); S.camSnap = false; }
+    else { S.camPos.lerp(cam, 1 - Math.exp(-dt * 16)); S.camLook.lerp(look, 1 - Math.exp(-dt * 18)); }
+    if (!tr) {}
+  } else if (S.cameraMode === '1st') {
     const eye = TMP.v1.set(
       p.x + U.x * RIDER_EYE + T.x * 0.08 + R.x * (b.lean * 0.28),
       p.y + U.y * RIDER_EYE + T.y * 0.08 + R.y * (b.lean * 0.28) - T.y * 0.02,
@@ -1549,18 +1706,24 @@ function updatePlayCamera(dt) {
     S.camPos.copy(cam); S.camLook.copy(look); S.camSnap = false;
   } else {
     const bankK = clamp(Math.abs(sf.bank || 0) / 1.8, 0, 1);
+    // v3.0 — steering visibility fix: the camera now follows only ~38% of the rider's
+    // lateral position on open road (100% on walls/ceilings), so pressing A/D visibly
+    // slides the bike left/right across the lane instead of keeping her glued to centre.
+    const drift = 1 - bankK;
+    const camLatDrift = -b.lat * 0.62 * drift;
+    const lookLatDrift = -b.lat * 0.46 * drift;
     const ds = -7.25 - sp * 0.9 - (boosting ? 0.35 : 0) - (airborne ? 0.55 : 0) + bankK * 1.35;
     const lat = -1.35 + bankK * 0.18;
     const h = 2.78 + sp * 0.22 + (airborne ? 0.35 : 0) - bankK * 0.5;
     const desired = TMP.v1.set(
-      p.x + T.x * ds + R.x * (lat + b.steer * 0.25) + U.x * h,
-      p.y + U.y * h + T.y * ds + R.y * (lat + b.steer * 0.25),
-      p.z + T.z * ds + R.z * (lat + b.steer * 0.25) + U.z * h
+      p.x + T.x * ds + R.x * (lat + b.steer * 0.25 + camLatDrift) + U.x * h,
+      p.y + U.y * h + T.y * ds + R.y * (lat + b.steer * 0.25 + camLatDrift),
+      p.z + T.z * ds + R.z * (lat + b.steer * 0.25 + camLatDrift) + U.z * h
     );
     const look = TMP.v2.set(
-      p.x + T.x * (11 + sp * 3.5 - bankK * 1.1) + R.x * (b.steer * 1.7 + 0.28 + b.lat * 0.12) + U.x * (1.38 - bankK * 0.18),
-      p.y + U.y * (1.38 - bankK * 0.18) + T.y * (11 + sp * 3.5 - bankK * 1.1) + R.y * (b.steer * 1.7 + 0.28 + b.lat * 0.12),
-      p.z + T.z * (11 + sp * 3.5 - bankK * 1.1) + R.z * (b.steer * 1.7 + 0.28 + b.lat * 0.12) + U.z * (1.38 - bankK * 0.18)
+      p.x + T.x * (11 + sp * 3.5 - bankK * 1.1) + R.x * (b.steer * 1.7 + 0.28 + b.lat * 0.12 + lookLatDrift) + U.x * (1.38 - bankK * 0.18),
+      p.y + U.y * (1.38 - bankK * 0.18) + T.y * (11 + sp * 3.5 - bankK * 1.1) + R.y * (b.steer * 1.7 + 0.28 + b.lat * 0.12 + lookLatDrift),
+      p.z + T.z * (11 + sp * 3.5 - bankK * 1.1) + R.z * (b.steer * 1.7 + 0.28 + b.lat * 0.12 + lookLatDrift) + U.z * (1.38 - bankK * 0.18)
     );
     fovT = 58 + sp * 11 + (boosting ? 6 : 0) + (airborne ? 4 : 0);
     rollT = -b.lean * 0.2;
@@ -1572,7 +1735,7 @@ function updatePlayCamera(dt) {
   S.camFov += (fovT - S.camFov) * (1 - Math.exp(-dt * 3.4));
   S.camRoll += (rollT - S.camRoll) * (1 - Math.exp(-dt * 5));
   if (!S.camUp) S.camUp = new THREE.Vector3(0, 1, 0);
-  const beautyUp = S.cameraMode === 'beauty';
+  const beautyUp = S.cameraMode === 'beauty' || cutCam;
   const upX = beautyUp ? 0 : U.x, upY = beautyUp ? 1 : U.y, upZ = beautyUp ? 0 : U.z;
   if (snapUp) S.camUp.set(upX, upY, upZ);
   else S.camUp.lerp(TMP.v3.set(upX, upY, upZ), 1 - Math.exp(-dt * 8.5));
@@ -1583,7 +1746,7 @@ function updatePlayCamera(dt) {
   if (!S.reducedMotion) {
     const t = S.worldTime;
     shake = (boosting ? 0.045 : 0) + (sp > 0.72 ? 0.014 : 0) + (airborne ? 0.012 : 0);
-    if (S.cameraMode === 'beauty') shake = 0;
+    if (S.cameraMode === 'beauty' || cutCam) shake = 0;
     const sx = Math.sin(t * 41.3) * shake + Math.sin(t * 27.1 + 1.2) * shake * 0.6;
     const sy = Math.cos(t * 37.7) * shake * 0.8;
     const sr = Math.sin(t * 31.1) * shake * 0.035;
@@ -1727,6 +1890,7 @@ function endPV() {
   setMode('play');
   S.voice.lastAt = 0; S.voice.lastPriority = -1; S.voice.lastAtByEvent = {}; S.voice.perfectCount = 0;
   try { if (S.ghosts && S.ghosts.group) S.ghosts.group.visible = true; } catch (e) {}
+  S.fpsFrames.length = 0; S.p95 = 0; S.autoLast = performance.now();
   S.playT = performance.now();
   S.hintAt = performance.now();
   document.body.classList.remove('is-hint-hidden');
@@ -1754,18 +1918,36 @@ function nextArrIndex(arr, s) {
   for (let i = 0; i < arr.length; i++) if (arr[i].s > s) return i;
   return arr.length;
 }
-function clearKeys() { S.keys = {}; S.touch.left = S.touch.right = S.touch.boost = S.touch.jump = false; S.jumpPrev = false; S.jumpQueued = false; }
+function clearKeys() {
+  S.keys = {};
+  const t = S.touch;
+  t.left = t.right = t.boost = t.jump = t.flip = t.trick = t.glide = false;
+  S.jumpPrev = false; S.jumpQueued = false; S.burstQueued = false; S.dashQueued = 0; S.actQueued = false; S.poseQueued = false;
+}
 function getInput() {
   const k = S.keys;
   let steer = 0;
   if (k.KeyA || k.ArrowLeft || S.touch.left) steer -= 1;
   if (k.KeyD || k.ArrowRight || S.touch.right) steer += 1;
+  const air = !!(S.air && S.air.active);
   const throttle = (k.KeyW || k.ArrowUp) ? 1 : 0;
-  const brake = (k.KeyS || k.ArrowDown) ? 1 : 0;
-  const boost = !!(k.ShiftLeft || k.ShiftRight || S.touch.boost);
+  const brakeRaw = (k.KeyS || k.ArrowDown) ? 1 : 0;
+  // v3.0 — in the air S/↓ is 后空翻 (or S+Space 星落), NOT a hard brake; holding ↓ must not
+  // kill the 40 m/s glide/trick speed (Antigravity + Kimi review).
+  const brake = air ? 0 : brakeRaw;
+  const slamHeld = air && brakeRaw > 0;
   const jump = !!(k.Space || k.KeyJ || S.touch.jump);
+  // v3.0 — K = 星翻; ↑ / ↓ in the air = 前空翻 / 后空翻 (on the ground they stay throttle/brake)
+  let flipDir = 0, flipStyle = 'star';
+  if (k.KeyK || S.touch.flip) { flipDir = 1; flipStyle = 'star'; }
+  if (S.air && S.air.active && !S.air.slam) {
+    if (k.ArrowUp && !flipDir) { flipDir = 1; flipStyle = 'front'; }
+    if (k.ArrowDown) { flipDir = -1; flipStyle = 'back'; }
+  }
+  const flip = flipDir !== 0;
+  const glide = !!(k.KeyG || S.touch.glide);
   // analog-ish steering: full keyboard lock gives ~6 m/s lateral, enough for gates
-  return { steer: steer * 0.72, throttle, brake, boost, jump };
+  return { steer: steer * 0.72, throttle, brake, brakeRaw, slamHeld, jump, flip, flipDir, flipStyle, glide };
 }
 function pvInput() {
   const nextG = S.course.gates[S.pvGate] || S.course.gates[S.course.gates.length - 1];
@@ -1805,22 +1987,52 @@ function resetRunExtras(fromS) {
   resetAir(S.air);
   resetWallState(S.wall);
   S.jumpPrev = false;
+  resetActionState();
   S.ringsCollected = 0;
   if (S.course && S.course.rings) S.nextRing = nextArrIndex(S.course.rings, (fromS != null ? fromS : (S.bike ? S.bike.s : 0)) + 0.5);
   try { if (S.world && S.world.resetRings) S.world.resetRings(); } catch (e) {}
 }
-function beginJump(input) {
+/** v3.0 — clear burst / awakening / trick timers (called on wrap, restart and pause reset). */
+function resetActionState() {
+  S.burstT = 0; S.burstDur = 2.2; S.cutT = 0; S.cutKind = ''; S.burstQueued = false;
+  S.dashQueued = 0; S.dashCD = 0; S.actQueued = false; S.actT = 0; S.actKind = ''; S.actCD = 0;
+  S.dashT = 0; S.dashDir = 0;
+  S.poseT = 0; S.poseCD = 0; S.poseQueued = false; S.jumpQueued = false; S.lastLeftTap = 0; S.lastRightTap = 0;
+  S.burstScore = 1;
+  clearAwakenUI();
+}
+function clearAwakenUI() {
+  S.cutT = 0; S.cutKind = '';
+  const aw = $('awaken'); if (aw) { aw.classList.remove('show'); clearTimeout(showAwaken._t); }
+  document.body.classList.remove('is-awaken');
+  try { if (S.rider && S.rider.setPOV) S.rider.setPOV(S.cameraMode === '1st'); } catch (e) {}
+}
+function beginJump(input, onWall = false) {
   if (!S.bike || S.air.active) return false;
-  const boostJump = !!(input && input.boost && S.bike.boost > 0.03);
-  launchAir(S.air, S.bike.speed, boostJump, performance.now());
+  const tr = S.trait || traitFor(S.character);
+  // W/↑ held at take-off = 超级跳; a wall kick always launches high and away from the wall
+  const superJump = !!(input && input.throttle && !onWall);
+  launchAir(S.air, S.bike.speed, superJump || onWall, performance.now());
+  S.air.jumps = 1; S.air.maxJumps = S.maxJumps || 2;
   S.jumpPrev = !!(input && input.jump);
-  try { sound.jump(boostJump); } catch (e) {}
-  try { if (S.world && S.world.burst) S.world.burst(S.playerPos, boostJump ? 0xffd58a : 0x9ff6ff, 0.55); } catch (e) {}
-  showTrick('LIFT-OFF · 腾空', boostJump ? '星爆起跳 · 更高更远' : 'A/D 星旋 · SHIFT 星翻', boostJump ? 'SHIFT 起跳 · 星翻更快' : 'Space 腾空', 'air');
+  if (onWall && S.surf) {
+    S.bike.latVel = clamp((S.bike.latVel || 0) - (S.surf.sign || 1) * 4.4, -9, 9);
+    const gain = Math.round(60 * S.combo * (tr.mods.trick || 1) * (tr.mods.score || 1) * (S.burstT > 0 ? (tr.mods.burstScore || 1) : 1));
+    S.score += gain; S.tricks++;
+    S.combo = Math.min(comboCapNow(), S.combo + 1); S.comboDeadline = comboDeadlineFor(7000);
+    try { sound.wall(2); sound.jump(true); } catch (e) {}
+    try { if (S.world && S.world.burst) S.world.burst(S.playerPos, 0x9ff6ff, 0.8); } catch (e) {}
+    showTrick('蹬墙跳 · WALL KICK', '借墙一蹬，换一条路继续飞', '+' + gain + ' · ×' + S.combo, 'wall');
+  } else {
+    try { sound.jump(superJump); } catch (e) {}
+    try { if (S.world && S.world.burst) S.world.burst(S.playerPos, superJump ? 0xffd58a : 0x9ff6ff, superJump ? 0.75 : 0.55); } catch (e) {}
+    showTrick(superJump ? '超级跳 · SUPER JUMP' : '腾空 · LIFT-OFF', superJump ? '蓄满星力，一跃冲破云层' : '空中再按 SPACE 二段跳 · 目标：720 / 1080 花式', superJump ? 'W/↑ + SPACE · 更高更远' : 'A/D 星旋 · K/↑/↓ 翻转 · E 特技', 'air');
+  }
   return true;
 }
 function finishAir() {
   const a = S.air;
+  const tr = S.trait || traitFor(S.character);
   let ceilingAngle = S.surf ? (S.surf.angle || 0) : 0;
   try {
     const sf = S.track.surface(S.bike.s, S.bike.lat, S.surf || (S.surf = {}));
@@ -1830,18 +2042,26 @@ function finishAir() {
   const res = trickResult(a, ceilingAngle);
   if (res.total > 0) {
     const mult = S.combo;
-    const gain = Math.round(res.total * mult);
+    const airMul = (res.hasTrick ? (tr.mods.air || 1) * (tr.mods.trick || 1) : 1);
+    const cleanScore = res.clean ? Math.round(res.clean * (tr.mods.clean || 1)) + (tr.mods.cleanFlat || 0) : 0;
+    const baseScore = Math.round(res.base * airMul + cleanScore + res.ceiling);
+    const burstMul = S.burstT > 0 ? (tr.mods.burstScore || 1) : 1;
+    const gain = Math.round(baseScore * mult * (tr.mods.score || 1) * burstMul);
     S.score += gain;
     if (res.hasTrick) {
       S.tricks++;
-      S.combo = Math.min(8, S.combo + (res.twin ? 2 : 1));
-      S.comboDeadline = performance.now() + 9500;
+      S.combo = Math.min(comboCapNow(), S.combo + (res.twin ? 2 : (res.spinCount + res.flipCount >= 3 ? 2 : 1)));
+      S.comboDeadline = comboDeadlineFor(9500);
     }
     if (S.score > S.best) { S.best = S.score; saveBest(); }
-    const sub = '+' + gain + ' · ×' + mult + (res.clean ? ' · 稳落 +' + res.clean : '') + (res.ceiling ? ' · 倒悬 +' + res.ceiling : '');
-    showTrick(res.label || '稳落', (res.en || 'CLEAN LANDING') + (res.base ? ' · +' + res.base : ''), sub, res.hasTrick ? 'trick' : 'air');
-    try { sound.trick(res.hasTrick ? (res.twin ? 1 : 0.72) : 0.35); sound.land(res.hasTrick ? 0.9 : 0.45); } catch (e) {}
-    try { if (S.world && S.world.burst) S.world.burst(S.playerPos, res.hasTrick ? 0xffe0a0 : 0x9ff6ff, res.hasTrick ? 1.05 : 0.55); } catch (e) {}
+    const sub = '+' + gain + ' · ×' + mult + (cleanScore ? ' · 稳落 +' + cleanScore : '') + (res.ceiling ? ' · 倒悬 +' + res.ceiling : '') + (res.slam ? ' · 星落' : '');
+    showTrick(res.label || '稳落', (res.en || 'CLEAN LANDING') + (res.base ? ' · +' + Math.round(res.base * airMul) : ''), sub, res.hasTrick ? 'trick' : 'air');
+    try { sound.trick(res.hasTrick ? (res.twin ? 1 : 0.72) : 0.35); sound.land(res.hasTrick ? 0.9 : 0.45); if (res.slam) sound.slam(); } catch (e) {}
+    try { if (S.world && S.world.burst) S.world.burst(S.playerPos, res.slam ? 0xffb36b : res.hasTrick ? 0xffe0a0 : 0x9ff6ff, res.slam ? 1.25 : res.hasTrick ? 1.05 : 0.55); } catch (e) {}
+    if (res.slam) {
+      S.camSnap = false;
+      try { document.body.classList.add('is-flash'); setTimeout(() => document.body.classList.remove('is-flash'), 220); } catch (e) {}
+    }
   }
   resetAir(a);
   S.jumpPrev = false;
@@ -1862,10 +2082,12 @@ function updateWallAwards(dt) {
   if (out.ceil) { base += TRICK_BONUS.ceil; label = '天顶骑 · CEILING RIDE'; en = '倒悬'; level = 2; }
   if (out.tick) { base += TRICK_BONUS.wallTick; label = label || '侧壁骑 · WALL RIDE'; en = en || '贴墙'; level = level || 1; }
   if (base <= 0) return;
+  const tr = S.trait || traitFor(S.character);
   const mult = S.combo;
-  const gain = Math.round(base * mult);
+  const wallMul = tr.mods.wall || 1;
+  const gain = Math.round(base * wallMul * mult * (tr.mods.score || 1) * (S.burstT > 0 ? (tr.mods.burstScore || 1) : 1));
   S.score += gain;
-  if (out.level) { S.combo = Math.min(8, S.combo + 1); S.comboDeadline = performance.now() + 9000; S.tricks++; }
+  if (out.level) { S.combo = Math.min(comboCapNow(), S.combo + 1); S.comboDeadline = comboDeadlineFor(9000); S.tricks++; }
   if (S.score > S.best) { S.best = S.score; saveBest(); }
   if (out.wall || out.ceil) {
     showTrick(label, (out.tick ? '+30 · 贴墙持续' : en + ' · +' + base), '+' + gain + ' · ×' + mult, 'wall');
@@ -1876,6 +2098,105 @@ function updateWallAwards(dt) {
   }
   try { if (S.world && S.world.burst) S.world.burst(S.playerPos, out.ceil ? 0xff9be6 : 0x7ff6e4, out.ceil ? 0.9 : 0.65); } catch (e) {}
 }
+/* v3.0 — awakening cut-in, tap star burst, star dash, contextual stunts, signature move. */
+function showAwaken(tr) {
+  const el = $('awaken'); if (!el) return;
+  const c = getCharacter(S.character || DEFAULT_CHARACTER);
+  const img = $('awakenImg');
+  if (img) { img.src = c.portrait || ''; img.alt = c.name || ''; }
+  setText('awakenName', (c.name || '').replace(/^DeepSeek\s*/, ''));
+  setText('awakenEn', c.en || '');
+  setText('awakenLine', tr.awaken || '');
+  setText('awakenTrait', '✦ ' + tr.name + ' · ' + tr.en);
+  setText('awakenMeta', 'STAR BURST · AWAKENING · ' + (c.name || ''));
+  el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+  clearTimeout(showAwaken._t);
+  showAwaken._t = setTimeout(() => { el.classList.remove('show'); }, 1150);
+}
+
+function startBurst() {
+  if (!S.bike || S.mode !== 'play' || S.photo) return false;
+  if (S.burstT > 0) return false;
+  const tr = S.trait || traitFor(S.character);
+  if (S.bike.boost < 0.14) {
+    showFeed('星爆能量不足', '多过门 / 吃星屑 / 穿星圈充能', 'miss', true);
+    try { sound.ui(); } catch (e) {}
+    return false;
+  }
+  const cut = S.bike.boost >= (tr.mods.cutAt || 0.7) && !S.reducedMotion;
+  S.burstDur = 2.2 * (tr.mods.burst || 1);
+  S.burstT = S.burstDur;
+  S.burstScore = tr.mods.burstScore || 1;
+  S.prevBoost = true;
+  try { sound.boostStart(); } catch (e) {}
+  if (cut) {
+    S.cutT = 0.94; S.cutKind = 'awaken'; S.camSnap = true;
+    try { if (S.rider && S.rider.setPOV) S.rider.setPOV(false); } catch (e) {}
+    showAwaken(tr);
+    try { sound.awaken(); } catch (e) {}
+    showTrick('幻想觉醒 · FANTASY AWAKENING', tr.awaken, '点按即燃 · ' + S.burstDur.toFixed(1) + 's · 星海让路', 'trick');
+    showFeed('AWAKENING', tr.name + ' · ' + S.burstDur.toFixed(1) + 's', 'perfect');
+    try { document.body.classList.add('is-awaken'); setTimeout(() => document.body.classList.remove('is-awaken'), 1100); } catch (e) {}
+    try { if (S.world && S.world.burst) S.world.burst(S.playerPos, 0xffd58a, 1.5); } catch (e) {}
+  } else {
+    S.cutKind = '';
+    try { sound.trick(0.9); } catch (e) {}
+    showTrick('星爆 · STAR BURST', tr.name + ' · 自动冲刺 ' + S.burstDur.toFixed(1) + 's', '点按即燃，不用按住', 'air');
+    showFeed('STAR BURST', '点按即燃 · ' + S.burstDur.toFixed(1) + 's', 'good');
+    try { if (S.world && S.world.burst) S.world.burst(S.playerPos, 0xffd58a, 1.0); } catch (e) {}
+  }
+  try { maybeVoice('boost'); } catch (e) {}
+  return true;
+}
+
+function doDash(dir) {
+  if (!S.bike || S.mode !== 'play' || S.photo || !dir) return false;
+  const tr = S.trait || traitFor(S.character);
+  S.dashCD = 1.1;
+  S.dashT = 0.26; S.dashDir = dir;
+  S.bike.latVel = clamp((S.bike.latVel || 0) + dir * 7.4, -9.5, 9.5);
+  const gain = Math.round(60 * (tr.mods.trick || 1) * S.combo * (tr.mods.score || 1) * (S.burstT > 0 ? (tr.mods.burstScore || 1) : 1));
+  S.score += gain; S.tricks++;
+  S.combo = Math.min(comboCapNow(), S.combo + 1); S.comboDeadline = comboDeadlineFor(7000);
+  showTrick('星闪冲刺 · STAR DASH', dir < 0 ? '向左化作流星，瞬息掠过弯道' : '向右化作流星，瞬息掠过弯道', '+' + gain + ' · ×' + S.combo, 'air');
+  try { sound.dash(); } catch (e) {}
+  try { if (S.world && S.world.burst) S.world.burst(S.playerPos, 0xa8f6ff, 0.7); } catch (e) {}
+  return true;
+}
+
+function doAct() {
+  if (!S.bike || S.mode !== 'play' || S.photo || S.actCD > 0) return false;
+  const tr = S.trait || traitFor(S.character);
+  const onWall = !!(S.surf && S.surf.tunnel > 0.55 && S.surf.angle >= WALL_ANGLE);
+  const aerial = !!(S.air && S.air.active);
+  let base = 70, label = '翘头 · WHEELIE', sub = '单轮前行，假装自己不会倒';
+  let kind = 'wheelie', dur = 0.95, cd = 1.4, mul = (tr.mods.trick || 1) * (tr.mods.air || 1);
+  if (aerial) { base = 120; label = '超人飞行 · SUPERMAN'; sub = '身体放平，像被风托着飞'; kind = 'superman'; dur = 1.0; cd = 1.5; }
+  else if (onWall) { base = 150; label = '墙舞 · WALL DANCE'; sub = '在墙上转圈，裙摆扫出星弧'; kind = 'wall'; dur = 1.0; cd = 1.6; mul = (tr.mods.wall || 1) * (tr.mods.trick || 1); }
+  const gain = Math.round(base * mul * S.combo * (tr.mods.score || 1) * (S.burstT > 0 ? (tr.mods.burstScore || 1) : 1));
+  S.score += gain; S.tricks++;
+  S.actT = dur; S.actKind = kind; S.actCD = cd;
+  S.combo = Math.min(comboCapNow(), S.combo + 1); S.comboDeadline = comboDeadlineFor(7500);
+  showTrick(label, sub, '+' + gain + ' · ×' + S.combo, 'trick');
+  try { sound.trick(0.85); } catch (e) {}
+  try { if (S.world && S.world.burst) S.world.burst(S.playerPos, aerial ? 0xffe0a0 : onWall ? 0x7ff6e4 : 0xffd58a, 0.85); } catch (e) {}
+  return true;
+}
+
+function doSignature() {
+  if (!S.bike || S.mode !== 'play' || S.photo || S.poseCD > 0) return false;
+  const tr = S.trait || traitFor(S.character);
+  S.poseT = 1.0; S.poseCD = 2.2;
+  const gain = Math.round(80 * (tr.mods.trick || 1) * (tr.mods.air || 1) * S.combo * (tr.mods.score || 1) * (S.burstT > 0 ? (tr.mods.burstScore || 1) : 1));
+  S.score += gain; S.tricks++;
+  S.combo = Math.min(comboCapNow(), S.combo + 1); S.comboDeadline = comboDeadlineFor(7500);
+  showTrick('招牌动作 · ' + tr.name, tr.desc, '✦ ' + (charDisplayName(S.character)) + ' · +' + gain + ' · ×' + S.combo, 'trick');
+  showFeed('SIGNATURE · ' + tr.name, 'T 招牌动作 · ' + charDisplayName(S.character), 'good', true);
+  try { sound.trick(0.95); } catch (e) {}
+  try { if (S.world && S.world.burst) S.world.burst(S.playerPos, 0xffb6cc, 1.0); } catch (e) {}
+  return true;
+}
+
 function tickPlay(dt) {
   if (S.photo) {
     applyRiderTransform();
@@ -1891,36 +2212,101 @@ function tickPlay(dt) {
     } catch (e) {}
     return;
   }
+  const tr = S.trait || traitFor(S.character);
   const input = getInput();
+  S.dashCD = Math.max(0, S.dashCD - dt);
+  if (S.dashT > 0) S.dashT = Math.max(0, S.dashT - dt);
+  S.actCD = Math.max(0, S.actCD - dt);
+  S.poseCD = Math.max(0, S.poseCD - dt);
+  if (S.actT > 0) S.actT = Math.max(0, S.actT - dt);
+  if (S.poseT > 0) S.poseT = Math.max(0, S.poseT - dt);
+  if (S.burstQueued) { S.burstQueued = false; if (S.burstT <= 0) startBurst(); }
+  if (S.dashQueued) { const dir = S.dashQueued; S.dashQueued = 0; if (S.dashCD <= 0) doDash(dir); }
+  if (S.actQueued) { S.actQueued = false; doAct(); }
+  if (S.poseQueued) { S.poseQueued = false; doSignature(); }
+  if (S.burstT > 0) {
+    S.burstT = Math.max(0, S.burstT - dt);
+    // v3.0 (Claude review) — a trait-extended awakening must actually last its full
+    // duration even when energy at tap time is only 52–55%; top up during the burst.
+    if (S.bike.boost < 0.06) S.bike.boost = 0.06;
+  }
+  if (S.cutT > 0) {
+    S.cutT = Math.max(0, S.cutT - dt);
+    if (S.cutT <= 0) {
+      S.cutKind = ''; S.camSnap = true;
+      try { if (S.rider && S.rider.setPOV) S.rider.setPOV(S.cameraMode === '1st'); } catch (e) {}
+    }
+  }
   const jumpNow = !!(input.jump || S.jumpQueued);
   S.jumpQueued = false;
-  if (jumpNow && !S.jumpPrev && !S.air.active && S.air.y <= 0.001) beginJump(input);
+  if (jumpNow && !S.jumpPrev) {
+    const onWall = !!(S.surf && S.surf.tunnel > 0.55 && S.surf.angle >= WALL_ANGLE);
+    if (!S.air.active && S.air.y <= 0.001) {
+      beginJump(input, onWall);
+    } else if (S.air.active) {
+      if (input.slamHeld) {
+        if (startSlam(S.air)) {
+          showTrick('星落猛击 · STAR SLAM', '从高空直坠，把星星砸进路面', '落地冲击波 · +120×连击', 'air');
+          try { sound.slam(); } catch (e) {}
+          try { if (S.world && S.world.burst) S.world.burst(S.playerPos, 0xffb36b, 0.8); } catch (e) {}
+        }
+      } else {
+        const superJ = !!input.throttle;
+        if (airJump(S.air, S.bike.speed, superJ, S.maxJumps || 2)) {
+          const n = S.air.jumps;
+          const gain = Math.round(60 * S.combo * (tr.mods.air || 1) * (tr.mods.trick || 1) * (tr.mods.score || 1) * (S.burstT > 0 ? (tr.mods.burstScore || 1) : 1));
+          S.score += gain; S.tricks++;
+          S.combo = Math.min(comboCapNow(), S.combo + 1); S.comboDeadline = comboDeadlineFor(6500);
+          showTrick(n >= 3 ? '三段跳 · TRIPLE JUMP' : '二段跳 · DOUBLE JUMP', n >= 3 ? '第三段腾空，只留给最贪心的人' : '空中再蹬一脚，踩着星屑上升', '+' + gain + ' · ×' + S.combo, 'air');
+          try { sound.jump(true); } catch (e) {}
+          try { if (S.world && S.world.burst) S.world.burst(S.playerPos, 0xa8f6ff, 0.6); } catch (e) {}
+        }
+      }
+    }
+  }
   S.jumpPrev = jumpNow;
-  S.acc = (S.acc || 0) + dt;
+  // v3.0 (Claude review) — slow-motion + auto-gate alignment during the awakening cut-in:
+  // the 0.94 s cut-in is cinematic, cannot cause a MISS, and auto-steers to the next gate.
+  const cutSlow = S.cutT > 0 ? 0.3 : 1;
+  const simDt = dt * cutSlow;
+  S.acc = (S.acc || 0) + simDt;
   let steps = 0;
+  const steerMul = (tr.mods.steer || 1) * (S.poseT > 0 ? 0.7 : 1);
+  let steerNow = input.steer * steerMul;
+  if (S.cutT > 0 && S.course) {
+    const ng = S.course.gates[S.nextGate];
+    steerNow = ng ? clamp((ng.lat - S.bike.lat) * 1.15 - S.bike.latVel * 0.14, -1, 1) : 0;
+  }
+  const bikeInput = { steer: steerNow, throttle: input.throttle, brake: input.brake, boost: S.burstT > 0 };
+  const airInput = S.cutT > 0
+    ? { steer: 0, flip: false, flipDir: 0, flipStyle: 'star', glide: false, glideFactor: 1 }
+    : { steer: input.steer * steerMul, flip: input.flip, flipDir: input.flipDir, flipStyle: input.flipStyle, glide: input.glide, glideFactor: tr.mods.glide || 0.42 };
   while (S.acc >= 1 / 120 && steps++ < 8) {
-    S.core.stepBike(S.bike, 1 / 120, input);
-    const landed = stepAir(S.air, input, 1 / 120);
+    S.core.stepBike(S.bike, 1 / 120, bikeInput);
+    // v3.0 (Cursor review) — dash used to be swallowed by the steering target within ~0.3 m;
+    // now it also adds a short lateral burst (~2.4 m over 0.26 s) so the star-dash reads clearly.
+    if (S.dashT > 0) S.bike.lat = clamp(S.bike.lat + S.dashDir * 9.5 * (1 / 120), -3.5, 3.5);
+    const landed = stepAir(S.air, airInput, 1 / 120);
     S.acc -= 1 / 120;
     stepCourse();
     if (landed) finishAir();
     if (S.bike.s >= LENGTH - 2) { doWrap(); break; }
   }
   if (steps >= 8) S.acc = 0;
-  // combo decay
+  // combo decay (trait window for Claude / Kimi cap)
   if (S.combo > 1 && performance.now() > S.comboDeadline) S.combo = 1;
-  S.worldTime += dt;
+  S.worldTime += simDt;
   applyRiderTransform();
-  updateWallAwards(dt);
-  S.rider.update(dt, S.worldTime, makeState('play'));
+  updateWallAwards(simDt);
+  S.rider.update(simDt, S.worldTime, makeState('play'));
   updatePlayCamera(dt);
-  applyGlanceLook(dt);
+  applyGlanceLook(simDt);
   const st = makeState('play');
   try {
-    if (S.ghosts) { if (S.ghosts.group) S.ghosts.group.visible = true; S.ghosts.update(dt, S.worldTime, st); }
-    S.world.update(dt, S.worldTime, st);
-    if (S.celestial) S.celestial.update(dt, S.worldTime, st);
-    S.world.render(dt, S.worldTime, st);
+    if (S.ghosts) { if (S.ghosts.group) S.ghosts.group.visible = true; S.ghosts.update(simDt, S.worldTime, st); }
+    S.world.update(simDt, S.worldTime, st);
+    if (S.celestial) S.celestial.update(simDt, S.worldTime, st);
+    S.world.render(simDt, S.worldTime, st);
   } catch (e) {}
   updateHud(false);
   tickPerf(dt, true);
@@ -1928,33 +2314,39 @@ function tickPlay(dt) {
   try { sound.update(dt, st); } catch (e) {}
   if (S.bike.boosting && !S.prevBoost) { try { sound.boostStart(); } catch (e) {} maybeVoice('boost'); }
   S.prevBoost = !!S.bike.boosting;
-  if (!S.hintHidden && performance.now() - S.hintAt > 9000) { S.hintHidden = true; document.body.classList.add('is-hint-hidden'); }
+  if (!S.hintHidden && performance.now() - S.hintAt > 12000) { S.hintHidden = true; document.body.classList.add('is-hint-hidden'); }
 }
+
 function stepCourse() {
   const bike = S.bike, gates = S.course.gates, orbs = S.course.orbs;
+  const tr = S.trait || traitFor(S.character);
+  const scoreMul = (tr.mods.score || 1) * (S.burstT > 0 ? (tr.mods.burstScore || 1) : 1);
+  const gainMul = tr.mods.boostGain || 1;
   // gates
   while (S.nextGate < gates.length && gates[S.nextGate].s <= bike.s) {
     const g = gates[S.nextGate];
     const diff = Math.abs(bike.lat - g.lat);
-    const q = diff <= g.perfect ? 2 : diff <= g.good ? 1 : 0;
+    const gw = tr.mods.gateWindow || 1;
+    // v3.0 — during the awakening cut-in every gate is a PERFECT (auto-aligned, no MISS)
+    const q = (S.cutT > 0) ? 2 : (diff <= g.perfect * gw ? 2 : diff <= g.good * gw ? 1 : 0);
     const mult = S.combo;
     let base = 0, boostGain = 0;
     if (q === 2) {
-      base = 300; boostGain = 0.18; S.combo = Math.min(8, S.combo + 2);
-      showFeed('PERFECT', '+' + (base * mult) + '  ·  ×' + mult, 'perfect');
+      base = 300 * (tr.mods.gate || 1); boostGain = 0.18; S.combo = Math.min(comboCapNow(), S.combo + 2);
+      showFeed('PERFECT', '+' + Math.round(base * mult * scoreMul) + '  ·  ×' + mult, 'perfect');
     } else if (q === 1) {
-      base = 120; boostGain = 0.10; S.combo = Math.min(8, S.combo + 1);
-      showFeed('GOOD', '+' + (base * mult) + '  ·  ×' + mult, 'good');
+      base = 120 * (tr.mods.gate || 1); boostGain = 0.10; S.combo = Math.min(comboCapNow(), S.combo + 1);
+      showFeed('GOOD', '+' + Math.round(base * mult * scoreMul) + '  ·  ×' + mult, 'good');
     } else {
       S.combo = 1;
       showFeed('MISS', '穿过星门之外', 'miss');
     }
-    S.score += base * mult;
+    S.score += Math.round(base * mult * scoreMul);
     S.comboMax = Math.max(S.comboMax, S.combo);
     if (q > 0) S.gatesPassed++;
-    S.bike.boost = clamp(S.bike.boost + boostGain, 0, 1);
+    S.bike.boost = clamp(S.bike.boost + boostGain * gainMul, 0, 1);
     S.lastGateT = performance.now();
-    S.comboDeadline = performance.now() + 10500;
+    S.comboDeadline = comboDeadlineFor(10500);
     if (S.score > S.best) { S.best = S.score; saveBest(); }
     try { S.world.triggerGate(g.i, q); if (S.celestial && S.celestial.pulseGate) S.celestial.pulseGate(g.i); } catch (e) {}
     try { sound.gate(q); } catch (e) {}
@@ -1966,11 +2358,11 @@ function stepCourse() {
   // stardust
   while (S.nextOrb < orbs.length && orbs[S.nextOrb].s <= bike.s) {
     const o = orbs[S.nextOrb];
-    if (Math.abs(bike.lat - o.lat) <= 1.42) {
-      S.score += 12 * S.combo;
+    if (S.cutT > 0 || Math.abs(bike.lat - o.lat) <= 1.42) {
+      S.score += Math.round(12 * (tr.mods.orb || 1) * S.combo * scoreMul);
       S.orbsCollected++;
-      S.bike.boost = clamp(S.bike.boost + 0.055, 0, 1);
-      S.comboDeadline = Math.max(S.comboDeadline, performance.now() + 7000);
+      S.bike.boost = clamp(S.bike.boost + 0.055 * gainMul, 0, 1);
+      S.comboDeadline = Math.max(S.comboDeadline, comboDeadlineFor(7000));
       if (S.score > S.best) { S.best = S.score; saveBest(); }
       try { S.world.triggerOrb(o.i); } catch (e) {}
       try { sound.orb(); } catch (e) {}
@@ -1982,15 +2374,15 @@ function stepCourse() {
   const rings = S.course.rings || [];
   while (S.nextRing < rings.length && rings[S.nextRing].s <= bike.s) {
     const r = rings[S.nextRing];
-    if (ringTouches(r, bike, S.air)) {
+    if (ringTouches(r, bike, S.air, tr.mods.ringRadius || 1)) {
       const mult = S.combo;
-      const base = r.bonus || 160;
-      const gain = Math.round(base * mult);
+      const base = (r.bonus || 160) * (tr.mods.ring || 1);
+      const gain = Math.round(base * mult * scoreMul);
       S.score += gain;
       S.ringsCollected++;
-      S.combo = Math.min(8, S.combo + 1);
-      S.comboDeadline = performance.now() + 8500;
-      S.bike.boost = clamp(S.bike.boost + 0.2, 0, 1);
+      S.combo = Math.min(comboCapNow(), S.combo + 1);
+      S.comboDeadline = comboDeadlineFor(8500);
+      S.bike.boost = clamp(S.bike.boost + 0.2 * gainMul, 0, 1);
       if (S.score > S.best) { S.best = S.score; saveBest(); }
       try { if (S.world && S.world.triggerRing) S.world.triggerRing(r.i); } catch (e) {}
       try { sound.ring(r.kind); } catch (e) {}
@@ -2018,7 +2410,7 @@ function doWrap() {
   S.lap++;
   S.nextGate = 0; S.nextOrb = 0; S.gatesPassed = 0; S.orbsCollected = 0;
   resetRunExtras(S.bike.s); S.nextRing = nextArrIndex(S.course.rings, LAP_START + 0.5);
-  S.sector = 0; S.comboDeadline = performance.now() + 10000;
+  S.sector = 0; S.comboDeadline = comboDeadlineFor(10000);
   try {
     S.world.resetOrbs(); S.world.resetGates(); S.world.setSector(0, true);
     if (S.celestial) S.celestial.setSector(0);
@@ -2041,7 +2433,7 @@ function restartRun(fromPause) {
   S.score = 0; S.combo = 1; S.comboMax = 1; S.gatesPassed = 0; S.orbsCollected = 0;
   S.nextGate = 0; S.nextOrb = 0; S.lap = 1; S.sector = 0; S.pvT = 0;
   resetRunExtras(S.bike.s); S.tricks = 0; S.camUp.set(0, 1, 0);
-  S.comboDeadline = performance.now() + 11000; S.lastGateT = 0;
+  S.comboDeadline = comboDeadlineFor(11000); S.lastGateT = 0;
   try {
     S.world.resetOrbs(); S.world.resetGates(); S.world.setSector(0, true);
     if (S.celestial) S.celestial.setSector(0);
@@ -2049,6 +2441,7 @@ function restartRun(fromPause) {
   } catch (e) {}
   resetCameraToChase(); S.camSnap = true;
   S.hintAt = performance.now(); S.hintHidden = false;
+  S.fpsFrames.length = 0; S.p95 = 0; S.autoLast = performance.now(); S.playT = performance.now();
   setMode('play');
   try { sound.duck(false); sound.startIfUnlocked(); sound.whoosh(0.6); } catch (e) {}
   document.body.classList.add('is-flash');
@@ -2174,13 +2567,31 @@ function updateHud(force) {
   const tc = $('trickChip');
   if (tc) {
     let tl = '';
-    if (S.air && S.air.active) tl = 'AIR';
+    if (S.air && S.air.active) tl = S.air.gliding ? 'GLIDE' : 'AIR';
+    else if (S.actT > 0) tl = 'ACT';
     else if (S.surf && S.surf.tunnel > 0.55) {
       if (S.surf.angle >= CEIL_ANGLE) tl = 'CEILING';
       else if (S.surf.angle >= WALL_ANGLE) tl = 'WALL';
     }
     if (tl) { tc.hidden = false; if (tc.textContent !== tl) tc.textContent = tl; tc.className = 'chip trick ' + tl.toLowerCase(); }
     else if (!tc.hidden) tc.hidden = true;
+  }
+  {
+    const trc = $('traitChip');
+    if (trc) {
+      const lab = '✦ ' + (S.trait ? S.trait.name : '');
+      if (trc.textContent !== lab) trc.textContent = lab;
+    }
+    const bc = $('burstChip');
+    if (bc) {
+      if (S.burstT > 0) {
+        const lab = (S.cutKind === 'awaken' ? 'AWAKEN ' : 'BURST ') + S.burstT.toFixed(1) + 's';
+        bc.hidden = false;
+        if (bc.textContent !== lab) bc.textContent = lab;
+        const cls = 'chip burst' + (S.cutKind === 'awaken' ? ' awaken' : '');
+        if (bc.className !== cls) bc.className = cls;
+      } else if (!bc.hidden) bc.hidden = true;
+    }
   }
   const ab = $('boostBar');
   if (ab) ab.style.opacity = S.bike.boosting ? '1' : '.86';
@@ -2193,8 +2604,14 @@ function tickPerf(dt, allowAuto) {
   const now = performance.now();
   // use the unclamped RAF gap so a real 10–20 fps stall is not hidden as 20–30 fps
   const raw = (S.rawDt && S.rawDt > 0) ? Math.min(0.5, Math.max(0.0001, S.rawDt)) : dt;
-  S.fpsFrames.push(raw);
-  if (S.fpsFrames.length > 120) S.fpsFrames.shift();
+  // v3.0 — ignore the first 1.6 s of shader/ultra-model warm-up in auto mode so a
+  // capable GPU is not mis-downgraded by one startup compile hitch; low-end CPUs
+  // still get their first downgrade around ~2.6 s and keep the fast 1.4 s cooldown.
+  const warming = allowAuto && S.qualityMode === 'auto' && S.mode === 'play' && (now - S.playT) < 1600;
+  if (!warming) {
+    S.fpsFrames.push(raw);
+    if (S.fpsFrames.length > 120) S.fpsFrames.shift();
+  }
   if (now - S.perfAt > 480) {
     S.perfAt = now;
     const arr = S.fpsFrames.filter((d) => d > 0.0005);
@@ -2208,7 +2625,7 @@ function tickPerf(dt, allowAuto) {
   }
   // v2.2 low-end: reach a playable tier fast (first check ~1.4 s), drop 2 tiers on
   // severe stalls, and once at `lite` fall back to a lower internal DPR if still slow.
-  if (allowAuto && S.qualityMode === 'auto' && S.mode === 'play' && !S.photo && now - S.playT > 1400 && now - S.autoLast > 1400) {
+  if (allowAuto && S.qualityMode === 'auto' && S.mode === 'play' && !S.photo && now - S.playT > 2600 && now - S.autoLast > 1400) {
     const arr = S.fpsFrames.filter((d) => d > 0.0005);
     if (arr.length > 24) {
       const avg = arr.reduce((a, b) => a + b, 0) / arr.length;
@@ -2244,7 +2661,7 @@ function tickPerf(dt, allowAuto) {
 /* ============================================================
    input
    ============================================================ */
-const GAME_CODES = new Set(['KeyA', 'KeyD', 'ArrowLeft', 'ArrowRight', 'KeyW', 'ArrowUp', 'KeyS', 'ArrowDown', 'ShiftLeft', 'ShiftRight', 'Space', 'KeyJ', 'KeyV', 'KeyB', 'KeyP', 'KeyR', 'KeyM', 'KeyH', 'KeyF', 'KeyQ', 'KeyN', 'KeyC', 'KeyL', 'Escape', 'Enter']);
+const GAME_CODES = new Set(['KeyA', 'KeyD', 'ArrowLeft', 'ArrowRight', 'KeyW', 'ArrowUp', 'KeyS', 'ArrowDown', 'ShiftLeft', 'ShiftRight', 'Space', 'KeyJ', 'KeyK', 'KeyE', 'KeyT', 'KeyG', 'KeyV', 'KeyB', 'KeyP', 'KeyR', 'KeyM', 'KeyH', 'KeyF', 'KeyQ', 'KeyN', 'KeyC', 'KeyL', 'Escape', 'Enter']);
 function onKeyDown(e) {
   noteGesture();
   const k = e.code;
@@ -2279,6 +2696,7 @@ function onKeyDown(e) {
     else if (k === 'KeyL') { e.preventDefault(); setPhoto(false); openChangelog(); }
     else if (k === 'KeyV') { e.preventDefault(); if (!e.repeat) togglePOV(); }
     else if (k === 'KeyB') { e.preventDefault(); if (!e.repeat) toggleBeauty(); }
+    else if (k === 'KeyT') { e.preventDefault(); if (!e.repeat) { S.poseT = 0.5; S.poseCD = 0; try { sound.trick(0.8); } catch (x) {} } }
     else if (k === 'KeyM') { e.preventDefault(); toggleAudio(); }
     return;
   }
@@ -2310,6 +2728,21 @@ function onKeyDown(e) {
     if (k === 'KeyF') { toggleFull(); return; }
     if (k === 'KeyQ') { cycleQuality(); return; }
     if (k === 'KeyL') { openChangelog(); return; }
+    // v3.0 — tap star burst / awakening (Shift), contextual stunt (E), signature (T)
+    if (k === 'ShiftLeft' || k === 'ShiftRight') { if (!e.repeat) S.burstQueued = true; return; }
+    if (k === 'KeyE') { if (!e.repeat) S.actQueued = true; return; }
+    if (k === 'KeyT') { if (!e.repeat) S.poseQueued = true; return; }
+    // double-tap A/D or ←/→ = 星闪冲刺 (while still steering with the held key)
+    if (!e.repeat && (k === 'KeyA' || k === 'ArrowLeft')) {
+      const now = performance.now();
+      if (now - S.lastLeftTap < 280) S.dashQueued = -1;
+      S.lastLeftTap = now;
+    }
+    if (!e.repeat && (k === 'KeyD' || k === 'ArrowRight')) {
+      const now = performance.now();
+      if (now - S.lastRightTap < 280) S.dashQueued = 1;
+      S.lastRightTap = now;
+    }
     if ((k === 'Space' || k === 'KeyJ') && !e.repeat) S.jumpQueued = true;
     S.keys[k] = true;
   }
@@ -2377,12 +2810,12 @@ function snapshot() {
     tricks: S.tricks || 0, ringsCollected: S.ringsCollected || 0,
     ringsTotal: S.course && S.course.rings ? S.course.rings.length : 0,
     nextRing: S.nextRing || 0,
-    air: { y: +((S.air && S.air.y) || 0).toFixed(2), vy: +((S.air && S.air.vy) || 0).toFixed(2), active: !!(S.air && S.air.active), t: +((S.air && S.air.t) || 0).toFixed(2), spin: +((S.air && S.air.spin) || 0).toFixed(2), flip: +((S.air && S.air.flip) || 0).toFixed(2) },
+    air: { y: +((S.air && S.air.y) || 0).toFixed(2), vy: +((S.air && S.air.vy) || 0).toFixed(2), active: !!(S.air && S.air.active), t: +((S.air && S.air.t) || 0).toFixed(2), spin: +((S.air && S.air.spin) || 0).toFixed(2), flip: +((S.air && S.air.flip) || 0).toFixed(2), jumps: (S.air && S.air.jumps) || 0, slam: !!(S.air && S.air.slam), gliding: !!(S.air && S.air.gliding), glideT: +(((S.air && S.air.glideT) || 0)).toFixed(2) },
     surface: S.surf ? { bank: +(S.surf.bank || 0).toFixed(2), angle: +(S.surf.angle || 0).toFixed(2), sign: S.surf.sign || 0, tunnel: +(S.surf.tunnel || 0).toFixed(2), x: +S.surf.p.x.toFixed(2), y: +S.surf.p.y.toFixed(2) } : null,
     changelogOpen: !!S.logOpen,
     wall: S.wall ? { tunnel: S.wall.tunnel, side: S.wall.side, t: +S.wall.t.toFixed(2), wall: !!S.wall.wall, ceil: !!S.wall.ceil } : null,
     sector: S.sector, lap: S.lap, cameraMode: S.cameraMode,
-    glance: S.cameraMode === 'beauty' ? { ahead: +S.glance.ahead.toFixed(2), side: +S.glance.side.toFixed(2), height: +S.glance.height.toFixed(2), orbit: +S.glance.orbit.toFixed(2) } : null,
+    glance: (S.cameraMode === 'beauty' || S.cutT > 0) ? { ahead: +S.glance.ahead.toFixed(2), side: +S.glance.side.toFixed(2), height: +S.glance.height.toFixed(2), orbit: +S.glance.orbit.toFixed(2) } : null,
     wasm: !!S.wasmReady, ready: !!S.ready,
     error: S.readyError ? String(S.readyError) : null,
     fps: +S.fps.toFixed(1), p95: +S.p95.toFixed(1),
@@ -2395,6 +2828,14 @@ function snapshot() {
     camera: S.camera ? { x: +S.camera.position.x.toFixed(2), y: +S.camera.position.y.toFixed(2), z: +S.camera.position.z.toFixed(2), fov: +S.camera.fov.toFixed(1) } : null,
     hintHidden: S.hintHidden,
     character: S.character,
+    trait: S.trait ? { id: S.trait.id, name: S.trait.name, en: S.trait.en, desc: S.trait.desc, awaken: S.trait.awaken, mods: Object.assign({}, S.trait.mods) } : null,
+    ultra: isUltra(S.character), defaultCharacter: DEFAULT_CHARACTER,
+    maxJumps: S.maxJumps || 2, comboCap: S.comboCap || 8,
+    burst: { t: +(S.burstT || 0).toFixed(2), dur: +(S.burstDur || 0).toFixed(2), cut: !!(S.cutT > 0), cutKind: S.cutKind || '', scoreMul: S.burstScore || 1 },
+    cutT: +(S.cutT || 0).toFixed(2),
+    dashCD: +(S.dashCD || 0).toFixed(2), dashT: +(S.dashT || 0).toFixed(2), actT: +(S.actT || 0).toFixed(2), actKind: S.actKind || '', actCD: +(S.actCD || 0).toFixed(2), poseT: +(S.poseT || 0).toFixed(2),
+    moves: MOVE_GROUPS.reduce((n, g) => n + g.moves.length, 0),
+    awakenOpen: !!($('awaken') && $('awaken').classList.contains('show')),
     voice: S.voice.current ? Object.assign({}, S.voice.current) : null,
     coop: {
       online: !!(netClient && netClient.online()),
@@ -2471,14 +2912,30 @@ function defineHooks() {
       },
       setSpeed(v) { if (S.bike) S.bike.speed = Number(v) || 0; },
       setBoost(v) { if (S.bike) S.bike.boost = clamp(Number(v) || 0, 0, 1); },
-      jump(boost = false) {
+      jump(superJump = false) {
         if (S.mode !== 'play' || !S.bike || S.air.active) return false;
-        return beginJump({ jump: true, boost: !!boost });
+        return beginJump({ jump: true, throttle: superJump ? 1 : 0 });
       },
+      doubleJump() {
+        if (S.mode !== 'play' || !S.air || !S.air.active) return false;
+        return airJump(S.air, S.bike.speed, false, S.maxJumps || 2);
+      },
+      slam() {
+        if (S.mode !== 'play' || !S.air || !S.air.active) return false;
+        return startSlam(S.air);
+      },
+      triggerBurst() { return startBurst(); },
+      setBurstEnergy(v) { if (S.bike) S.bike.boost = clamp(Number(v) || 0, 0, 1); },
+      dash(dir = 1) { return doDash(dir > 0 ? 1 : -1); },
+      act() { return doAct(); },
+      signature() { return doSignature(); },
+      setCharacter(id) { const c = applyCharacter(id, { feed: false }); return c ? c.id : null; },
+      trait() { return S.trait ? Object.assign({}, S.trait) : null; },
       setAirPose(o = {}) {
         if (!S.air) return;
         S.air.active = true; S.air.y = Math.max(0, Number(o.y) || 0); S.air.vy = Number(o.vy) || 0;
         S.air.t = Number(o.t) || 0; S.air.spin = Number(o.spin) || 0; S.air.flip = Number(o.flip) || 0;
+        S.air.jumps = Number(o.jumps) || 2; S.air.slam = !!o.slam; S.air.glideT = 0; S.air.gliding = false;
       },
       land() { if (S.air && S.air.active) { S.air.y = 0; S.air.vy = -1; stepAir(S.air, null, 0.001); } finishAir(); },
       rings() { return (S.course && S.course.rings ? S.course.rings : []).map((r) => Object.assign({}, r)); },
@@ -2572,8 +3029,9 @@ function boot() {
   window.addEventListener('keydown', onKeyDown, { passive: false });
   window.addEventListener('keyup', onKeyUp);
   window.addEventListener('pointerdown', onPointerDown, { capture: true, passive: true });
-  window.addEventListener('pointerup', () => { S.touch.left = S.touch.right = S.touch.boost = S.touch.jump = false; }, true);
-  window.addEventListener('pointercancel', () => { S.touch.left = S.touch.right = S.touch.boost = S.touch.jump = false; }, true);
+  // Per-button pointerup / lostpointercapture already clear their own touch state.
+  // (v3.0, Codex review) Do NOT clear all touches on any global pointerup: releasing
+  // JUMP or BOOST must not cancel a held STEER / FLIP / GLIDE in a multi-touch combo.
   window.addEventListener('blur', clearKeys);
   document.addEventListener('visibilitychange', () => { if (document.hidden) { clearKeys(); if (S.mode === 'play') setPaused(true); } });
   window.addEventListener('resize', () => { resizeAll(); });

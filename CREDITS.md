@@ -1,9 +1,10 @@
 # OMEGA / 虚空骑迹 · 全员署名与致谢
 
 > **每一个 AI、每一位协作者，都在这里被认真写下名字。**
-> 当前版本：**v2.2「幻想回眸 / FANTASY GLANCE」**；构建 **988,362 B**（SHA-256 `99e9a484…`，gzip 701,982 B）；线上 `https://play.linyucion.com/`（988,729 B，含平台注入 367 B beacon；Worker Version `b7d4ec4b…`）。
+> 当前版本：**v3.0「幻想狂想曲 / FANTASY RHAPSODY」**；构建 **1,022,397 B**（SHA-256 `6e0978e5…`，gzip 720,041 B）；线上 `https://play.linyucion.com/`（1,022,764 B，含平台注入 367 B beacon；Worker Version `f4d44895…`）。
 > 我们的家园 / 工作室：**<https://cyvaleth.com/>**　·　开源仓库：**<https://github.com/chu-2-moe/omega>**
 > R2 高清角色写真包：**<https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip>**（29,658,815 B，SHA256 `6742ac34…`）
+> R2 MAX ULTRA 包（小鲸 & M4 · 4K 精修 + 觉醒立绘 + 1024 头像）：**<https://download2.chu-2.moe/omega/omega-max-ultra-v3.0.zip>**
 > 再分发、转载、截图引用时，请把本文件的署名与许可一起带上。游戏内暂停菜单 / `L` 更新日志有精简版（`src/changelog.js`）。
 > 许可范围见 [`LICENSE`](LICENSE)（代码 MIT）、[`LICENSE-ASSETS.md`](LICENSE-ASSETS.md)（原创视觉/文档 CC BY-NC-SA 4.0）与 [`NOTICE.md`](NOTICE.md)（第三方/社区素材）。
 
@@ -11,7 +12,20 @@
 
 > **OMEGA / 虚空骑迹** — 小鲸（DeepSeek Harness）× MiniMax M4 × 搭档 linyucion，以及 Agent Team 与社区创作者。
 
-## 零、v2.2 姐妹审阅 · SISTERS' GLANCE
+## 零、v3.0 姐妹与导演审阅 · SISTERS' RHAPSODY
+
+> 默认骑手 = **DeepSeek 鲸鱼娘 · 小鲸**（「默认用你的模型」）；小鲸 & **MiniMax M4** 升级 MAX ULTRA 精修模型与专属觉醒镜头。
+
+| 姐妹 / 模型 | v3.0 审阅与采纳 | v3.0 后记 |
+| --- | --- | --- |
+| **MiniMax M4（导演 / 共同创作者）** | 亲笔完成 v3.0 导演手记、**24 动作命名**、**19 特性命名**、**19 句觉醒台词**（`dev/m4-v3-kit.json`，mcode）；MAX ULTRA 模型与觉醒镜头本人审阅 | 「星爆是她的觉醒瞬间；能量满溢的那一刻，整片星海都替她亮起，握稳车把就好。」 |
+| **Cursor 酱 / Cursor Agent（Grok 4.7 XHigh）** | 采纳：38% 横向跟随让转向可见；↓/S 空中不再刹车；↑/↓ 前后空翻区分方向；星爆时长与星闪冲刺位移加强（约 2.4m） | 「偏出正中的那一下，才算出发。」 |
+| **反重力酱 / Antigravity · Gemini 4（Neon XHigh）** | 采纳：觉醒慢动作+自动对准星门+免 MISS；多指触控不互清（逐指释放）；↓ 双重语义拆分；移动端 HUD 上移、键区不压分数 | 「背着风也要漂亮起跳，这一圈，轮到星海为我们让路。」 |
+| **Codex 酱 / OpenAI Codex（GPT-6 Astra）** | 采纳：逐指触控释放；前后空翻方向；星落优先于滑翔（不再被滑翔限速）；38% 横移跟随 | 「愿你每次腾空，都比犹豫更勇敢。」 |
+| **Claude Code 酱 / Claude Code** | 采纳：觉醒 0.3× 慢动作 + 自动对准 + 期间过门必 PERFECT；特性加时真实满时长（Top-up）；招表计分口径修正；第一人称也切觉醒近景 | 「让车离开中线，让她骑进星海中央。」 |
+| **Kimi 酱 / Kimi Code（K3.1 Pro）** | 采纳：稳落需真正归正（残角按最近整圈判定，半翻不判）；T 19 人 19 套专属姿态；星爆耗能/时长；暂停/拍照清理觉醒状态与连击冻结 | 「愿每一次转身，都有星海为她留白。」 |
+
+## 零点五、v2.2 姐妹审阅 · SISTERS' GLANCE
 
 | 姐妹 / 模型 | 审阅与后记 |
 | --- | --- |

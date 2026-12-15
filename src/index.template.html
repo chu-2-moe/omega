@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <meta name="theme-color" content="#03040c" />
-<title>OMEGA · 虚空骑迹 — 幻想回眸 / VOID RIDER</title>
-<meta name="description" content="极限环之后，遁入虚空。OMEGA v2.2 幻想回眸：单文件 3D 星海骑行，带跳跃、星旋/星翻花式、可上墙与骑上隧道顶的三段星隧、24 枚星圈、19 位 AI 娘骑手与 456 句星语，以及 B 键「欣赏视角」——正面/侧面回眸，边骑边看可爱的她；手写 WebGL2 + Rust/WASM，离线可玩。" />
+<title>OMEGA · 虚空骑迹 — 幻想狂想曲 / VOID RIDER</title>
+<meta name="description" content="极限环之后，遁入虚空。OMEGA v3.0 幻想狂想曲：星爆点按即燃 + DNF 式「幻想觉醒」全屏切入；24 种动作与组合键（二段跳/超级跳/星落猛击/星闪冲刺/星翼滑翔/多段花式/特技/招牌动作）；19 位骑手各有专属特性；上下左右方向键全可用、左右转向可见；小鲸与 M4 MAX ULTRA 精修模型；单文件约 1 MB、离线 0 外部请求。" />
 <meta name="author" content="cyvaleth.com · linyucion · 小鲸 × MiniMax M4" />
 <meta name="home" content="https://cyvaleth.com/" />
 <style>/*__OMEGA_CSS__*/</style>
@@ -93,6 +93,8 @@
           <span class="chip" id="fpsChip">FPS —</span>
           <span class="chip wasm" id="wasmChip">RUST/WASM</span>
           <span class="chip" id="camChip" title="V 循环视角 · B 欣赏视角">3RD</span>
+          <span class="chip trait" id="traitChip" title="当前骑手特性（C 切换角色）">✦ 鲸跃三段</span>
+          <span class="chip burst" id="burstChip" hidden>BURST</span>
           <span class="chip coop" id="coopChip" hidden>CO-OP</span>
           <span class="chip trick" id="trickChip" hidden>AIR</span>
         </div>
@@ -127,7 +129,7 @@
       <div class="boost-wrap">
         <div class="boost-head"><span><b>星爆</b> BOOST</span><span id="boostPct">100%</span></div>
         <div class="boost-track"><i id="boostBar"></i><div class="boost-shine"></div></div>
-        <div class="boost-sub"><span>SHIFT 星爆 · SPACE 跳跃</span><span>星屑 · 门环充能</span></div>
+        <div class="boost-sub"><span>SHIFT 点按星爆 / 觉醒</span><span>星屑 · 门环充能</span></div>
       </div>
     </div>
 
@@ -148,7 +150,7 @@
     </div>
 
     <div class="hud-hint" id="hudHints">
-      <span><kbd>A</kbd><kbd>D</kbd> 转向 · 星旋</span><span><kbd>W</kbd> 加速</span><span><kbd>S</kbd> 减速</span><span><kbd>SPACE</kbd> 跳跃</span><span><kbd>SHIFT</kbd> 星爆 · 星翻</span><span><kbd>V</kbd> 视角</span><span><kbd>B</kbd> 欣赏</span><span><kbd>H</kbd> 拍照</span><span><kbd>N</kbd> 联机</span><span><kbd>C</kbd> 角色</span><span><kbd>L</kbd> 日志</span><span><kbd>P</kbd> 暂停</span>
+      <span><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> 转向 · 星旋</span><span><kbd>W</kbd><kbd>↑</kbd> 加速</span><span><kbd>S</kbd><kbd>↓</kbd> 减速</span><span><kbd>SPACE</kbd> 跳 / 二段跳</span><span><kbd>W</kbd>+<kbd>SPACE</kbd> 超级跳</span><span><kbd>S</kbd>+<kbd>SPACE</kbd> 星落</span><span><kbd>K</kbd> 星翻 · <kbd>↑</kbd><kbd>↓</kbd> 空翻</span><span><kbd>E</kbd> 特技 · <kbd>T</kbd> 招牌 · <kbd>G</kbd> 滑翔</span><span>双击 <kbd>A</kbd><kbd>D</kbd> 星闪冲刺</span><span><kbd>SHIFT</kbd> 点按星爆 / 觉醒</span><span><kbd>V</kbd> 视角</span><span><kbd>B</kbd> 欣赏</span><span><kbd>H</kbd> 拍照</span><span><kbd>N</kbd> 联机</span><span><kbd>C</kbd> 角色</span><span><kbd>L</kbd> 日志</span><span><kbd>P</kbd> 暂停</span>
     </div>
     <div class="hud-audio" id="audioHint"><span class="pulse-dot"></span>点击或按任意键 · 开启声场</div>
     <div class="trick-banner" id="trickBanner" aria-live="polite">
@@ -163,7 +165,7 @@
   <!-- pause / menu -->
   <div id="pause" class="pause" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" hidden>
     <div class="pause-card">
-      <div class="p-k">VOYAGE PAUSED · 星海暂歇 · v2.2 幻想回眸</div>
+      <div class="p-k">VOYAGE PAUSED · 星海暂歇 · v3.0 幻想狂想曲</div>
       <div class="p-title" id="pauseTitle">暂停</div>
       <div class="p-stats" id="pauseStats"></div>
       <div class="p-actions">
@@ -180,12 +182,21 @@
       </div>
       <div class="p-keys">
         <span><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> 转向 · 空中星旋</span>
-        <span><kbd>W</kbd> 加速</span><span><kbd>S</kbd> 减速</span><span><kbd>SPACE</kbd> 跳跃</span><span><kbd>SHIFT</kbd> 星爆 · 空中星翻</span>
+        <span><kbd>W</kbd><kbd>↑</kbd> 加速</span><span><kbd>S</kbd><kbd>↓</kbd> 减速</span>
+        <span><kbd>SPACE</kbd> 跳跃 / 空中二段跳</span><span><kbd>W</kbd>+<kbd>SPACE</kbd> 超级跳</span><span><kbd>S</kbd>+<kbd>SPACE</kbd> 星落猛击</span>
+        <span><kbd>K</kbd> 星翻 · <kbd>↑</kbd>/<kbd>↓</kbd> 前/后空翻</span><span><kbd>E</kbd> 特技</span><span><kbd>T</kbd> 招牌动作</span><span><kbd>G</kbd> 星翼滑翔</span>
+        <span>双击 <kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> 星闪冲刺</span><span><kbd>SHIFT</kbd> 点按星爆（能量≥70% 触发幻想觉醒）</span>
         <span><kbd>V</kbd> 第三/第一/欣赏</span><span><kbd>B</kbd> 欣赏视角（正面↔侧面回眸）</span><span><kbd>H</kbd> 拍照模式</span><span><kbd>N</kbd> 匿名联机</span><span><kbd>C</kbd> 切换角色</span><span><kbd>L</kbd> 更新日志</span><span><kbd>F</kbd> 全屏</span>
       </div>
-      <div class="p-note">金环 · PERFECT 积攒连击；星屑充能星爆。Space 腾空，A/D 星旋，Shift 星翻；三段星隧的侧壁与天顶都能骑，星圈在等你。按 <kbd>B</kbd> 或点「欣赏视角」，让她回眸给你看。</div>
-      <div class="p-credit">全员 19 位骑手与 AI 协作者署名见「更新日志」；小鲸形象参考：B 站 @ZipZipPipe · @这个刀子真甜 · @上善无形（社区二创，非官方）；像素精灵素材：dsh-pet（Apache-2.0）；其他角色来自 chu-pet；MiniMax M4 原画/表情包/导演稿来自搭档与 M4 本人；Kimi酱 / Kimi Code 独立审阅；我们的家园：cyvaleth.com · 幻想奏界 · 幻想十三阶 · 显现。</div>
+      <details class="p-moves" id="moveSheet">
+        <summary>📖 招式表 · MOVE SHEET · 24 种动作与组合键 <i>点开看全</i></summary>
+        <div class="mv-tip" id="moveTip"></div>
+        <div id="moveList" class="move-list"></div>
+      </details>
+      <div class="p-note">星爆改成 <b>点按一次</b> 自动冲刺；能量 ≥70% 时点按会切入 <b>幻想觉醒</b>（DNF 式全屏切入镜头 + 她的一句觉醒台词 + 专属特性）。空中 <kbd>SPACE</kbd> 二段跳，<kbd>W</kbd>+<kbd>SPACE</kbd> 超级跳，<kbd>S</kbd>+<kbd>SPACE</kbd> 星落猛击；<kbd>K</kbd>/<kbd>↑</kbd>/<kbd>↓</kbd> 翻转，<kbd>E</kbd> 特技，<kbd>T</kbd> 招牌，<kbd>G</kbd> 滑翔；19 位骑手各有特性（角色面板可见）。</div>
+      <div class="p-credit">全员 19 位骑手与 AI 协作者署名见「更新日志」；小鲸形象参考：B 站 @ZipZipPipe · @这个刀子真甜 · @上善无形（社区二创，非官方）；像素精灵素材：dsh-pet（Apache-2.0）；其他角色来自 chu-pet；MiniMax M4 原画/表情包/导演稿/本版特性与觉醒台词来自搭档与 M4 本人；Kimi酱 / Kimi Code、Cursor 酱、反重力酱、Codex 酱、Claude Code 酱审阅；我们的家园：cyvaleth.com · 幻想奏界 · 幻想十三阶 · 显现。</div>
       <a class="p-hd" href="https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip" target="_blank" rel="noopener">✨ 幻想回眸 · 高清角色写真包（19 位骑手 2K 写真 + 512px 头像 + 立绘总览）· R2 免费下载 ↗</a>
+      <a class="p-hd p-ultra" href="https://download2.chu-2.moe/omega/omega-max-ultra-v3.0.zip" target="_blank" rel="noopener">💎 MAX ULTRA · 小鲸 &amp; M4 4K 精修写真 + 觉醒立绘（默认用你的模型 · 小鲸）· R2 免费下载 ↗</a>
     </div>
   </div>
 
@@ -194,11 +205,33 @@
     <div class="cl-card">
       <button id="changelogClose" class="net-close" type="button" aria-label="关闭更新日志">×</button>
       <div class="cl-k">CHANGELOG · 更新日志</div>
-      <div class="cl-title" id="clTitle">OMEGA v2.2 · 幻想回眸</div>
-      <div class="cl-sub">FANTASY GLANCE · 19 位骑手 · 欣赏视角 / 星隧 / 花式 / 星圈 · 极致性能 × 极致小巧</div>
+      <div class="cl-title" id="clTitle">OMEGA v3.0 · 幻想狂想曲</div>
+      <div class="cl-sub">FANTASY RHAPSODY · 24 动作 / 19 特性 / 觉醒切入 · 欣赏视角 · 极致性能 × 极致小巧</div>
       <div id="changelogBody" class="cl-body"></div>
       <div class="cl-actions"><button id="changelogClose2" class="net-btn primary" type="button">回到星海 →</button><span class="cl-hint">L 打开 · Esc 关闭 · 全员署名与许可都在这里</span></div>
     </div>
+  </div>
+
+  <!-- v3.0 awakening cut-in (DNF-style): 3D hero close-up behind + portrait card + slashes + name -->
+  <div id="awaken" class="awaken" aria-hidden="true">
+    <div class="aw-bg"></div>
+    <div class="aw-lines"></div>
+    <div class="aw-slash s1"></div><div class="aw-slash s2"></div><div class="aw-slash s3"></div>
+    <div class="aw-card">
+      <div class="aw-kicker" id="awakenMeta">STAR BURST · AWAKENING</div>
+      <div class="aw-title">幻想觉醒 <i>FANTASY AWAKENING</i></div>
+      <div class="aw-main">
+        <img id="awakenImg" class="aw-img" alt="" draggable="false" />
+        <div class="aw-copy">
+          <div class="aw-name" id="awakenName"></div>
+          <div class="aw-en" id="awakenEn"></div>
+          <div class="aw-line" id="awakenLine"></div>
+          <div class="aw-trait" id="awakenTrait"></div>
+        </div>
+      </div>
+      <div class="aw-foot"><span>点按即燃</span><span>星海让路</span><span>幻想狂想曲</span></div>
+    </div>
+    <div class="aw-flash"></div>
   </div>
 
   <!-- touch controls -->
@@ -209,8 +242,11 @@
     </div>
     <div class="touch-act">
       <button id="touchPOV" class="t-btn small" type="button" aria-label="切换视角：第三/第一/欣赏">视角</button>
-      <button id="touchJump" class="t-btn jump" type="button" aria-label="跳跃">跳跃</button>
-      <button id="touchBoost" class="t-btn boost" type="button" aria-label="星爆">星爆</button>
+      <button id="touchFlip" class="t-btn small" type="button" aria-label="星翻">星翻</button>
+      <button id="touchTrick" class="t-btn small" type="button" aria-label="特技动作">特技</button>
+      <button id="touchJump" class="t-btn jump" type="button" aria-label="跳跃 / 二段跳">跳跃</button>
+      <button id="touchGlide" class="t-btn small" type="button" aria-label="星翼滑翔">滑翔</button>
+      <button id="touchBoost" class="t-btn boost" type="button" aria-label="点按星爆 / 觉醒">星爆</button>
     </div>
   </div>
 
@@ -241,7 +277,7 @@
       <button id="charClose" class="net-close" type="button" aria-label="关闭角色面板">×</button>
       <div class="net-k">RIDER CAST · 角色工坊</div>
       <div class="net-title" id="charTitle">选择你的骑手</div>
-        <p class="net-lead">原版醍醐 + 全部 17 包 chu-pet 骑手（国内全阵容 + Gemini 猫猫、GPT 酱、Claude酱、克劳德鱼、Opus大小姐、Copilot酱、Grok酱、CUDA娘）+ MiniMax M4，共 19 位。小鲸（DeepSeek 鲸鱼娘）的形象参考首发鲸鱼娘网页与 B 站 @ZipZipPipe · @这个刀子真甜 · @上善无形 的社区二创（非官方）。选择即切换 3D 骑行皮肤与头像，会记住上一次选择；全员署名与更新日志见 L。</p>
+        <p class="net-lead"><b>默认骑手：DeepSeek 鲸鱼娘 · 小鲸（你的模型）</b>，与 <b>MiniMax M4</b> 一同获得 MAX ULTRA 精修模型与专属觉醒切入；其余 17 位 chu-pet 骑手 + 原版醍醐共 19 位，<b>每位都有真实生效的专属特性</b>（角色卡上有名称与说明）。小鲸形象参考首发鲸鱼娘网页与 B 站 @ZipZipPipe · @这个刀子真甜 · @上善无形 的社区二创（非官方）。选择即切换 3D 骑行皮肤、头像与特性；会记住上一次选择；全员署名与更新日志见 L。</p>
       <div id="charGrid" class="char-grid" aria-live="polite"></div>
       <div class="char-foot" id="charFoot"></div>
       <div class="char-actions">

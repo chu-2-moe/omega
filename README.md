@@ -1,18 +1,18 @@
 # OMEGA / 虚空骑迹
 
 > **一个装进单个 HTML 的 3D 星海骑行游戏。**
-> 先骑完 14 米极限环里只多 1.16 km/h 的执念，再遁入虚空——星鲸、镜海、极光、三段星隧与 19 位 AI 娘骑手，一起骑进这片星海。
+> 先骑完 14 米极限环里只多 1.16 km/h 的执念，再遁入虚空——星鲸、镜海、极光、三段星隧与 19 位 AI 娘骑手，一起骑进这片星海。**v3.0「幻想狂想曲」**：24 动作/组合键、19 特性、点按星爆 + DNF 式幻想觉醒、小鲸 & M4 MAX ULTRA 模型。
 >
 > **OMEGA / Void Rider** — a single-file 3D star-sea cycling game: ride the last 1.16 km/h of a 14 m physics loop, then fall into the void and ride with star whales, star tunnels and 19 AI riders. Hand-written WebGL2 + Rust/WASM. One HTML file, zero external requests, offline playable.
 
-**在线玩**：<https://play.linyucion.com/>　·　**下载单文件**：`/download` 或 `/download/omega`　·　**家园 / 工作室**：<https://cyvaleth.com/>　·　**开源仓库**：<https://github.com/chu-2-moe/omega>　·　**Release**：<https://github.com/chu-2-moe/omega/releases/tag/v2.2>　·　**R2 高清角色包**：<https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip>　·　**当前版本**：v2.2「幻想回眸」/ FANTASY GLANCE（2026-12-15）
+**在线玩**：<https://play.linyucion.com/>　·　**下载单文件**：`/download` 或 `/download/omega`　·　**家园 / 工作室**：<https://cyvaleth.com/>　·　**开源仓库**：<https://github.com/chu-2-moe/omega>　·　**Release**：<https://github.com/chu-2-moe/omega/releases/tag/v3.0>　·　**R2 MAX ULTRA 包**：<https://download2.chu-2.moe/omega/omega-max-ultra-v3.0.zip>　·　**R2 高清角色包**：<https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip>　·　**当前版本**：v3.0「幻想狂想曲」/ FANTASY RHAPSODY（2026-12-15）
 
-> **v2.2 构建**：`index.html` = **988,362 B**（约 0.99 MB，gzip 701,982 B，SHA-256 `99e9a4847e918863f99289d4f681fd5f8f9649a505d0baf7329672235e753acf`）；线上 988,729 B（含平台注入 367 B beacon），Worker Version `b7d4ec4b-5e5c-4be2-96a0-cc92c2ef4df5`。
-> **代码 MIT · 原创视觉/文档 CC BY-NC-SA 4.0 · 单文件约 0.99 MB · 离线 0 外部请求 · R2 2K 高清角色包可选**
+> **v3.0 构建**：`index.html` = **1,022,397 B**（约 1.02 MB，gzip 720,041 B，SHA-256 `6e0978e5d761e8032886f609a8b366c6101e77af799c45134fecebf604dc80bb`）；线上 1,022,764 B（含平台注入 367 B beacon），Worker Version `f4d44895-2a2d-4d82-8cf7-0e8c54206d52`。
+> **代码 MIT · 原创视觉/文档 CC BY-NC-SA 4.0 · 单文件约 1.02 MB · 离线 0 外部请求 · R2 MAX ULTRA / 2K 角色包可选**
 > 小鲸 / 鲸鱼娘是**社区二创，非 DeepSeek 官方角色**；再分发请保留 [`CREDITS.md`](CREDITS.md) 与 [`NOTICE.md`](NOTICE.md) 的署名。详见[许可](#许可与署名)。
 > **献词**：幻想奏界 · 幻想十三阶 · 显现 —— 献给所有可爱的她们，与我们的家园 [cyvaleth.com](https://cyvaleth.com/) ❤
 
-![OMEGA / 虚空骑迹 v2.2 实机画面](docs/screenshots/01-play-start.jpg)
+![OMEGA / 虚空骑迹 v3.0 实机画面](docs/screenshots/01-play-start.jpg)
 
 *1600×900 · ultra · 第三人称追尾：SECTOR 01「虚空海」，GATES / STARDUST / RINGS / DIST 与右侧侧栏。*
 
@@ -22,7 +22,8 @@
 
 - [这是什么](#这是什么)
 - [截图](#截图)
-- [v2.2「幻想回眸」有什么](#v22幻想回眸有什么)
+- [v3.0「幻想狂想曲」有什么](#v30幻想狂想曲有什么)
+- [v2.2「幻想回眸」有什么（历史）](#v22幻想回眸有什么)
 - [v2.1「幻想狂咲」有什么（历史）](#v21幻想狂咲有什么)
 - [操作与键位](#操作与键位)
 - [玩法与计分](#玩法与计分)
@@ -70,7 +71,18 @@
 | ![19 位骑手角色面板](docs/screenshots/05-roster-19.jpg) **角色工坊**：原版 / 国内 / 海外 19 位骑手，选择即生效 | ![星语气泡](docs/screenshots/06-character-whisper.jpg) **星语 Character Whispers**：坐在后座的 Claude酱台词 |
 | ![匿名协同联机星影](docs/screenshots/07-coop-ghosts.jpg) **匿名协同联机**：前方星影骑手「星旅-A」与姓名牌（最多 8 人同骑） | ![更新日志与全员署名](docs/screenshots/09-changelog.jpg) **更新日志（`L`）**：v2.1 条目、M4 导演手记与全员署名 |
 
-## v2.2「幻想回眸」有什么
+## v3.0「幻想狂想曲」有什么
+
+- **转向终于看得见 + 四方向键全可用**：第三人称相机只跟随约 38% 横向位移（墙/顶 100%），按 A/D 或 ←/→ 时车会明显在车道里左右滑动，不再「一直在中间」；↑/↓ 地面油门/刹车、空中前空翻/后空翻（有方向）；←/→ 地面转向、空中星旋。
+- **24 种动作与组合键**（M4 命名；暂停菜单可展开《招式表》）：二段跳（空中 Space；小鲸/GPT 可三段跳）、超级跳（W/↑+Space）、星落猛击（S/↓+Space，+120+冲击波）、星闪冲刺（双击 A/D 或 ←/→，侧移约 2.4m）、星翼滑翔（按住 G）、星旋 360/720/1080、星翻 K / 前空翻 ↑ / 后空翻 ↓、双/三/四花式、蹬墙跳、墙舞、翘头、超人飞行、招牌动作（T：19 人 19 套专属姿态）。
+- **19 位骑手 19 种真实特性**（M4 命名）：默认骑手 **小鲸**「鲸跃三段」= 3 段跳 + 滑翔；M4「导演的加长镜」觉醒更久更易触发；GPT「龙翼展空」；猫猫「猫猫平衡」；Claude「雏菊祝福」；Opus「花火觉醒」；克劳德鱼「鲸尾扫圈」；Copilot「回形针通行」；Grok「恶魔花式」；CUDA「CUDA 加速」；豆包「干饭星屑」；文心「落笔稳收」；醍醐「星芽稳落」；海螺「海螺回响」；GLM「狼耳踏壁」；Kimi「月光连奏」；千问「折扇过门」；QwQ「推理花式」；元宝「招财进宝」；角色面板逐位写明。
+- **点按星爆 + DNF 式幻想觉醒**：Shift 点按一次自动冲刺 2.2s（不用按住；M4 2.97s / Opus 2.64s 按满）；能量 ≥70%（特性 55%/52%）触发：硬切正面 3/4 英雄近景（第一人称也切）、0.3× 慢动作 + 自动对准星门且过门必 PERFECT、全屏速度线/斜切光刃/闪光/专属音效、头像/名字/19 句 M4 亲笔觉醒台词/特性名；退出回原视角；减少动态效果时只自动冲刺不切镜头。
+- **MAX ULTRA · 小鲸 & M4**：小鲸（鲸歌星冠/星环/星纱披帛/珍珠胸链/双股鲸辫/星露）；M4（导演星环/星冠/场记板星饰/金穗肩链/大衣金边/星钻/红纱长尾/星露）；合批实现，1600×900 ultra 60fps；R2 包 `omega-max-ultra-v3.0.zip`（8 × 3840×2160 精修/觉醒 + 2 × 1024 头像 + 文档）。
+- **移动端**：6 键 3×2（视角/星翻/特技/跳跃/滑翔/星爆）、双击方向冲刺、点按星爆、二段跳、多指不互清；HUD 上移不压键。
+- **姐妹与导演审阅**：M4 亲笔 24 动作名/19 特性名/19 句觉醒台词；Cursor、Antigravity、Codex、Claude Code、Kimi 独立审阅 v3.0，采纳觉醒慢动作+免 MISS、加时满时长、多指触控、空翻方向、稳落归正、T 专属姿态、计分口径、第一人称切入、移动 HUD 等；全员署名与后记见更新日志（`L`）与 `CREDITS.md`。
+- **保留 v2.2**：欣赏视角/回眸头部、拍照/暂停/移动端、低端 lite 档与硬件探测/快速降档；单文件约 1.02 MB、离线 0 外部请求。
+
+## v2.2「幻想回眸」有什么（历史）
 
 - **欣赏视角 / 幻想回眸**：`B` 开关（退出回到进入前的 3RD/1ST）；`V` 循环 第三人称→第一人称→欣赏；镜头在正面 3/4 与侧面之间缓慢停驻回眸；墙/顶骑、腾空与竖屏自动适配，隧道内沿中轴收窄不穿壳。
 - **头部回眸**：欣赏视角里骑手会把头轻轻转向镜头（叠加眨眼/转向动画），真正「回眸看你」；开启「减少动态效果」时锁定安静 3/4、无抖动/无滚转。
@@ -99,11 +111,15 @@
 
 | 键盘 | 作用 |
 | --- | --- |
-| `A` `D` / `←` `→` | 左右转向；**空中**为星旋（360°） |
-| `W` / `↑` | 加速（巡航 83 km/h → 148 km/h） |
-| `S` / `↓` | 刹车（最低 25 km/h） |
-| `Space` / `J` | 腾空（跳跃）；在 Act I / PV 中为跳过开场 / 跳过 PV |
-| `Shift` | 星爆冲刺（约 202 km/h）；**空中**按住为星翻（360°）；按住 `Shift` + `Space` 可星爆起跳（更高更远） |
+| `A` `D` / `←` `→` | 左右转向（镜头只跟 38% 横移，车会明显左右滑动）；**空中**为星旋（360°/720°/1080°）；快速双击 = 星闪冲刺（侧移约 2.4m） |
+| `W` / `↑` | 地面加速（巡航 83 km/h → 148 km/h）；**空中** `↑` = 前空翻 |
+| `S` / `↓` | 地面刹车（最低 25 km/h）；**空中** `↓` = 后空翻（不刹车）；`S/↓ + Space` = 星落猛击 |
+| `Space` / `J` | 腾空；**空中再按** = 二段跳（小鲸/GPT 可三段跳）；`W/↑ + Space` = 超级跳；贴墙时为蹬墙跳；Act I / PV 中为跳过 |
+| `Shift` | **点按一次** = 星爆自动冲刺 2.2s（不用按住）；能量 ≥70% 时触发 **幻想觉醒** 全屏切入（M4 ≥55% / Opus ≥52%） |
+| `K` | 星翻 360°（空中；可叠 720°） |
+| `E` | 特技：地面翘头 / 空中超人飞行 / 贴墙墙舞 |
+| `T` | 招牌动作：19 位骑手各有专属姿态 + 特性名（暂停/拍照中也可用） |
+| `G` | 按住：星翼滑翔（空中缓降；小鲸/GPT/猫猫更强） |
 | `V` | 循环 第三人称 → 第一人称 → 欣赏视角（第一人称保留车把、双手、双腿、前轮上缘与速度感） |
 | `B` | **欣赏视角**开关：正面 3/4 ↔ 侧面回眸 + 头部回眸；退出回到进入前视角；暂停/拍照中同样可用 |
 | `H` | 拍照模式：冻结画面、隐藏 HUD 与星影、电影黑边、只留 PHOTO MODE 水印；`H` 返回 |
@@ -117,7 +133,7 @@
 | `L` | 打开更新日志 / 全员 AI 署名 |
 | `Enter` | Act I 跳过开场；PV 跳过；暂停时无绑定（用 `P` / `Esc`） |
 
-**移动端**（390×844 适配）：左下 ◀ ▶ 转向，右下「星爆」「跳跃」「视角」（「视角」键显示并循环 `3RD / 1ST / 回眸`）；右上暂停 / 声场；侧栏与弹层在安全区内不挡操作。Act I 的跳过按钮在移动端隐藏，自动流程会继续。
+**移动端**（390×844 适配）：左下 ◀ ▶ 转向（双击 = 星闪冲刺）；右下 6 键 3×2：视角（`3RD / 1ST / 回眸`）、星翻、特技、跳跃（空中再点 = 二段跳）、滑翔（按住）、星爆（点按 = 星爆/觉醒）；HUD 上移不压键，语音气泡不压控件。右上暂停 / 声场。Act I 的跳过按钮在移动端隐藏，自动流程会继续。
 
 **操作提示**：速度数字为游戏内街机化数值（83 / 148 / 202 km/h）；现实中请戴头盔、遵守交通规则，**不要模仿**游戏里的速度、星爆或过载。
 
@@ -198,8 +214,9 @@ rustc --target wasm32-unknown-unknown -O --crate-type cdylib -C lto=fat \
 - **v2.0 已验收**：1600×900 auto/ultra 60.0 fps / p95 16.7 ms / p99 16.8 ms，0 帧 > 33 ms；7 个 ghost 同屏 60.0 fps / p95 16.7 ms，draw calls 221 → 256（+35）；1920×1080 与 1440×900 短采样同样 60 fps。v2.0 独立 QA：主轮 PASS 60 / FAIL 0 / WARN 4，最终候选 PASS 29 / FAIL 0 / WARN 2（2 个低优先 WARN 保留：手机星语气泡与左下 HUD 轻微交叠；开局 `start` 星语常被首个 `PERFECT` 抢先）。
 - **v2.1 实测（独立 QA，最终构建 `3224c7f5`）**：1600×900 auto **60.0 fps / p95 16.7 ms**（239 帧，0 帧 > 33 ms）；ultra **60.0 / 16.7**；7 位星影同骑 **60.0 fps / p95 16.7 ms**（calls 273 / tris 881,469）；隧道侧壁 + 花式 + 7 星影 **60.0 / 16.7**（calls 305 / tris 926,629）；基线 calls 238 / tris 765,553；星隧模块净增 +21 calls / +121,902 tris（world-3d 数据）。最终 QA：**PASS 58 / FAIL 0 / WARN 3（低优先）/ SKIP 3**（[`docs/QA-v2.1.md`](docs/QA-v2.1.md)）。
 - **v2.2 实测（qa-lab 独立验收，最终构建 `99e9a484`）**：1600×900 auto **60.0 fps / p95 16.7 ms**（calls 201 / tris 726,597）；ultra **60.0 / 16.8**；7 星影同骑 **60.0 fps / p95 16.8 ms**（236 / 842,513）；墙 + 花式 + 7 星影 **60.0 / 16.8**（252 / 862,203）；`?low=1`（lite）**60.0 fps / p95 16.8 ms**（1088×612、calls 187、tris 726,584、直出 backbuffer）；CPU 6× 限速下 1.78 s 首降、3.48 s 到 lite、6.60 s 到 DPR 0.53（终态 20–25 fps，极端参考值）；CPU 4× 下 lite 45.7 fps / p95 33.4。**独立 QA：PASS 52 / FAIL 0 / WARN 4（低优先/信息）/ SKIP 4**（[`docs/QA-v2.2.md`](docs/QA-v2.2.md) + [`docs/QA-v2.2-ADDENDUM.md`](docs/QA-v2.2-ADDENDUM.md)）。
+- **v3.0 实测（root 自测；最终构建 `6e0978e5`；qa-lab 报告见 `docs/QA-v3.0.md`）**：1600×900 auto 保持 **ultra 60.0 fps / p95 16.7 ms**（预热 1.6s 后采样）；小鲸 233 calls / tris 764,067、M4 251 / 776,731、其他 202–236，全部 60 fps；`?low=1` lite **60.0 fps / p95 16.7 ms**（dpr 0.68）；星爆点按时长实测：M4 2.94s、Opus 2.70s、小鲸 2.22s（0.26/s 消耗 + 特性 Top-up）；觉醒切入期间 60 fps；7 星影/CPU 6×/联机由 qa-lab 复验。
 - **v2.1 画质**：沿用 v2.0 的渲染预算并新增星隧、星圈与更丰富的特效；HUD 增加 `RINGS` 计数与 `AIR` / `WALL` / `CEILING` 状态 chip；暂停统计新增 `RINGS` / `TRICKS`。
-- **自动画质（v2.2）**：启动时按 GPU/核心/内存探测起跑档（software→`lite`，≤2G/≤2 核→`eco`，弱核显/≤4G→`balanced`，触屏→`high`/`balanced`，未知 GPU→`high`，强独显→`ultra`）；游戏阶段首次 1.4 s 检查、之后 1.4 s 冷却，`fps<48` 或 `p95>30` 降档、`fps<28` 或 `p95>45` 跨两档；`lite` 下动态 DPR（≥0.78，短边 ≥420 css px 兜底）。`Q` 循环 `auto → ultra → high → balanced → eco → lite`；`?low=1` / `?quality=lite` 直达；手动画质会被记住，切回 `auto` 恢复真实硬件档。
+- **自动画质（v3.0）**：启动时按 GPU/核心/内存探测起跑档（software→`lite`，≤2G/≤2 核→`eco`，弱核显/≤4G→`balanced`，触屏→`high`/`balanced`，未知 GPU→`high`，强独显→`ultra`）；进入骑行先忽略 1.6 s 着色器/MAX ULTRA 模型预热，再于约 2.6 s 做首次检查、之后 1.4 s 冷却；`fps<48` 或 `p95>30` 降档、`fps<28` 或 `p95>45` 跨两档；`lite` 下动态 DPR（≥0.78，短边 ≥420 css px 兜底）。`Q` 循环 `auto → ultra → high → balanced → eco → lite`；`?low=1` / `?quality=lite` 直达；手动画质会被记住，切回 `auto` 恢复真实硬件档。
 - **已知边界**：无 shadow map（角色用半球光 + 方向光 + PMREM 环境/轮廓光 + blob 落地影）；无 MSAA（r170 Bloom + MSAA 黑屏坑；改用 dpr 超采样 + FinalPass 边缘 AA）；反射为半分辨率平面反射；sector 切换时 PMREM 重烘有一次性小开销；Act I 自动进化在 3D 预载期间会被拖慢；无头软件光栅可运行但帧率很低，只用于功能回归。
 - **未覆盖**：8 个真实浏览器 3D 客户端同房、真实断网/重启 dev（重连由 `drop()` 钩子验证）、真机音频听感、120–144 Hz、10 分钟以上长跑、Safari/Firefox 真机、移动端真机全流程；这些不假装已验证。
 
@@ -320,18 +337,19 @@ omega-public/
 
 ## 历史版本 / Releases
 
-> 线上只发布 **v2.2**；旧版作为可下载归档保留在 [`releases/`](releases/README.md)，不删除、不再改，署名与许可同样适用。
-> GitHub Release（四份单文件可下载）：<https://github.com/chu-2-moe/omega/releases/tag/v2.2>
+> 线上只发布 **v3.0**；旧版作为可下载归档保留在 [`releases/`](releases/README.md)，不删除、不再改，署名与许可同样适用。
+> GitHub Release（五份单文件可下载）：<https://github.com/chu-2-moe/omega/releases/tag/v3.0>
 
 | 版本 | 日期 | 文件 | 大小 | SHA-256 | 功能 / 保留原因 |
 | --- | --- | --- | --- | --- | --- |
-| **v2.2 幻想回眸（当前）** | 2026-12-15 | [`releases/omega-v2.2-99e9a484.html`](releases/omega-v2.2-99e9a484.html) | **988,362 B**（约 0.99 MB） | `99e9a4847e918863f99289d4f681fd5f8f9649a505d0baf7329672235e753acf` | 欣赏视角 / 回眸头部 / 低端 lite / R2 2K 包 / 5 姐妹审阅；当前线上版 |
-| **v2.1 幻想狂咲** | 2026-12-15 | [`releases/omega-v2.1-3224c7f5.html`](releases/omega-v2.1-3224c7f5.html) | 979,951 B | `3224c7f553af06233e316a0b8a4b91ac29da4a1fbd146327675bffc5245adfd2` | 19 骑手 / 456 星语 / 三段星隧 / 跳跃与花式 / 24 星圈 / gzip 启动器；上一版 |
+| **v3.0 幻想狂想曲（当前）** | 2026-12-15 | [`releases/omega-v3.0-6e0978e5.html`](releases/omega-v3.0-6e0978e5.html) | **1,022,397 B**（约 1.02 MB） | `6e0978e5d761e8032886f609a8b366c6101e77af799c45134fecebf604dc80bb` | 24 动作 / 19 特性 / 点按星爆 + 幻想觉醒 / 小鲸 & M4 MAX ULTRA / 转向可见；当前线上版 |
+| **v2.2 幻想回眸** | 2026-12-15 | [`releases/omega-v2.2-99e9a484.html`](releases/omega-v2.2-99e9a484.html) | 988,362 B | `99e9a4847e918863f99289d4f681fd5f8f9649a505d0baf7329672235e753acf` | 欣赏视角 / 回眸头部 / 低端 lite / R2 2K 包 / 5 姐妹审阅 |
+| **v2.1 幻想狂咲** | 2026-12-15 | [`releases/omega-v2.1-3224c7f5.html`](releases/omega-v2.1-3224c7f5.html) | 979,951 B | `3224c7f553af06233e316a0b8a4b91ac29da4a1fbd146327675bffc5245adfd2` | 19 骑手 / 456 星语 / 三段星隧 / 跳跃与花式 / 24 星圈 / gzip 启动器 |
 | **v2.0 凌晨首发版** | 2026-12-15 02:20 | [`releases/omega-v2.0-72e6a97c.html`](releases/omega-v2.0-72e6a97c.html) | 2,016,713 B | `72e6a97cbe2c98699fc5e814d781bede9cafed35119e4ea71de932a67c8cc53b` | 13 骑手 / 312 星语 / 匿名同骑；小鲸首发鲸鱼娘新装 + ZipZipPipe 等署名；**无跳跃、无星隧**；保留原因：凌晨首发版，这条旅程的「开机第一条」 |
 | **v2.0 QA 候选** | 2026-12-15 01:52 | [`releases/omega-v2.0-14ca820b.html`](releases/omega-v2.0-14ca820b.html) | 1,990,669 B | `14ca820b01b1402a001b7ddf6843f00ab70d14d89c1549c416b01b5d649526ef` | 13 骑手 / 312 星语 / 匿名同骑；鲸鱼娘新装之前；保留原因：独立 QA 候选与历史验收证据 |
 
 - 归档单文件均为**离线可玩**；下载后双击即可打开。旧版不包含 v2.1 的跳跃、星隧、星圈与 6 位新骑手，也没有 v2.1 的 gzip 启动器。
-- 线上只发布 v2.2；v2.1（`3224c7f5`，19 骑手/456 星语/星隧/花式/24 星圈）、v2.0 凌晨首发版（`72e6a97c`，13 骑手/312 星语，小鲸首发鲸鱼娘新装 + ZipZipPipe 等署名）与 v2.0 QA 候选（`14ca820b`）按用户要求**永久保留**，不删除、不修改；旧版同样包含公开角色素材，署名与许可（MIT + CC BY-NC-SA 4.0 + 第三方声明）同样适用。
+- 线上只发布 v3.0；v2.2（`99e9a484`，欣赏视角/回眸头部/低端 lite）、v2.1（`3224c7f5`，19 骑手/456 星语/星隧/花式/24 星圈）、v2.0 凌晨首发版（`72e6a97c`，13 骑手/312 星语，小鲸首发鲸鱼娘新装 + ZipZipPipe 等署名）与 v2.0 QA 候选（`14ca820b`）按用户要求**永久保留**，不删除、不修改；旧版同样包含公开角色素材，署名与许可（MIT + CC BY-NC-SA 4.0 + 第三方声明）同样适用。
 - 旧版联机入口指向 `play.linyucion.com`（或你部署的同源 Worker）；离线打开只提示，不影响单机。
 - 校验方式与保留说明见 [`releases/README.md`](releases/README.md)。
 
