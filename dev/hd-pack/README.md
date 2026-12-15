@@ -2,7 +2,7 @@
 
 > 在线玩：https://play.linyucion.com/　·　家园/工作室：https://cyvaleth.com/　·　开源：https://github.com/chu-2-moe/omega  
 > R2 下载：https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip  
-> 大小 / SHA256：**29,656,061 B**（28.27 MiB） / `e43ae4b1dbb7073edef65c06ab8b7687b4fb43909072cd874c40bf84da112694`（同目录 `.sha256` 可校验）  
+> 大小 / SHA256：**29,658,815 B**（28.27 MiB） / `6742ac347617971d7bfd77be05c1818ebb49ca0029e6ceba6460e03e1ddd7f16`（同目录 `.sha256` 可校验）  
 > 版本：v2.2「幻想回眸 / FANTASY GLANCE」· 2026-12-15
 
 ## 里面有什么

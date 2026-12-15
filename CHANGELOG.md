@@ -14,7 +14,7 @@
 - **头部回眸**：欣赏视角里骑手头部以阻尼轻转向镜头（叠加眨眼/转向动画）；减少动态效果时锁定安静 3/4，无抖动/无滚转。
 - **拍照 / 暂停 / 移动端**：`H` 冻结后 `V`/`B` 换机位、`H` 或点按 PHOTO MODE 返回；暂停菜单「欣赏视角 · 回眸」实时预览；移动端「视角」键显示 `3RD / 1ST / 回眸`。
 - **低端极致优化**：新增 `lite` 档（0.68× 分辨率、反射 0.14、Bloom 0.20、粒子 25%、无径向色散、**绕过 EffectComposer 直出 backbuffer**）；启动时按 GPU/核心/内存探测起跑档；1.4 s 首检、严重掉帧跨两档、`lite` 下动态 DPR（≥0.78，短边 ≥420 px 兜底）；`?low=1` / `?quality=lite` 直达；`Q` 新增 lite；手动画质记忆、切回 auto 恢复硬件档。
-- **R2 高清角色包**：19 骑手 × 2 张 2560×1440 回眸写真 + 19 × 512px 头像 + 3240×1866 立绘总览；<https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip>（29,656,061 B，SHA256 `e43ae4b1…`）；不增加单文件体积。
+- **R2 高清角色包**：19 骑手 × 2 张 2560×1440 回眸写真 + 19 × 512px 头像 + 3240×1866 立绘总览；<https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip>（29,658,815 B，SHA256 `6742ac34…`）；不增加单文件体积。
 - **姐妹署名**：更新日志 `.cl-sisters`（5 条后记）、31 条 credits、DSH × Blender 插件作者 `sixtysevenlf`。
 - **Blender 高模路线**：评估 `sixtysevenlf/dsh-blender-plugin`；v2.3 双轨（本体轻量 + R2 可选 GLB 高模）见 [`docs/BLENDER-HD-ROADMAP.md`](docs/BLENDER-HD-ROADMAP.md)（本轮未安装 Blender/插件，如实说明）。
 - **保留 v2.1 全部内容**：19 骑手、456 星语、三段星隧、24 星圈、跳跃/花式、更新日志/全员署名；单文件仍 < 1 MB。

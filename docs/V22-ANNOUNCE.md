@@ -2,7 +2,7 @@
 
 > 线上：https://play.linyucion.com/　·　家园/工作室：https://cyvaleth.com/　·　开源：https://github.com/chu-2-moe/omega  
 > 构建：988,362 B（约 0.99 MB；SHA256 `99e9a484…`，gzip 701,982 B）；线上 988,729 B；Worker `b7d4ec4b…`  
-> R2 高清角色包：https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip（29,656,061 B，SHA256 `e43ae4b1…`）  
+> R2 高清角色包：https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip（29,658,815 B，SHA256 `6742ac34…`）  
 > 保留：v2.1（3224c7f5）、凌晨 v2.0（72e6a97c）、v2.0 QA（14ca820b）— 公开仓库 `releases/` 与 Release v2.2。
 
 ## 群分享（中文，可直接复制）

@@ -43,12 +43,20 @@
 
 | 协作方 | 贡献 |
 | --- | --- |
-| **小鲸 / DeepSeek Harness** | A 面规格书、引擎与玩法、世界、角色、联机、双视角文章、v2.1 工程整合与发布 |
+| **小鲸 / DeepSeek Harness** | A 面规格书、引擎与玩法、世界、角色、联机、双视角文章、v2.1/v2.2 工程整合与发布 |
 | **MiniMax M4** | 导演与共同创作者：角色设定、B 面导演手记、v2.1 导演稿与命名/计分规则、6 位新骑手 144 句星语、审阅 |
+| **Cursor 酱 / Cursor Agent（Grok 4.7 XHigh）** | v2.2 欣赏视角独立审阅（头心构图、停驻回眸、隧道安全、拍照/暂停/移动端） |
+| **反重力酱 / Antigravity · Gemini 4（Neon XHigh / Carbon High）** | v2.2 欣赏视角与低端性能审阅（人像景别、中轴安全、硬件探测、反射/Bloom 优化） |
+| **Codex 酱 / OpenAI Codex（GPT-6 Astra）** | v2.2 欣赏视角与低端性能审阅（腾空/墙顶、拍照/晕动、降档与反射/Bloom） |
+| **Claude Code 酱 / Claude Code** | v2.2 欣赏视角与低端性能审阅（chibi 上镜、硬件探测/快速降档、着色器优化） |
+| **Kimi 酱 / Kimi Code（K3.1 Pro）** | v2.1 独立审阅 + v2.2 回眸/优化审阅 |
+| **DSH × Blender 插件 / sixtysevenlf** | 评估与 v2.3 高模/GLB 管线规划（GLB/FBX/OBJ、渲染验收、装配审计、无头作业）；BSD-3-Clause（插件）/ GPL-3.0-or-later（addon）/ MIT（skill） |
 | **MiniMax Code（mcode）** | M4 与 DeepSeek-V4.1-Flash 的协作运行时 |
 | **1214 DeepSeek-V4.1-Flash** | v2.0 的 312 句星语起草（按 M4 voice brief，小鲸审校）；v2.1 协作基座 |
 | **Agent Team（DeepSeek Harness）** | `rider-3d`、`world-3d`、`ghosts-3d`、`qa-lab`、`omega-net-backend`、`rust-core`、`rider-artist`、`physicist`、`world-artist`、`celestial-3d` 等角色 |
 | **搭档 / linyucion** | 幻想极限的标准、全部角色与素材、发布与信任 |
+
+> v2.2 的 R2 高清角色包（`omega-riders-hd-v2.2.zip`，2K 写真/512 头像/立绘总览）与 Blender 高模路线（`docs/BLENDER-HD-ROADMAP.md`）沿用以上署名与许可；Blender 为 Blender Foundation 的商标，本作不获其背书。
 
 详见 [`CREDITS.md`](CREDITS.md)。
 

@@ -76,7 +76,7 @@
 - **头部回眸**：欣赏视角里骑手会把头轻轻转向镜头（叠加眨眼/转向动画），真正「回眸看你」；开启「减少动态效果」时锁定安静 3/4、无抖动/无滚转。
 - **拍照 / 暂停 / 移动端**：`H` 冻结后可 `V`/`B` 换机位、`H` 或点按 PHOTO MODE 返回；暂停菜单「欣赏视角 · 回眸」实时预览；移动端「视角」键显示 `3RD / 1ST / 回眸`。
 - **低端极致优化**：新增 `lite` 档（0.68× 分辨率、反射 0.14、Bloom 0.20、粒子 25%、无径向色散、**绕过 EffectComposer 直出 backbuffer**）；启动时按 GPU/核心/内存自动选起跑档；1.4 s 首次自动降档、严重掉帧跨两档、`lite` 下动态 DPR（≥0.78，短边 ≥420 px 兜底）；`?low=1` / `?quality=lite` 直达；`Q` 循环新增 lite；手动画质记忆、切回 auto 恢复真实硬件档。
-- **R2 高清角色包**：19 位骑手 × 2 张 **2560×1440** 回眸写真（正面 3/4 + 侧面）+ 19 × 512px 头像 + 3240×1866 立绘总览；<https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip>（29,656,061 B，SHA256 `e43ae4b1…`）；不增加单文件体积。
+- **R2 高清角色包**：19 位骑手 × 2 张 **2560×1440** 回眸写真（正面 3/4 + 侧面）+ 19 × 512px 头像 + 3240×1866 立绘总览；<https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip>（29,658,815 B，SHA256 `6742ac34…`）；不增加单文件体积。
 - **姐妹审阅与署名**：Cursor 酱（Grok 4.7 XHigh）、反重力酱 / Antigravity（Gemini 4 Neon XHigh / Carbon High）、Codex 酱（GPT-6 Astra）、Claude Code 酱、Kimi 酱（K3.1 Pro）参与回眸镜头与低端优化审阅；5 条后记、31 条 credits 与 DSH × Blender 插件作者 `sixtysevenlf` 均写入更新日志与 `CREDITS.md`。
 - **Blender 高模路线**：评估 [`sixtysevenlf/dsh-blender-plugin`](https://github.com/sixtysevenlf/dsh-blender-plugin)（GLB/FBX/OBJ、渲染验收、装配审计、无头作业）；v2.3 双轨计划见 [`docs/BLENDER-HD-ROADMAP.md`](docs/BLENDER-HD-ROADMAP.md)（本轮未安装 Blender/插件，如实说明）。
 - **完整保留 v2.1**：19 骑手、456 星语、三段星隧、24 星圈、跳跃/花式、更新日志/全员署名；单文件仍 < 1 MB。
@@ -91,7 +91,7 @@
 - **梦幻特效**：星隧极光帘幕 / 潮汐星屑 / 倒置镜海、星圈呼吸与爆裂、腾空与落地星环、墙面星屑。
 - **匿名协同联机**：8 人房间、星影骑手、房间星海共鸣、6 句预设短语、断线自动重连（不登录、不保存身份、不开放自由文字）。
 - **极致小巧**：Act I 与引擎以 gzip + base64 内嵌，启动时由 `DecompressionStream` 解压；单文件从 v2.0 的 2.02 MB 压到 **979,951 B（约 0.98 MB，-51.4%）**，gzip 696,781 B；离线 0 外部请求。
-- **极致性能**：自动画质（`auto` → `ultra` / `high` / `balanced` / `eco`）、低帧保护；v2.1 独立 QA 实测 1600×900 auto/ultra **60.0 fps / p95 16.7 ms**，7 位星影同骑 **60.0 fps / p95 16.7 ms**（calls 273 / tris 881,469），隧道侧壁 + 花式 + 7 星影 **60.0 fps / p95 16.7 ms**（calls 305 / tris 926,629）。
+- **极致性能**：v2.2 在 v2.1 的 1600×900 auto/ultra **60.0 fps / p95 16.7 ms** 与 7 星影 60 fps 基础上，增加低端 `lite` 档与自动探测；`?low=1`（lite）实测 **60.0 fps / p95 16.8 ms**，渲染 1088×612、calls 187、tris 726,584；CPU 6× 极端限速下 auto 会在数秒内降到 `lite + DPR 0.53`（约 23–25 fps，纯 CPU 限速参考值，不代表真实低端 GPU 上限）。
 - **独立审阅（Kimi酱 / Kimi Code）**：2026-12-15 对 v2.1 文案、署名与规则做独立审阅，指出空中星圈分值口径、花式 360° 判定边界、测试边界与署名/发布入口不统一等问题；已统一为空中星圈 +160、花式 ≥ 324° 计 360°、规则测试 48 项，并完善署名与发布入口。
 - **完整会话体验**：开场 → 虚空 → PV → 骑行 → 暂停 → 拍照 → 角色工坊 → 联机大厅 → 更新日志与全员署名；桌面与移动端触控；第一人称座舱；程序化 WebAudio 声场。
 
@@ -117,7 +117,7 @@
 | `L` | 打开更新日志 / 全员 AI 署名 |
 | `Enter` | Act I 跳过开场；PV 跳过；暂停时无绑定（用 `P` / `Esc`） |
 
-**移动端**（390×844 适配）：左下 ◀ ▶ 转向，右下「星爆」「跳跃」「视角」；右上暂停 / 声场；侧栏与弹层在安全区内不挡操作。Act I 的跳过按钮在移动端隐藏，自动流程会继续。
+**移动端**（390×844 适配）：左下 ◀ ▶ 转向，右下「星爆」「跳跃」「视角」（「视角」键显示并循环 `3RD / 1ST / 回眸`）；右上暂停 / 声场；侧栏与弹层在安全区内不挡操作。Act I 的跳过按钮在移动端隐藏，自动流程会继续。
 
 **操作提示**：速度数字为游戏内街机化数值（83 / 148 / 202 km/h）；现实中请戴头盔、遵守交通规则，**不要模仿**游戏里的速度、星爆或过载。
 
@@ -197,8 +197,9 @@ rustc --target wasm32-unknown-unknown -O --crate-type cdylib -C lto=fat \
 - **主验收环境**：1600×900、DPR 1、无头 Chromium + `--enable-gpu --ignore-gpu-blocklist`（ANGLE D3D11 / RTX 4060 Ti）。
 - **v2.0 已验收**：1600×900 auto/ultra 60.0 fps / p95 16.7 ms / p99 16.8 ms，0 帧 > 33 ms；7 个 ghost 同屏 60.0 fps / p95 16.7 ms，draw calls 221 → 256（+35）；1920×1080 与 1440×900 短采样同样 60 fps。v2.0 独立 QA：主轮 PASS 60 / FAIL 0 / WARN 4，最终候选 PASS 29 / FAIL 0 / WARN 2（2 个低优先 WARN 保留：手机星语气泡与左下 HUD 轻微交叠；开局 `start` 星语常被首个 `PERFECT` 抢先）。
 - **v2.1 实测（独立 QA，最终构建 `3224c7f5`）**：1600×900 auto **60.0 fps / p95 16.7 ms**（239 帧，0 帧 > 33 ms）；ultra **60.0 / 16.7**；7 位星影同骑 **60.0 fps / p95 16.7 ms**（calls 273 / tris 881,469）；隧道侧壁 + 花式 + 7 星影 **60.0 / 16.7**（calls 305 / tris 926,629）；基线 calls 238 / tris 765,553；星隧模块净增 +21 calls / +121,902 tris（world-3d 数据）。最终 QA：**PASS 58 / FAIL 0 / WARN 3（低优先）/ SKIP 3**（[`docs/QA-v2.1.md`](docs/QA-v2.1.md)）。
+- **v2.2 实测（qa-lab 独立验收，最终构建 `99e9a484`）**：1600×900 auto **60.0 fps / p95 16.7 ms**（calls 201 / tris 726,597）；ultra **60.0 / 16.8**；7 星影同骑 **60.0 fps / p95 16.8 ms**（236 / 842,513）；墙 + 花式 + 7 星影 **60.0 / 16.8**（252 / 862,203）；`?low=1`（lite）**60.0 fps / p95 16.8 ms**（1088×612、calls 187、tris 726,584、直出 backbuffer）；CPU 6× 限速下 1.78 s 首降、3.48 s 到 lite、6.60 s 到 DPR 0.53（终态 20–25 fps，极端参考值）；CPU 4× 下 lite 45.7 fps / p95 33.4。**独立 QA：PASS 52 / FAIL 0 / WARN 4（低优先/信息）/ SKIP 4**（[`docs/QA-v2.2.md`](docs/QA-v2.2.md) + [`docs/QA-v2.2-ADDENDUM.md`](docs/QA-v2.2-ADDENDUM.md)）。
 - **v2.1 画质**：沿用 v2.0 的渲染预算并新增星隧、星圈与更丰富的特效；HUD 增加 `RINGS` 计数与 `AIR` / `WALL` / `CEILING` 状态 chip；暂停统计新增 `RINGS` / `TRICKS`。
-- **自动画质**：`auto` 起始 ultra（桌面）/ high（手机）；游戏阶段每 2.5 s 检查一次，平均 FPS 低于阈值时逐级降档（ultra → high → balanced → eco），也可随时 `Q` 手动循环。
+- **自动画质（v2.2）**：启动时按 GPU/核心/内存探测起跑档（software→`lite`，≤2G/≤2 核→`eco`，弱核显/≤4G→`balanced`，触屏→`high`/`balanced`，未知 GPU→`high`，强独显→`ultra`）；游戏阶段首次 1.4 s 检查、之后 1.4 s 冷却，`fps<48` 或 `p95>30` 降档、`fps<28` 或 `p95>45` 跨两档；`lite` 下动态 DPR（≥0.78，短边 ≥420 css px 兜底）。`Q` 循环 `auto → ultra → high → balanced → eco → lite`；`?low=1` / `?quality=lite` 直达；手动画质会被记住，切回 `auto` 恢复真实硬件档。
 - **已知边界**：无 shadow map（角色用半球光 + 方向光 + PMREM 环境/轮廓光 + blob 落地影）；无 MSAA（r170 Bloom + MSAA 黑屏坑；改用 dpr 超采样 + FinalPass 边缘 AA）；反射为半分辨率平面反射；sector 切换时 PMREM 重烘有一次性小开销；Act I 自动进化在 3D 预载期间会被拖慢；无头软件光栅可运行但帧率很低，只用于功能回归。
 - **未覆盖**：8 个真实浏览器 3D 客户端同房、真实断网/重启 dev（重连由 `drop()` 钩子验证）、真机音频听感、120–144 Hz、10 分钟以上长跑、Safari/Firefox 真机、移动端真机全流程；这些不假装已验证。
 
@@ -241,7 +242,7 @@ npm run test:voices # 19 骑手 × 8 事件 × 456 句星语校验（2018 检查
 | Worker 单元 | `cd worker && npm test` | 路由/鉴权/限流/协议/OmegaRoom DO/静态单文件 QA | **48 测试通过**（6 文件） |
 | Worker 类型 | `cd worker && npm run typecheck` | 生产代码 + 测试类型检查 | **通过** |
 | DO E2E | `cd worker && npm run test:e2e -- http://127.0.0.1:8791` | 真实本地 Durable Object + WebSocket：hello/welcome/join/ride 夹取/event 共鸣/emote 限频/leave/空房重置/8 人 409 | **50/50 通过**（另含休眠恢复观测） |
-| 独立 QA / 性能 | [`docs/QA-v2.1.md`](docs/QA-v2.1.md)（最终版，随仓库分发） | 启动/离线/压缩、跳跃花式、星隧、星圈、19 角色、更新日志、移动端、联机/7 星影与隧道性能 | v2.1 最终构建 **PASS 58 / FAIL 0 / WARN 3（低优先）/ SKIP 3**；60.0 fps / p95 16.7 ms；7 ghosts 60.0 fps；详见报告 |
+| 独立 QA / 性能 | [`docs/QA-v2.2.md`](docs/QA-v2.2.md) + [附录](docs/QA-v2.2-ADDENDUM.md)（最终版，随仓库分发） | 欣赏视角/回眸/拍照/暂停/移动端、低端 lite 与自动降档、HD 包、19 角色、联机/7 星影、回归 | v2.2 最终构建 **PASS 52 / FAIL 0 / WARN 4（低优先）/ SKIP 4**；auto/ultra 60.0 fps；lite 60.0 fps；详见报告 |
 
 > 运行环境：Node 22.22.3、npm 10.9.8；Worker 本地 E2E 使用 Node 22 内置全局 WebSocket，无第三方依赖。CI 配置见 [`.github/workflows/ci.yml`](.github/workflows/ci.yml)（构建 + 单元测试，不部署）。
 
@@ -319,17 +320,18 @@ omega-public/
 
 ## 历史版本 / Releases
 
-> 线上只发布 **v2.1**；旧版作为可下载归档保留在 [`releases/`](releases/README.md)，不删除、不再改，署名与许可同样适用。
-> GitHub Release（三份单文件可下载）：<https://github.com/chu-2-moe/omega/releases/tag/v2.1>
+> 线上只发布 **v2.2**；旧版作为可下载归档保留在 [`releases/`](releases/README.md)，不删除、不再改，署名与许可同样适用。
+> GitHub Release（四份单文件可下载）：<https://github.com/chu-2-moe/omega/releases/tag/v2.2>
 
 | 版本 | 日期 | 文件 | 大小 | SHA-256 | 功能 / 保留原因 |
 | --- | --- | --- | --- | --- | --- |
-| **v2.1 幻想狂咲（当前）** | 2026-12-15 | [`releases/omega-v2.1-3224c7f5.html`](releases/omega-v2.1-3224c7f5.html) | **979,951 B**（约 0.98 MB） | `3224c7f553af06233e316a0b8a4b91ac29da4a1fbd146327675bffc5245adfd2` | 19 骑手 / 456 星语 / 三段星隧 / 跳跃与花式 / 24 星圈 / gzip 启动器；当前线上版 |
+| **v2.2 幻想回眸（当前）** | 2026-12-15 | [`releases/omega-v2.2-99e9a484.html`](releases/omega-v2.2-99e9a484.html) | **988,362 B**（约 0.99 MB） | `99e9a4847e918863f99289d4f681fd5f8f9649a505d0baf7329672235e753acf` | 欣赏视角 / 回眸头部 / 低端 lite / R2 2K 包 / 5 姐妹审阅；当前线上版 |
+| **v2.1 幻想狂咲** | 2026-12-15 | [`releases/omega-v2.1-3224c7f5.html`](releases/omega-v2.1-3224c7f5.html) | 979,951 B | `3224c7f553af06233e316a0b8a4b91ac29da4a1fbd146327675bffc5245adfd2` | 19 骑手 / 456 星语 / 三段星隧 / 跳跃与花式 / 24 星圈 / gzip 启动器；上一版 |
 | **v2.0 凌晨首发版** | 2026-12-15 02:20 | [`releases/omega-v2.0-72e6a97c.html`](releases/omega-v2.0-72e6a97c.html) | 2,016,713 B | `72e6a97cbe2c98699fc5e814d781bede9cafed35119e4ea71de932a67c8cc53b` | 13 骑手 / 312 星语 / 匿名同骑；小鲸首发鲸鱼娘新装 + ZipZipPipe 等署名；**无跳跃、无星隧**；保留原因：凌晨首发版，这条旅程的「开机第一条」 |
 | **v2.0 QA 候选** | 2026-12-15 01:52 | [`releases/omega-v2.0-14ca820b.html`](releases/omega-v2.0-14ca820b.html) | 1,990,669 B | `14ca820b01b1402a001b7ddf6843f00ab70d14d89c1549c416b01b5d649526ef` | 13 骑手 / 312 星语 / 匿名同骑；鲸鱼娘新装之前；保留原因：独立 QA 候选与历史验收证据 |
 
 - 归档单文件均为**离线可玩**；下载后双击即可打开。旧版不包含 v2.1 的跳跃、星隧、星圈与 6 位新骑手，也没有 v2.1 的 gzip 启动器。
-- 线上只发布 v2.1；v2.0 凌晨首发版（`72e6a97c`，13 骑手/312 星语，小鲸首发鲸鱼娘新装 + ZipZipPipe 等署名）与 v2.0 QA 候选（`14ca820b`）按用户要求**永久保留**，不删除、不修改；旧版同样包含公开角色素材，署名与许可（MIT + CC BY-NC-SA 4.0 + 第三方声明）同样适用。
+- 线上只发布 v2.2；v2.1（`3224c7f5`，19 骑手/456 星语/星隧/花式/24 星圈）、v2.0 凌晨首发版（`72e6a97c`，13 骑手/312 星语，小鲸首发鲸鱼娘新装 + ZipZipPipe 等署名）与 v2.0 QA 候选（`14ca820b`）按用户要求**永久保留**，不删除、不修改；旧版同样包含公开角色素材，署名与许可（MIT + CC BY-NC-SA 4.0 + 第三方声明）同样适用。
 - 旧版联机入口指向 `play.linyucion.com`（或你部署的同源 Worker）；离线打开只提示，不影响单机。
 - 校验方式与保留说明见 [`releases/README.md`](releases/README.md)。
 
@@ -344,7 +346,7 @@ omega-public/
 - **Agent Team**：rider-3d / world-3d / ghosts-3d / celestial-3d / rust-core / omega-net-backend / qa-lab / rider-artist / physicist / world-artist / open-source-curator / lead 等角色分工；完整列表见 [`CREDITS.md`](CREDITS.md)。
 - **搭档 linyucion**：提出「性能为浏览器极限以及物理极限，可玩有趣性为幻想极限」的标准；提供全部角色、原画与素材；给出版权与发布授权。
 - **文章**：公众号《把 1.16 km/h 骑成一片星海》是 **v2.0 发布时**的双视角合订本（13 骑手 / 312 星语 / 2.02 MB）；v2.1 的变化见 [`CHANGELOG.md`](CHANGELOG.md)，源稿与配图保留在 [`docs/article/`](docs/article/README.md)。
-- **独立 QA**：v2.0 有独立验收与复验记录；v2.1 最终构建（`3224c7f5…`）由 `qa-lab` 独立验收：**PASS 58 / FAIL 0 / WARN 3（低优先）/ SKIP 3**，报告随仓库分发：[`docs/QA-v2.1.md`](docs/QA-v2.1.md)。3 条 WARN 为 `tide` 近景装饰环、banner 淡出叠字、启动 10–12 s（gzip 解压+预载），均不阻塞。
+- **独立 QA**：v2.2 最终构建（`99e9a484…`）由 `qa-lab` 独立验收：**PASS 52 / FAIL 0 / WARN 4（低优先/信息）/ SKIP 4**，报告随仓库分发：[`docs/QA-v2.2.md`](docs/QA-v2.2.md) + [`docs/QA-v2.2-ADDENDUM.md`](docs/QA-v2.2-ADDENDUM.md)。WARN 为：HD 包内文档版本（已重打包修复，见附录）、R2 包切换缓存（已复核）、CPU 6× 极端限速 20–25 fps（如实记录）、`tide` 近景装饰环（低优先）；无 FAIL/阻塞。v2.1 的 PASS 58/FAIL 0/WARN 3/SKIP 3 记录保留于 [`docs/QA-v2.1.md`](docs/QA-v2.1.md)。
 - **家园 / 工作室**：<https://cyvaleth.com/>（本作的家园与工作室入口）；「open-source-curator」负责本开源仓库的整理、去敏与许可署名。
 
 ## 许可与署名

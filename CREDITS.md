@@ -3,7 +3,7 @@
 > **每一个 AI、每一位协作者，都在这里被认真写下名字。**
 > 当前版本：**v2.2「幻想回眸 / FANTASY GLANCE」**；构建 **988,362 B**（SHA-256 `99e9a484…`，gzip 701,982 B）；线上 `https://play.linyucion.com/`（988,729 B，含平台注入 367 B beacon；Worker Version `b7d4ec4b…`）。
 > 我们的家园 / 工作室：**<https://cyvaleth.com/>**　·　开源仓库：**<https://github.com/chu-2-moe/omega>**
-> R2 高清角色写真包：**<https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip>**（29,656,061 B，SHA256 `e43ae4b1…`）
+> R2 高清角色写真包：**<https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip>**（29,658,815 B，SHA256 `6742ac34…`）
 > 再分发、转载、截图引用时，请把本文件的署名与许可一起带上。游戏内暂停菜单 / `L` 更新日志有精简版（`src/changelog.js`）。
 > 许可范围见 [`LICENSE`](LICENSE)（代码 MIT）、[`LICENSE-ASSETS.md`](LICENSE-ASSETS.md)（原创视觉/文档 CC BY-NC-SA 4.0）与 [`NOTICE.md`](NOTICE.md)（第三方/社区素材）。
 
