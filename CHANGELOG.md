@@ -1,8 +1,17 @@
 # 更新日志 · Changelog
 
-> 在线玩：<https://play.linyucion.com/>　·　家园 / 工作室：<https://cyvaleth.com/>　·　开源仓库：<https://github.com/chu-2-moe/omega>　·　Release：<https://github.com/chu-2-moe/omega/releases/tag/v3.0>
+> 在线玩：<https://play.linyucion.com/>　·　家园 / 工作室：<https://cyvaleth.com/>　·　开源仓库：<https://github.com/chu-2-moe/omega>　·　Release：<https://github.com/chu-2-moe/omega/releases/tag/v3.1>
 > 本文件与游戏内更新日志（[`src/changelog.js`](src/changelog.js)）保持同步；改版本号或条目时请同时更新两处。
-> 历史单文件构建保存在 [`releases/`](releases/README.md)；当前线上只发布 v3.0，旧版本（v2.2、v2.1、凌晨 v2.0、QA 候选）作为可下载归档保留。
+> 历史单文件构建保存在 [`releases/`](releases/README.md)；当前线上只发布 v3.1，旧版本（v3.0、v2.2、v2.1、凌晨 v2.0、QA 候选）作为可下载归档保留。
+
+## v3.1 — 幻想狂想曲·极 / FANTASY RHAPSODY ULTRA
+
+**发布日期**：2026-12-15 · **版本**：3.1.0 · **构建**：961,119 B（约 0.94 MB，< 1 MB；SHA-256 `451b28aa…`，gzip 724,248 B）· **线上**：961,486 B，Worker `50f5955d…`
+
+- **单文件重回 < 1 MB**：引擎/Act I 从 base64 改为 **base85**（HTML 安全 85 字符表，4B→5ch，省约 6.25%；gzip 数据不变、前置长度）+ esbuild CSS 压缩；**961,119 B**，全部 24 动作/19 特性/觉醒/小鲸 & M4 MAX ULTRA 实机层保留，离线 0 外部请求。
+- **最好的模型放 R2（17.76 MB）**：新增小鲸 & M4 **静态 GLB**（小鲸 8.7 MB / 95 meshes / 103,180 tris / 28 mats；M4 9.9 MB / 113 / 115,844 / 45；骑手+单车完整展示场景，含全部精修件；GLTFExporter 导出、GLTFLoader 复验、棚拍预览）+ **1440×2560 手机壁纸 4 张** + 4K 写真 8 张 + 1024 头像 2 张 + 6 文档，共 24 文件：<https://download2.chu-2.moe/omega/omega-max-ultra-v3.1.zip>（18,620,722 B，SHA-256 `010c43cb…`）。
+- **保留 v3.0 全部**：转向方向修复、四方向键、24 动作、19 特性、点按星爆 + DNF 觉醒（慢动/自动对准免 MISS/19 句 M4 台词/1st 切入）、暂停 T、19 套专属招牌、移动 6 键与多指、19 骑手/456 星语/三段星隧/24 星圈/欣赏视角；默认骑手仍为小鲸。
+- **保留**：v3.0（26bc162b）、v2.2、v2.1、凌晨 v2.0；旧 v3.0 MAX ULTRA 包与 HD 包继续可下载。
 
 ## v3.0 — 幻想狂想曲 / FANTASY RHAPSODY
 

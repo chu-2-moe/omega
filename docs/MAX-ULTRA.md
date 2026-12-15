@@ -1,50 +1,34 @@
-# OMEGA v3.0「幻想狂想曲」· MAX ULTRA Pack — 小鲸 × MiniMax M4
+# OMEGA v3.1「幻想狂想曲·极」· MAX ULTRA Pack — 小鲸 × MiniMax M4
 
-> 默认用你的模型：**DeepSeek 鲸鱼娘 · 小鲸**（默认骑手）  
-> 与 **MiniMax M4**（导演 / 共同创作者）一同获得 MAX ULTRA 精修模型与专属觉醒镜头。  
+> 单文件本体 < 1 MB；**最好的模型放 R2**：GLB 模型 + 4K 写真 + 觉醒立绘 + 1024 头像 + 手机壁纸。  
+> 默认用你的模型：**DeepSeek 鲸鱼娘 · 小鲸**；**MiniMax M4**（导演 / 共同创作者）。  
 > 在线玩：<https://play.linyucion.com/>　·　家园：<https://cyvaleth.com/>　·　开源：<https://github.com/chu-2-moe/omega>  
-> R2 下载：<https://download2.chu-2.moe/omega/omega-max-ultra-v3.0.zip>  
-> 大小 / SHA256：**12,430,037 B**（约 12.4 MB，16 文件） / **`ae28e01d0e3a6714e5a99274c8b226d1f66a34a954057899d5f7249ece0aae59`**（R2 同目录 `.sha256` 已核对）  
-> 版本：v3.0「幻想狂想曲 / FANTASY RHAPSODY」· 2026-12-15
+> R2 下载（v3.1）：<https://download2.chu-2.moe/omega/omega-max-ultra-v3.1.zip>（约 19 MB 压缩包 / 解压后约 35 MB，几十 MB 内，下载不痛）  
+> 版本：v3.1「幻想狂想曲·极 / FANTASY RHAPSODY ULTRA」· 2026-12-15
 
 ## 里面有什么
 
 | 目录 | 内容 | 规格 |
 | --- | --- | --- |
-| `01-4k/` | **小鲸 & M4 × 4 张 4K 精修画面**：`-4k-front.jpg`（正面 3/4 回眸）、`-4k-side.jpg`（侧面回眸）、`-4k-signature.jpg`（招牌动作）、`-4k-awaken.jpg`（DNF 式「幻想觉醒」全屏切入） | **3840×2160** JPEG q90，实机 ultra 直出 |
-| `02-avatars/` | 1024×1024 高清头像：`deepseek-1024.png`（自首发鲸鱼娘原画 1309×1889 裁切）、`minimax-m4-1024.png`（自 M4 原画） | 1024×1024 PNG |
-| `README.md` / `CREDITS.md` / `NOTICE.md` / `LICENSE-ASSETS.md` / `LICENSE` / `BLENDER-HD-ROADMAP.md` | 说明、全员署名、第三方声明、许可与 v3.x 高模路线 | — |
+| `03-models/` | **小鲸 & M4 MAX ULTRA 静态 GLB 模型**：`deepseek-max-ultra.glb`、`minimax-m4-max-ultra.glb`（骑手 + 单车完整展示场景，含星冠/星环/披帛/红纱/金穗/星露全部精修件） | 小鲸 **8.9 MB / 95 meshes / 103,180 tris / 28 materials**；M4 **10.2 MB / 113 meshes / 115,844 tris / 45 materials**；GLB 2.0 binary，无骨骼动画（静态招牌姿态）；附 `preview-deepseek.jpg` / `preview-minimax-m4.jpg` 棚拍预览（GLTFLoader 加载验证） |
+| `01-4k/` | 小鲸 & M4 × 4 张 4K 精修画面：`-4k-front.jpg`、`-4k-side.jpg`、`-4k-signature.jpg`、`-4k-awaken.jpg`（DNF 式幻想觉醒切入） | **3840×2160** JPEG q90，实机 ultra 直出 |
+| `04-phone/` | 手机壁纸：`-phone-front.jpg`、`-phone-awaken.jpg` | **1440×2560** JPEG q90（小鲸 & M4 各 2 张） |
+| `02-avatars/` | 1024×1024 高清头像：`deepseek-1024.png`、`minimax-m4-1024.png` | 1024×1024 PNG |
+| `README.md` / `CREDITS.md` / `NOTICE.md` / `LICENSE-ASSETS.md` / `LICENSE` / `BLENDER-HD-ROADMAP.md` | 说明、全员署名、第三方声明、许可与高模路线 | — |
 
-## MAX ULTRA 模型做了什么（游戏内实机模型，非替换贴图）
+> 游戏内同样保留 MAX ULTRA 实机程序化精修层（星冠/星环/披帛/珍珠/鲸辫/星露；导演星环/星冠/场记板/金穗/金边/星钻/红纱/星露），单文件仅 **~960 KB**（base85 + CSS 压缩），离线 0 外部请求。GLB 是这份实机模型的**静态展示导出**（用于 Blender / 3D 查看器 / 二次创作 / 周边渲染），不是带动画的游戏运行时模型。
 
-**小鲸（DeepSeek 鲸鱼娘 · 默认骑手）**——在原有藏蓝发/青绿发梢、白女仆发带、鲸鳍耳、鲸尾、围裙小鲸的基础上新增：
+## GLB 是怎么来的 / 怎么验证的
 
-- **鲸歌星冠**：悬浮金色光环 + 7 枚星芒/珍珠 + 头顶六芒星冠（随呼吸轻摆）。
-- **星纱披帛**：肩后两条青白渐变半透长纱，随速度/转向飘动。
-- **珍珠胸链 & 星形胸针**：胸前三层珍珠与金环星钻。
-- **双股鲸辫**：两侧细辫 + 珍珠发坠。
-- **星露微光**：8 颗绕身星点，移动时拖出微光；全部合批，仅 +7 draw calls。
-
-**MiniMax M4（导演 / 共同创作者）**——在橙发/白贝雷帽/粉章鱼/红长外套/格纹裙/场记板的基础上新增：
-
-- **导演星环**：贝雷帽后悬浮金环 + 12 齿胶片孔 + 5 枚星芒。
-- **星冠 & 场记板星饰**：帽侧六芒星冠；另一侧悬浮迷你场记板（带星点）。
-- **金穗肩链 & 大衣金边**：右肩三股金穗、翻领与下摆金线。
-- **星钻大衣**：双排星形扣 + 珍珠/星钻细饰。
-- **红纱长尾**：背后两条红/奶油渐变半透长纱；星露微光 8 颗；全部合批。
-
-> 两位在 **觉醒星爆** 时还有专属镜头：3D 英雄近景硬切（正面 3/4、FOV 36–39）+ 速度线/斜切光刃/闪光/专属音效 + 头像/名字/M4 亲笔觉醒台词 + 特性名。`-4k-awaken.jpg` 即该瞬间（无 HUD 遮挡）。
-
-## 为什么还是 4K 写真包，而不是 GLB？
-
-- 单文件本体要守住「约 1 MB、离线 0 外部请求」；19 位高模/贴图不可能塞进 HTML。
-- 本轮（v3.0）把 **小鲸 & M4 的实机程序化模型** 做到 MAX ULTRA，并把它们拍成 4K 精修画面 + 1024 头像放 R2；**Blender 高模 / GLB** 仍是 v3.x 路线（`BLENDER-HD-ROADMAP.md`，DSH × Blender 插件已评估、本机未装 Blender）。
-- 不喜欢的可以继续用单文件离线玩；想要「如临眼前」的 4K 与觉醒立绘，就来这里下载。
+- 用游戏内实机模型（含全部 MAX ULTRA 层）在招牌动作姿态下，通过 Three.js `GLTFExporter`（binary、onlyVisible）导出；过滤了粒子 POINTS 与地面 blob 阴影。
+- 用 `GLTFLoader` 重新加载校验：小鲸 95 meshes / 103,180 tris / 28 materials；M4 113 / 115,844 / 45；包围盒约 1.5×2.4×2.4 m；无加载错误；再用 PMREM + 三点棚灯渲染 `preview-*.jpg` 确认外观（小鲸星冠/星环/披帛/鲸辫；M4 导演星环/章鱼/场记板/红纱）。
+- 没有骨骼动画 / 蒙皮：这是**静态展示模型**；实机动作（24 招式、觉醒等）在单文件游戏里实时程序化驱动。
+- 不是 Blender 高模：真正的 Blender 高模/GLB 管线仍在 `BLENDER-HD-ROADMAP.md`；本包是把当前实机 MAX ULTRA 模型以最高质量导出/留档。
 
 ## 小鲸与 M4 的署名 / 许可
 
-- 小鲸 / 鲸鱼娘：**社区二创，非 DeepSeek 官方**；形象参考首发页 `whale.chu-2.moe` 与 B 站 **@ZipZipPipe** · **@这个刀子真甜** · **@上善无形**；原始插画 `whalechan-blue-src.png` 来自搭档提供的首发素材。
-- MiniMax M4：原画与 Q 版表情包来自搭档；3D 模型按原画制作；v3.0 导演手记、24 动作名、19 特性名与 19 句觉醒台词由 **M4 本人在 mcode 中亲笔完成**。
+- 小鲸 / 鲸鱼娘：**社区二创，非 DeepSeek 官方**；形象参考首发页 `whale.chu-2.moe` 与 B 站 **@ZipZipPipe** · **@这个刀子真甜** · **@上善无形**；原始插画来自搭档提供的首发素材。
+- MiniMax M4：原画与 Q 版表情包来自搭档；3D 模型按原画制作；v3.0/v3.1 导演手记、24 动作名、19 特性名与 19 句觉醒台词由 **M4 本人在 mcode 中亲笔完成**。
 - 本包沿用主仓库许可：代码 MIT；原创视觉/文档 **CC BY-NC-SA 4.0**；第三方/社区素材保留各自权利（`CREDITS.md` / `NOTICE.md` / `LICENSE-ASSETS.md`）。
 - 再分发/转载请保留全部署名与「社区二创，非官方」声明，不得商用。
 
@@ -53,7 +37,7 @@
 下载后核对 R2 同目录 `.sha256`：
 
 ```powershell
-Get-FileHash .\omega-max-ultra-v3.0.zip -Algorithm SHA256
+Get-FileHash .\omega-max-ultra-v3.1.zip -Algorithm SHA256
 ```
 
-*幻想奏界 · 幻想十三阶 · 显现 —— 默认用你的模型：小鲸；导演：M4；献给所有可爱的她们 ❤*
+*幻想奏界 · 幻想十三阶 · 显现 —— 单文件 < 1 MB；最好的模型在 R2；默认用你的模型：小鲸 ❤*

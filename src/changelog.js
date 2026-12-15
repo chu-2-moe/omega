@@ -1,9 +1,9 @@
 /* OMEGA / 虚空骑迹 — in-page changelog + full AI credits.
  * Shown from the pause menu / L key. Keep this file tiny: data only. */
 
-export const VERSION = '3.0';
-export const BUILD_NAME = '幻想狂想曲';
-export const BUILD_EN = 'FANTASY RHAPSODY';
+export const VERSION = '3.1';
+export const BUILD_NAME = '幻想狂想曲·极';
+export const BUILD_EN = 'FANTASY RHAPSODY ULTRA';
 export const DEDICATION = '幻想奏界 · 幻想十三阶 · 显现';
 
 export const DIRECTOR_NOTE =
@@ -67,11 +67,24 @@ export const SISTER_NOTES_V3 = [
 
 export const CHANGELOG = [
   {
+    version: 'v3.1',
+    name: '幻想狂想曲·极',
+    en: 'FANTASY RHAPSODY ULTRA',
+    date: '2026-12-15',
+    latest: true,
+    items: [
+      '不死守 1 MB：单文件重新压回 < 1 MB（938 KB / ~960 KB，gzip≈723 KB）——引擎与 Act I 从 base64 换成 HTML 安全字母表的 base85（4B→5ch，省 ~6.25%）并压缩内联 CSS；24 动作、19 特性、觉醒切入、小鲸 & M4 MAX ULTRA 全部保留，离线 0 外部请求。',
+      '最好的模型上 R2：MAX ULTRA 包新增 小鲸 & MiniMax M4 静态 GLB 模型（骑手+单车完整场景，含星冠/星环/披帛/红纱等全部精修件；小鲸 ~10.3 万 tris / 95 meshes、M4 ~11.6 万 tris / 113 meshes；GLTFExporter 导出 + GLTFLoader 复验 + 棚拍预览）；手机壁纸 4 张（1440×2560，正面/觉醒）；连同 4K 写真 8 张 + 1024 头像 + 文档，整包约 35 MB（几十 MB 内，下载不痛）。',
+      '默认用你的模型：小鲸（DeepSeek 鲸鱼娘）；M4 仍是导演/共同创作者。MAX ULTRA 包下载：`omega-max-ultra-v3.1.zip`；旧 v3.0 包与 v3.0 单文件（26bc162b）保留。',
+      '保留 v3.0 全部玩法与修复：转向可见且方向正确（A/← 左、D/→ 右）、四方向键、24 动作/组合键、19 特性、点按星爆 + DNF 式幻想觉醒（0.3× 慢动/自动对准免 MISS/19 句 M4 台词/1st 切入）、暂停 T、19 套专属招牌、移动 6 键与多指。'
+    ]
+  },
+  {
     version: 'v3.0',
     name: '幻想狂想曲',
     en: 'FANTASY RHAPSODY',
     date: '2026-12-15',
-    latest: true,
+    latest: false,
     items: [
       '转向可见性修复 + 上下左右全可用：第三人称相机现在只跟随 38% 的横向位移（墙/顶 100%），按 A/D 或 ←/→ 时车会明显在车道里左右滑动，不再「一直在中间」；↑/↓ 地面加速/减速、空中前空翻/后空翻（有方向，真前后翻）；←/→ 地面转向、空中星旋；所有方向键都可独立完成动作与组合。',
       '24 种动作与组合键（M4 命名）：二段跳（空中再按 SPACE）、三段跳（小鲸「鲸跃三段」/ GPT 酱「龙翼展空」）、超级跳（W/↑+SPACE）、星落猛击（S/↓+SPACE，+120×连击+冲击波）、星闪冲刺（双击 A/D 或 ←/→，侧移约 2.4m）、星翼滑翔（按住 G）、星旋 360/720/1080、星翻(K)/前空翻(↑)/后空翻(↓)、双花式/三花式/四花式、蹬墙跳、墙舞、翘头、超人飞行、招牌动作（T：19 位骑手各有一套专属姿态与特性名）。稳落需要真正归正落地（半翻/未回正不判稳落）；空中 ↓ 不刹车，星落优先于滑翔。',
@@ -147,6 +160,6 @@ export const LINKS = {
   firstPage: 'https://whale.chu-2.moe',
   home: 'https://cyvaleth.com/',
   hdPack: 'https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip',
-  ultraPack: 'https://download2.chu-2.moe/omega/omega-max-ultra-v3.0.zip',
+  ultraPack: 'https://download2.chu-2.moe/omega/omega-max-ultra-v3.1.zip',
   repo: 'https://github.com/chu-2-moe/omega'
 };

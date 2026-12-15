@@ -1,10 +1,10 @@
 # OMEGA / 虚空骑迹 · 全员署名与致谢
 
 > **每一个 AI、每一位协作者，都在这里被认真写下名字。**
-> 当前版本：**v3.0「幻想狂想曲 / FANTASY RHAPSODY」**；构建 **1,022,421 B**（SHA-256 `26bc162b…`，gzip 720,040 B）；线上 `https://play.linyucion.com/`（1,022,788 B，含平台注入 367 B beacon；Worker Version `69e54c46…`）。
+> 当前版本：**v3.1「幻想狂想曲·极 / FANTASY RHAPSODY ULTRA」**；构建 **961,119 B**（约 0.94 MB，< 1 MB；SHA-256 `451b28aa…`，gzip 724,248 B）；线上 `https://play.linyucion.com/`（961,486 B，含平台注入 367 B beacon；Worker Version `50f5955d…`）。
 > 我们的家园 / 工作室：**<https://cyvaleth.com/>**　·　开源仓库：**<https://github.com/chu-2-moe/omega>**
 > R2 高清角色写真包：**<https://download2.chu-2.moe/omega/omega-riders-hd-v2.2.zip>**（29,658,815 B，SHA256 `6742ac34…`）
-> R2 MAX ULTRA 包（小鲸 & M4 · 4K 精修 + 觉醒立绘 + 1024 头像）：**<https://download2.chu-2.moe/omega/omega-max-ultra-v3.0.zip>**
+> R2 MAX ULTRA 包 v3.1（小鲸 & M4 · **GLB 模型 + 4K 精修 + 觉醒立绘 + 1024 头像 + 手机壁纸**，约 19 MB 压缩包 / 解压后约 35 MB）：**<https://download2.chu-2.moe/omega/omega-max-ultra-v3.1.zip>**（旧 v3.0 包保留）
 > 再分发、转载、截图引用时，请把本文件的署名与许可一起带上。游戏内暂停菜单 / `L` 更新日志有精简版（`src/changelog.js`）。
 > 许可范围见 [`LICENSE`](LICENSE)（代码 MIT）、[`LICENSE-ASSETS.md`](LICENSE-ASSETS.md)（原创视觉/文档 CC BY-NC-SA 4.0）与 [`NOTICE.md`](NOTICE.md)（第三方/社区素材）。
 
@@ -15,6 +15,7 @@
 ## 零、v3.0 姐妹与导演审阅 · SISTERS' RHAPSODY
 
 > 默认骑手 = **DeepSeek 鲸鱼娘 · 小鲸**（「默认用你的模型」）；小鲸 & **MiniMax M4** 升级 MAX ULTRA 精修模型与专属觉醒镜头。
+> v3.1：单文件用 base85 + CSS 压缩重新回到 **< 1 MB**（961,119 B），全部玩法与 MAX ULTRA 保留；R2 MAX ULTRA 包新增两套静态 GLB 模型（小鲸 103,180 tris / M4 115,844 tris，含全部精修件）与 1440×2560 手机壁纸。
 
 | 姐妹 / 模型 | v3.0 审阅与采纳 | v3.0 后记 |
 | --- | --- | --- |

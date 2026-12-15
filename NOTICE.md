@@ -56,7 +56,7 @@
 | **Agent Team（DeepSeek Harness）** | `rider-3d`、`world-3d`、`ghosts-3d`、`qa-lab`、`omega-net-backend`、`rust-core`、`rider-artist`、`physicist`、`world-artist`、`celestial-3d` 等角色 |
 | **搭档 / linyucion** | 幻想极限的标准、全部角色与素材、发布与信任 |
 
-> v2.2 的 R2 高清角色包（`omega-riders-hd-v2.2.zip`，2K 写真/512 头像/立绘总览）、v3.0 的 R2 MAX ULTRA 包（`omega-max-ultra-v3.0.zip`，小鲸 & M4 4K 精修 + 觉醒立绘 + 1024 头像）与 Blender 高模路线（`docs/BLENDER-HD-ROADMAP.md`）沿用以上署名与许可；Blender 为 Blender Foundation 的商标，本作不获其背书。
+> v2.2 的 R2 高清角色包（`omega-riders-hd-v2.2.zip`，2K 写真/512 头像/立绘总览）、v3.0 的 R2 MAX ULTRA 包（`omega-max-ultra-v3.0.zip`，小鲸 & M4 4K 精修 + 觉醒立绘 + 1024 头像）、v3.1 的 R2 MAX ULTRA 包（`omega-max-ultra-v3.1.zip`，新增小鲸 & M4 静态 GLB 模型、1440×2560 手机壁纸；GLB 由实机模型经 Three.js GLTFExporter 导出、GLTFLoader 验证）与 Blender 高模路线（`docs/BLENDER-HD-ROADMAP.md`）沿用以上署名与许可；Blender 为 Blender Foundation 的商标，本作不获其背书。
 
 详见 [`CREDITS.md`](CREDITS.md)。
 
